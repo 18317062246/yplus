@@ -8,47 +8,47 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
- * A+»ØĞ´·¿¼äµÄ½¨ÖşÃæ»ı£¬ÊµÓÃÃæ»ı
+ * A+ï¿½ï¿½Ğ´ï¿½ï¿½ï¿½ï¿½Ä½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½ï¿½
  **/
 @DefaultSerializer(CompatibleFieldSerializer.class)
 @Data
 public class HdcUpdateHouseInfoRequest implements Serializable {
 
     /**
-     * ·¿¼äkeyid
+     * æˆ¿é—´keyid
      **/
     public String houseKeyId;
     /**
-     * ½¨ÖşÃæ»ı
+     * å»ºç­‘é¢ç§¯
      **/
     public BigDecimal buildingArea;
     /**
-     * ÊµÓÃÃæ»ı
+     * å®ç”¨é¢ç§¯
      **/
     public BigDecimal actualArea;
     /**
-     * ÊÒ
+     * å®¤
      **/
     public Integer roomNumber;
     /**
-     * Ìü
+     * å…
      **/
     public Integer hallNumber;
     /**
-     * ÎÀ
+     * å«
      **/
     public Integer toiletNumber;
     /**
-     * ÑôÌ¨
+     * é˜³å°
      **/
     public Integer balconyNumber;
 
     /**
-     * ³¯ÏòKeyId
+     * æœå‘KeyId
      **/
     public String directionKeyId;
     /**
-     * ĞŞ¸ÄÈË
+     * ä¿®æ”¹äºº
      **/
     public String UpdateUserName;
 }
