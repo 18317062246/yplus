@@ -744,10 +744,10 @@ body {
 
 .batchAddBuildingContentTop {
     width: 721px;
-    height: 290px;
+    height: 238px;
     background: #F3F3F3;
     border-radius: 6px;
-    margin: 30px 10px 14px 14px;
+    margin: 50px 10px 14px 14px;
 }
 .contentBottom {
     width: 750px;
@@ -770,6 +770,7 @@ body {
     font-weight: bold;
     text-align: center;
     line-height: 26px;
+    margin-left: 253px;
     margin-top: 6px;
     cursor: pointer;
 }
@@ -809,7 +810,7 @@ body {
     margin-top: 15px;
 }
 .contentTop-two input {
-    width: 166px ;
+    width: 166px !important;
     height: 28px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
@@ -1018,34 +1019,8 @@ body {
     margin-top: 10px !important;
 }
 
-.RoomStyle-p{
-    padding-top: 5px;
-    margin-left: 5px !important;
-}
-
-.roomstyle-title{
-    width: 45px;
-    margin-left: 20px ;
-}
-
-.addCarportForm{
-    width: 595px;margin: auto;margin-top: 35px;
-}
-
-.addCarportInputWidth3{
-    width:177px
-}
-
-.addCarportInputWidth2{
-    width:135px
-}
-
-.addCarportInputWidth1{
-    width:65px
-}
-
 .roomInputStyle{
-    width: 60px !important;
+    width: 82px !important;
     height: 26px !important;
     border: 1px solid #E0E0E0 !important;
     border-radius: 6px !important;
@@ -1055,8 +1030,8 @@ body {
     display: inline;
     font-size: 12px !important;
     color: #333 !important;
-    margin-left: 20px ;
-    margin-top: 4px ;
+    margin-left: 20px !important;
+    margin-top: 4px !important;
 }
 .CheckBox input {
     width: 26px !important;
@@ -1128,7 +1103,7 @@ body {
 
 .square3{
     border-radius: 0 6px 6px 0;
-    width: 30px;
+    width: 40px;
     height: 26px;
     background: #F3F3F3;
     border: 1px solid #E0E0E0;
@@ -1138,7 +1113,7 @@ body {
     margin-top: 4px;
     position: absolute;
     top: 35%;
-    left: 47px;
+    left: 124px;
 }
 
 .square2{
@@ -1155,22 +1130,6 @@ body {
     position: absolute;
     top: 37%;
     left: 97%;
-}
-
-.square4{
-    /* display: inline; */
-    border-radius: 0 6px 6px 0;
-    width: 30px;
-    height: 24px;
-    background: #F3F3F3;
-    border: 1px solid #E0E0E0;
-    text-align: center;
-    line-height: 26px;
-    font-size: 13px;
-    margin-top: 4px;
-    position: absolute;
-    top: 17px;
-    left: 61px
 }
 #inputStyleTwo {
     width: 338px !important;
@@ -1246,7 +1205,7 @@ body {
 }
 
 .inputLarge2{
-    width:339px !important;
+    width:340px !important;
 }
 
 .batchEditCarportBuildingForm{
@@ -1258,15 +1217,11 @@ body {
 }
 
 .inputSmall{
-    width:50px !important;
+    width:125px !important;
 }
 
 .inputSmall2{
     width:122px !important;
-}
-
-.inputSmall3{
-    width:45px !important;
 }
 
 .inputSmallMiddle{
@@ -1284,12 +1239,7 @@ body {
 }
 
 .square3Left{
-    left: 35px !important;
-}
-
-
-.square4Left{
-    left: 22px !important;
+    left: 42px !important;
 }
 
 .batchEditForm{
@@ -1597,7 +1547,7 @@ body {
 .bjdz  .layui-form-select{
     width: 160px !important;
     margin-left: 18px;
-    margin-top: 4px;
+    margin-top: 3px;
 }
 
 .layui-form-select{
@@ -1746,35 +1696,4 @@ table td,th{
     line-height: 24px;
     font-size: 13px;
     margin-top: 5px;
-}
-
-.divAddress .layui-form-select{
-    width: 335px !important;
-}
-
-.buildingAdress .layui-form-select{
-    width: 338px !important;
-
-    margin-left: 18px !important;
-    margin-top: 6px;
-}
-
-.cbx-addBuilding-jzkz{
-    margin-left: 59px;
-    margin-top: 23px;
-}
-
-.cbx-addBuilding-jzks{
-    margin-left: -10px;
-    margin-top: 23px;
-}
-
-.cbx-editBuilding-jzkz{
-    margin-left: 65px;
-    margin-top: 23px;
-}
-
-.cbx-editBuilding-jzks{
-    margin-left: -10px;
-    margin-top: 23px;
 }

@@ -14,8 +14,6 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 import com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure;
 
-import java.io.File;
-
 @MapperScan("com.centaline.hdc.service.mapper")
 @SpringBootApplication(
 		scanBasePackages = {"com.centaline.hdc.*"},
@@ -25,6 +23,7 @@ import java.io.File;
 @EnableDubbo
 public class ServiceApplication {
 	public static void main(String[] args) {
+
 		SpringApplication.run(ServiceApplication.class, args);
 	}
 

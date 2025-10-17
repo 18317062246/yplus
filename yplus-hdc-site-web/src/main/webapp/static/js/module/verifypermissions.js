@@ -17,20 +17,17 @@ var verifypermissions={
         return result;
     },
      verifyPagePermission:function (code, msg) {
-        var result=false;
-        ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
-            if(!!data.result[code]){
-                result= data.result[code];
-            }
-            else {
-                var loading = layer.msg(msg, { icon: 2, shade: 1, time: 5000 }, function(){
-                    winClose();
-                });
-            }
-        },false)
-        console.log("result",result)
-
-    },
+         var result = false;
+         ajaxDataResult($, "/authorizeduser/verifypermissions", {"codes": [code]}, function (data) {
+             if (!!data.result[code]) {
+                 result = data.result[code];
+             } else {
+                 layer.msg(msg, {icon: 2});
+             }
+         }, false)
+         console.log("result", result)
+         return result;
+     },
 
      verifySubmitPermission:function (code, msg) {
         var result=false;

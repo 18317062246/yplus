@@ -7,146 +7,146 @@ import lombok.Data;
 import java.math.BigDecimal;
 
 /**
- * A+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â¥ï¿½ï¿½ï¿½Öµä·¿ï¿½ï¿½
+ * A+ÐÂÔö·¿Ô´µÄÊ±ºòÐÂÔöÂ¥ÅÌ×Öµä·¿¼ä
  **/
 @DefaultSerializer(CompatibleFieldSerializer.class)
 @Data
 public class HdcAddHouseRequest {
     private static final long serialVersionUID = 5573832826736049151L;
     /**
-     * ï¿½ï¿½ï¿½ï¿½KeyId
+     * ¶°×ùKeyId
      **/
     public String buildingKeyId;
     /**
-     * ï¿½ï¿½ï¿½ï¿½ KeyId
+     * ³¯Ïò KeyId
      **/
     public String directionKeyId;
 
 
     /**
-     * A+ï¿½ï¿½Ó¦housekeyid
+     * A+¶ÔÓ¦housekeyid
      **/
     public String aplusId;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+     * ¶°×ùÀàÐÍ
      **/
     public Integer buildingType;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+     * ¶°×ùÀàÐÍÃû³Æ
      **/
     public String buildingTypeName;
 
     /**
-     * ï¿½ï¿½ï¿½Å¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
+     * ·¿ºÅ¹æÔò ÕýÔò±í´ïÊ½
      **/
     public String houseRoomNoRule;
 
     /**
-     * ï¿½Ç·ï¿½ï¿½ï¿½ï¿½â·¿ï¿½ï¿½
+     * ÊÇ·ñÌØÊâ·¿ºÅ
      **/
     public Boolean isSpecialRoomNo = false;
 
     /**
-     * ï¿½ï¿½ï¿½Å²ï¿½Ö¤ï¿½ï¿½
+     * ·¿ºÅ²úÖ¤Ãû
      **/
     public String houseRightName;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½
+     * ·¿¼äºÅ
      **/
     public String roomNo;
 
     /**
-     * ï¿½ï¿½Ôªï¿½ï¿½ï¿½ï¿½
+     * µ¥ÔªÃû³Æ
      **/
     public String unitName;
 
     /**
-     * ï¿½ï¿½ï¿½â·¿ï¿½ï¿½
+     * ÌØÊâ·¿ºÅ
      **/
     public String specialRoomNo;
 
 
     /**
-     * ï¿½Ç·ï¿½Ò»ï¿½ï¿½
+     * ÊÇ·ñÒ»ÊÖ
      **/
     public Boolean isNewHouse = false;
 
     /**
-     * ï¿½Ç·ï¿½Ë«Æ´
+     * ÊÇ·ñË«Æ´
      **/
     public Boolean isDuplexHouse = false;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¾
+     * ·¿ÎÝÓÃÍ¾
      **/
     public Integer propertyUsage;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½Í¼id
+     * »§ÐÍÍ¼id
      **/
     public Long houseTypeImgID;
 
     /**
-     * ï¿½ï¿½Ì¯ï¿½ï¿½ï¿½
+     * ·ÖÌ¯Ãæ»ý
      **/
     public BigDecimal shareArea;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+     * ½¨ÖþÃæ»ý
      **/
     public BigDecimal buildingArea;
 
     /**
-     * Êµï¿½ï¿½ï¿½ï¿½ï¿½
+     * ÊµÓÃÃæ»ý
      **/
     public BigDecimal actualArea;
 
     /**
-     * ï¿½ï¿½ï¿½Í½á¹¹
+     * »§ÐÍ½á¹¹
      **/
     public Integer houseType;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½Â¥ï¿½ï¿½
+     * ËùÔÚÂ¥²ã
      **/
     public Integer floor;
 
     /**
-     * ï¿½ï¿½Â¥ï¿½ï¿½
+     * ×ÜÂ¥²ã
      **/
     public Integer totalFloor;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½
+     * ÃûÒå²ã
      **/
     public String floorName;
 
 
     /**
-     * ï¿½ï¿½
+     * ÊÒ
      **/
     public Integer roomNumber;
 
     /**
-     * ï¿½ï¿½
+     * Ìü
      **/
     public Integer hallNumber;
 
     /**
-     * ï¿½ï¿½
+     * ÎÀ
      **/
     public Integer toiletNumber;
 
     /**
-     * ï¿½ï¿½Ì¨
+     * ÑôÌ¨
      **/
     public Integer balconyNumber;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½
+     * ³ø·¿
      **/
     public Integer kitchenNumber;
 
@@ -156,91 +156,91 @@ public class HdcAddHouseRequest {
     public String terrace;
 
     /**
-     * ï¿½ï¿½Ô°
+     * »¨Ô°
      **/
     public String garden;
 
     /**
-     * ï¿½ï¿½Ô°ï¿½ï¿½
+     * »¨Ô°Êý
      **/
     public Integer gardenNumber;
 
     /**
-     * ï¿½ï¿½Î»
+     * ³µÎ»
      **/
     public Integer parking;
 
     /**
-     * ï¿½ï¿½Î»Î»ï¿½ï¿½
+     * ³µÎ»Î»ÖÃ
      **/
     public String parkingLocation;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´
+     * Êý¾ÝÀ´Ô´
      **/
     public String dataSource;
 
     /**
-     * ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ï¿½
+     * ÊÇ·ñËø¶¨
      **/
     public Boolean isLock = false;
     /**
-     * ï¿½Ç·ï¿½ï¿½ï¿½ï¿½Õ¾
+     * ÊÇ·ñ»ØÊÕÕ¾
      **/
     public Boolean isRecycleBin = false;
 
     /**
-     * ï¿½Ç·ï¿½ï¿½ï¿½É¾ï¿½ï¿½
+     * ÊÇ·ñ±ê¼ÇÉ¾³ý
      **/
     public Boolean isDelete = false;
 
     /**
-     * ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¼
+     * ÊÇ·ñ¹ØÁª»§ÐÍÍ¼
      **/
     public Boolean isHouseTypeImgLinked = false;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½
+     * ´´½¨ÓÃ»§
      **/
     public String createUserNo;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½
+     * ´´½¨ÓÃ»§Ãû³Æ
      **/
     public String createUserName;
 
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½
+     * ¸üÐÂÓÃ»§
      **/
     public String updateUserNo;
 
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½
+     * ¸üÐÂÓÃ»§Ãû³Æ
      **/
     public String updateUserName;
 
 
     /**
-     * ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸Ä·ï¿½ï¿½ï¿½
+     * ÊÇ·ñÔÊÐíÐÞ¸Ä·¿ºÅ
      **/
     public Boolean isNotUpdateRoomNo = false;
 
     /**
-     * ï¿½ï¿½Ê¼Â¥ï¿½ï¿½
+     * ÆðÊ¼Â¥²ã
      **/
     public Integer startFloor;
 
     /**
-     * ï¿½Ç·ï¿½ï¿½â·¿
+     * ÊÇ·ñ¹«×â·¿
      **/
     public Boolean isPublicHouse = false;
     /**
-     * ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½
+     * ½ûÖ¹¿ªÊÛ
      */
     public Boolean noPublicSale;
     /**
-     * ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½
+     * ½ûÖ¹¿ª×â
      */
     public Boolean noPublicRent;
 }

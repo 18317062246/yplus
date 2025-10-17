@@ -132,5 +132,4 @@
     <select id="getStoreEstateRelation" parameterType="java.lang.Integer" resultType="com.centaline.hdc.entity.po.estate.EstateStorePo">
         SELECT StoreID,EstateID,EstateName  FROM dbo.V_HDC_ORM_Estate_Store WHERE StoreID=#{id}
     </select>
-
 </mapper>

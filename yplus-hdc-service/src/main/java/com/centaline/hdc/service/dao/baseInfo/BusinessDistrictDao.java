@@ -11,7 +11,6 @@ import com.centaline.hdc.entity.po.criteria.BusinessDistrictCriteria;
 import com.centaline.hdc.service.impl.IBaseDao;
 import com.centaline.hdc.service.mapper.BusinessDistrictMapper;
 import org.springframework.stereotype.Component;
-import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.util.Date;
@@ -34,9 +33,7 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
         Integer id = businessDistrictMapper.insert(t);
-        if(!CollectionUtils.isEmpty(t.getDistrictTypes())) {
-            businessDistrictMapper.insertBatchUpdateBusinessDistrictDistrictType(id, t.getDistrictTypes());
-        }
+        businessDistrictMapper.insertBatchUpdateBusinessDistrictDistrictType(id, t.getDistrictTypes());
         t.setBusinessDistrictID(id);
         return t;
     }
@@ -56,10 +53,9 @@ public class BusinessDistrictDao implements IBaseDao<BusinessDistrictPo, Integer
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateTime(new Date());
-        if(!CollectionUtils.isEmpty(t.getDistrictTypes())) {
-            businessDistrictMapper.deleteBatchUpdateBusinessDistrictDistrictType(t.getBusinessDistrictID());
-            businessDistrictMapper.insertBatchUpdateBusinessDistrictDistrictType(t.getBusinessDistrictID(), t.getDistrictTypes());
-        }
+
+        businessDistrictMapper.deleteBatchUpdateBusinessDistrictDistrictType(t.getBusinessDistrictID());
+        businessDistrictMapper.insertBatchUpdateBusinessDistrictDistrictType(t.getBusinessDistrictID(), t.getDistrictTypes());
         return businessDistrictMapper.updateById(t);
     }
 

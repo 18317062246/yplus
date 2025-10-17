@@ -108,13 +108,4 @@ public class EstateFrameBuildingDetailView {
      **/
     public Integer roomNumber;
 
-    /**
-     * 禁止开售
-     */
-    public String noPublicSale;
-    /**
-     * 禁止开租
-     */
-    public String noPublicRent;
-
 }

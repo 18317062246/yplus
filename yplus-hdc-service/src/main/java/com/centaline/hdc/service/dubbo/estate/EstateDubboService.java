@@ -1,7 +1,6 @@
 package com.centaline.hdc.service.dubbo.estate;
 
 import com.centaline.hdc.entity.dto.request.estate.*;
-import com.centaline.hdc.entity.dto.response.estate.SearchEstateAddressResponse;
 import com.centaline.hdc.entity.po.estate.*;
 import com.centaline.hdc.service.handler.VerifyAPlusPermissions;
 import com.github.pagehelper.PageInfo;
@@ -79,7 +78,8 @@ public class EstateDubboService implements IEstateDubboService {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
         }
-        return DataResult.Success(estateService.searchEstate(request));
+        PageInfo<EstatePo> eps= estateService.searchEstate(request);
+        return DataResult.Success(eps);
     }
 
     /**
@@ -106,9 +106,12 @@ public class EstateDubboService implements IEstateDubboService {
             if (aPermissionService.verifyPermissions("hdc.estate-big.manager.edit") == false) {
                 throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
             }
-        } else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false) {
-            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
         }
+//        else if (aPermissionService.verifyPermissions("hdc.estate.manager.information.edit") == false &&
+//                aPermissionService.verifyPermissions("hdc.estate.manager.overview.edit") == false &&
+//                aPermissionService.verifyPermissions("hdc.estate.manager.assorted.edit") == false) {
+//            throw new RuntimeException(ResultCode.APlusUnauthorized.getCode().toString());
+//        }
         return DataResult.Success(estateService.editEstate(request));
     }
 
@@ -342,50 +345,6 @@ public class EstateDubboService implements IEstateDubboService {
     }
 
 
-    /**
-     * 查看地址是否存在
-     */
-    @Override
-    public DataResult<Boolean> existEstateAddress(String address) {
-        Integer response = estateService.existEstateAddress(address);
-        return DataResult.Success(response > 0);
-    }
-
-    /**
-     * 判断子盘是否使用过该地址
-     */
-    @Override
-    public DataResult<Boolean> checkSubEstateUseAddress(CheckSubEstateUseAddressRequest request) {
-        return DataResult.Success(estateService.checkSubEstateUseAddress(request));
-    }
-
-    /**
-     * 地址筛选下拉
-     */
-    @Override
-    public DataResult<SearchEstateAddressResponse> searchEstateAddress(SearchEstateAddressRequest request) {
-        SearchEstateAddressResponse response = new SearchEstateAddressResponse();
-        response.setEstateAddressPoList(estateService.searchEstateAddress(request));
-        return DataResult.Success(response);
-    }
-
-    /**
-     * 转移楼盘图片
-     */
-    @Override
-    public DataResult<Boolean> transferEstateImages(TransferEstateImagesRequest request) {
-        Boolean response = estateService.transferEstateImages(request);
-        return DataResult.Success(response);
-    }
-
-    /**
-     * 验证户型图是否有房间使用
-     */
-    @Override
-    public DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request){
-        Boolean response = estateService.checkHouseTypeImageUseHouse(request);
-        return DataResult.Success(response);
-    }
     /**
      * 编辑行家楼盘
      */

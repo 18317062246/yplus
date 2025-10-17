@@ -23,8 +23,12 @@
                         <div class="app-main-top"><span class="header-search-left">字典参数</span></div>
                         <div>
                             <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
-                                <jsp:include page="${cityShortEname}/index/part1.jsp"/>
-
+                                <el-tab-pane label="住宅战区" name="businessDistrict">
+                                    <jsp:include page="../dictionaryManage/businessDistrict.jsp"/>
+                                </el-tab-pane>
+                                <el-tab-pane label="住宅片区" name="regions">
+                                    <jsp:include page="../dictionaryManage/regions.jsp"/>
+                                </el-tab-pane>
                                 <el-tab-pane label="写字楼战区" name="officeDistrict">
                                     <jsp:include page="../dictionaryManage/officeDistrict.jsp"/>
                                 </el-tab-pane>
@@ -43,9 +47,6 @@
                                 <el-tab-pane label="板块" name="block">
                                     <jsp:include page="../dictionaryManage/block.jsp"/>
                                 </el-tab-pane>
-<%--                                <el-tab-pane label="街道" name="street">
-                                    <jsp:include page="../dictionaryManage/street.jsp"/>
-                                </el-tab-pane>--%>
                                 <el-tab-pane label="地铁线路" name="line">
                                     <jsp:include page="../dictionaryManage/line.jsp"/>
                                 </el-tab-pane>
@@ -108,7 +109,6 @@
                 radioStationValue: '0',
                 tableData: [],
                 tableRegionsData: [],
-                tableStreetData: [],
                 tableLineData: [],
                 tableBusinessDistrictData: [],
                 enumList: [],
@@ -132,17 +132,8 @@
                 inputRegionsContent: '',
                 zoneNameMatch: '', // 住宅片区
                 districtNameMatch: '', // 行政区
-                gScopeNameMatch: '', // 板块
+                gScopeNameMatch: '', // 版块
                 storeNameMatch: '', // 门店
-                //街道
-                streetCurrentPage: 1,  // 当前页码
-                streetToCurrentPage: 1,  // 去往哪一页
-                streetPageSize: 20,  // 每页显示的行数
-                streetTotal: 0, // 总数量
-                streetSelectQ:'jd',
-                inputStreetContent:'',
-                streetNameMatch: '',
-
                 // 写字楼
                 officeZoneSelectQ: 'xzlPq',
                 inputOfficeZoneContent: '',
@@ -167,7 +158,7 @@
                 lineToCurrentPage: 1,  // 去往哪一页
                 linePageSize: 20,  // 地铁线路每页显示的行数
                 lineTotal: 0, // 地铁线路总数量
-                // 板块
+                // 版块
                 inputBlockContent: '',
                 // 门店
                 inputStoreContent: '',
@@ -218,16 +209,7 @@
                 regionsForm: {
                     zoneID: '',
                     zoneName: '',
-                    mapPoints:'',
                     cityID: '',
-                    businessDistrictID: '',
-                    businessDistrictName: '',
-                    sequence: []
-                },
-                streetForm: {
-                    streetID: '',
-                    streetName: '',
-                    mapPoints:'',
                     businessDistrictID: '',
                     businessDistrictName: '',
                     sequence: []
@@ -324,7 +306,6 @@
                 storeStatus: [{label: '营运',value: 0},{label: '休眠', value: 1},{label: '撤铺', value: 2}],
                 centaBoxSwitchOptions: [{label: '关闭',value: false},{label: '开启', value: true}],
                 addFormRegions: false,
-                addFormStreet: false,
                 districtCheck: {
                     districtName: [
                         { required: true, message: '请输入行政区名称', trigger: 'blur' }
@@ -353,19 +334,6 @@
                     zoneName: [
                         { required: true, message: '请输入住宅片区名称', trigger: 'blur' }
                     ],
-
-                    businessDistrictID: [
-                        { required: true, message: '请输入行政区名称', trigger: 'change' }
-                    ],
-                    sequence: [
-                        { required: true, message: '请输入显示排序', trigger: 'blur' }
-                    ]
-                },
-                streetCheck: {
-                    streetName: [
-                        { required: true, message: '请输入街道名称', trigger: 'blur' }
-                    ],
-
                     businessDistrictID: [
                         { required: true, message: '请输入行政区名称', trigger: 'change' }
                     ],
@@ -550,7 +518,7 @@
                     this.districtNameMatch = '';
                     this.searchStoreApi();
                 } else if (this.storeSelectQ == 'bk') {
-                    // 板块
+                    // 版块
                     this.storeNameMatch = '';
                     this.gScopeNameMatch = this.inputStoreContent;
                     this.districtNameMatch = '';
@@ -768,32 +736,6 @@
                     },
                 );
             },
-            searchStreetApi() {
-                this.getAllBusinessDistrict();
-                let datas = {
-                    pageIndex: this.streetCurrentPage,
-                    pageSize: this.streetPageSize,
-                    streetNameMatch: this.streetNameMatch.trim(),
-                    districtNameMatch: this.districtNameMatch.trim()//住宅战区，上海叫城区
-                }
-                // 发ajax请求，用以获取数据
-                const url = 'street/list';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (data.resultNo == 0 ) {
-                            this.tableStreetData = data.result.list;
-                            this.streetTotal = data.result.total;
-                        } else {
-                            this.$message.error(data.message);
-                        }
-                    }
-                ).catch(
-                    response => {
-                        alert('请求失败');
-                    },
-                );
-            },
             blockSearch() {
                 if (this.blockSelectQ == 'bk') {
                     this.gScopeNameMatch = this.inputBlockContent;
@@ -960,10 +902,6 @@
                 this.regionsPageSize = size
                 this.searchRegionsApi();
             },
-            streetSizeChange: function (size) {
-                this.streetPageSize = size
-                this.searchStreetApi();
-            },
             /**
              * 住宅片区分页切换
              * @param currentPage
@@ -972,11 +910,6 @@
                 this.regionsCurrentPage = currentPage;
                 this.regionsToCurrentPage = currentPage;
                 this.searchRegionsApi();
-            },
-            streetCurrentChange: function (currentPage) {
-                this.streetCurrentPage = currentPage;
-                this.streetToCurrentPage = currentPage;
-                this.searchStreetApi();
             },
 
             officeDistrictSizeChange: function (size) {
@@ -1309,19 +1242,9 @@
                 this.regionsForm = {
                     businessDistrictID: '',
                     zoneID: '',
-                    sequence: '1',
-                    mapPoints:''
+                    sequence: '1'
                 };
                 this.addFormRegions = true;
-            },
-            addStreetFormVisible:function () {
-                this.streetForm = {
-                    businessDistrictID:'',
-                    streetID:'',
-                    sequence:'',
-                    mapPoints:''
-                };
-                this.addFormStreet = true;
             },
             addBlockFormVisible:function () {
                 this.blockForm = {
@@ -1614,48 +1537,6 @@
                                     duration: 800,
                                     onClose:()=>{
                                         this.searchRegionsApi();
-                                    }
-                                });
-                            } else {
-                                this.$message({
-                                    type: 'error',
-                                    message: response.data.message
-                                });
-                            }
-                        }
-                    ).catch(
-                        response => {
-                            this.$message.error('请求失败');
-                        },
-                    );
-
-                }).catch(() => {
-                    this.$message({
-                        type: 'info',
-                        message: '已取消删除'
-                    });
-                });
-            },
-            deleteStreetApi(streetId) {
-                this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
-                    confirmButtonText: '确定',
-                    cancelButtonText: '取消',
-                    type: 'warning'
-                }).then(() => {
-                    let datas = {
-                        streetId: streetId
-                    }
-                    const url = '/street/delete"';
-                    axios.post(url, datas).then(
-                        response => {
-                            const result = response.data.result;
-                            if (result == "1") {
-                                this.$message({
-                                    type: 'success',
-                                    message: '删除成功!',
-                                    duration: 800,
-                                    onClose:()=>{
-                                        this.searchStreetApi();
                                     }
                                 });
                             } else {
@@ -2001,30 +1882,6 @@
                         const data = response.data;
                         if (data.resultNo == 0) {
                             this.regionsForm = data.result
-                        } else {
-                            this.$message.error(data.message);
-                        }
-                    }
-                ).catch(
-                    response => {
-                        this.$message.error('请求失败');
-                    },
-                );
-            },
-            editStreet: function (zoneId) {
-                if (streetId == '') {
-                    return this.$message({type: 'warning',message: '编号ID为空，请检查数据！'});
-                }
-                this.addFormStreet = true;
-                let datas = {
-                    streetId: streetId
-                }
-                const url = 'street/detail';
-                axios.post(url, datas).then(
-                    response => {
-                        const data = response.data;
-                        if (data.resultNo == 0) {
-                            this.streetForm = data.result
                         } else {
                             this.$message.error(data.message);
                         }
@@ -2703,7 +2560,6 @@
                                 businessDistrictID: formName.businessDistrictID,
                                 sequence: formName.sequence,
                                 zoneName: formName.zoneName,
-                                mapPoints:formName.mapPoints,
                                 cityID: formName.cityID,
                                 updateTime: updateTime
                             }
@@ -2734,69 +2590,6 @@
                                             duration: 800,
                                             onClose:()=>{
                                                 this.searchRegionsApi();
-                                            }
-                                        });
-                                    } else {
-                                        this.$message({
-                                            type: 'error',
-                                            message: data.message
-                                        });
-                                    }
-                                }
-                            ).catch(
-                                response => {
-                                    alert('请求失败');
-                                },
-                            )
-                        })
-                    } else {
-                        console.log('error submit!!');
-                        return false;
-                    }
-
-                });
-            },
-            saveOrUpdateStreetApi(formName) {
-                this.$refs.streetForm.validate((valid) => {
-                    if (valid) {
-                        let updateTime = getNowFormatTime();
-                        let datas = {
-                            model: {
-                                streetID: formName.streetID,
-                                businessDistrictID: formName.businessDistrictID,
-                                sequence: formName.sequence,
-                                streetName: formName.streetName,
-                                mapPoints:formName.mapPoints,
-                                //cityID: formName.cityID,
-                                updateTime: updateTime
-                            }
-                        }
-                        this.$confirm(datas.model.streetID != '' ?'确定要修改当前信息吗?':'确定要新增当前信息吗?', '提示', {
-                            confirmButtonText: '确定',
-                            cancelButtonText: '取消',
-                            type: 'warning'
-                        }).then(() => {
-                            this.addFormStreet = false;
-                            const url = datas.model.streetID != '' ? 'street/update' : 'street/add';
-                            axios.post(url, datas).then(
-                                response => {
-                                    const data = response.data;
-                                    if (datas.model.streetID != '' && data.result == 1) {
-                                        this.$message({
-                                            type: 'success',
-                                            message: '修改成功!',
-                                            duration: 800,
-                                            onClose:()=>{
-                                                this.searchStreetApi();
-                                            }
-                                        });
-                                    } else if (datas.model.streetID == '' && data.resultNo == 0) {
-                                        this.$message({
-                                            type: 'success',
-                                            message: '保存成功!',
-                                            duration: 800,
-                                            onClose:()=>{
-                                                this.searchStreetApi();
                                             }
                                         });
                                     } else {
@@ -3077,10 +2870,6 @@
                         this.getAllBusinessDistrict();
                         this.searchRegionsApi();
                         break;
-                    case 'street':
-                        this.getAllBusinessDistrict();
-                        this.searchStreetApi();
-                        break;
                     case 'officeDistrict':
                         this.searchOfficeDistrictApi();
                         break;
@@ -3132,19 +2921,6 @@
                     this.zoneNameMatch = '';
                     this.regionsCurrentPage = 1;
                     this.searchRegionsApi();
-                }
-            },
-            streetSearch() {
-                if (this.streetSelectQ == 'jd') {
-                    this.streetNameMatch = this.inputStreetContent;
-                    this.districtNameMatch = '';
-                    this.streetCurrentPage = 1;
-                    this.searchStreetApi();
-                } else {
-                    this.districtNameMatch = this.inputStreetContent;
-                    this.streetNameMatch = '';
-                    this.streetCurrentPage = 1;
-                    this.searchStreetApi();
                 }
             },
 
@@ -3240,14 +3016,6 @@
                 // 如果超出最大页码则修改为最大页码
                 if(this.regionsToCurrentPage > maxPage){
                     this.regionsToCurrentPage =  maxPage;
-                }
-            },
-            streetToCurrentPageChange(){
-                // 总数量/每页显示数量向上取整 计算出最大页码
-                let maxPage = Math.ceil(this.streetTotal/this.streetPageSize);
-                // 如果超出最大页码则修改为最大页码
-                if(this.streetToCurrentPage > maxPage){
-                    this.streetToCurrentPage =  maxPage;
                 }
             },
 

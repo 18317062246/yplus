@@ -249,6 +249,8 @@ body {
     border-radius: 6px;
     margin-top: 10px;
     margin-left: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
 }
 #selectStyle {
     width: 245px;
@@ -285,7 +287,7 @@ body {
     flex-direction: column;
 }
 .layui-form .layui-input {
-    height: 28px;
+    height: 26px;
     background: #FFFFFF;
     border: 1px solid #E0E0E0;
     border-radius: 6px;
@@ -427,12 +429,6 @@ body {
     display: flex;
     width: 95px;
 }
-.CheckBox-six {
-    display: flex;
-    margin-right: 40px;
-    line-height: 15px;
-
-}
 .main-content-down {
     width: auto;
     height: 100%;
@@ -487,13 +483,3 @@ body {
 .selectMargin{
     margin-top: 6px
 }
-
-
-
-.link{
-    height: 28px;
-    display: block;
-    margin-top: 6px;
-    line-height: 28px;
-}
-

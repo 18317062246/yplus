@@ -156,13 +156,4 @@ public class GenerateHousePo implements Serializable {
      * 跳过以下楼层
      **/
     public Integer excludeFloorNumber;
-
-    /**
-     * 禁止开售
-     */
-    public Boolean noPublicSale;
-    /**
-     * 禁止开租
-     */
-    public Boolean noPublicRent;
 }

@@ -13,7 +13,6 @@ import com.centaline.hdc.entity.po.building.GenerateBuildingFloorPo;
 import com.centaline.hdc.service.dao.estate.BuildingDao;
 import com.centaline.hdc.service.dao.estate.BuildingFloorDao;
 import com.centaline.hdc.service.utils.CompareUtils.CompareUtils;
-import com.centaline.hdc.service.dao.estate.*;
 import com.centaline.hdc.service.service.baseInfo.OperationLogService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
@@ -208,7 +207,6 @@ public class BuildingFloorService {
                 String.format("批量新增栋座楼层:栋座ID %s 开始楼层 %s 结束楼层 %s", request.getModel().getBuildingID(), request.getModel().getStartFloor(), request.getModel().getTotalFloors()));
         return true;
     }
-
 
     public Boolean batchUpdateBuildingFloorBase(BatchGenerateBuildingFloorBaseRequest request) {
         if (CollectionUtils.isEmpty(request.getUpdateFloorIds()) || request.getBuildingID() == null) {

@@ -9,10 +9,6 @@ body .layui-layer-transferHtml .layui-layer-content {
     overflow: visible;
 }
 
-.select2-dropdown {
-    z-index: 2147483647 !important;
-}
-
 /*table th,table td{
     border: 1px solid black !important;
 }*/
@@ -43,11 +39,11 @@ body .layui-layer-transferHtml .layui-layer-content {
 }
 
 .selects-div-middlelarge{
-    width: 130px;
+    width: 120px;
 }
 
 .selects-div-middlelarge .layui-form-select{
-    width: 130px !important;
+    width: 120px !important;
 }
 
 .selects-div-middle .layui-form-select{
@@ -281,9 +277,7 @@ body {
     border-radius: 8px;
     margin-left: 9px;
 }
-.CaptionCont{
-    border-radius: 0px !important;
-}
+
 .selects {
     width: 180px;
     height: 25px;
@@ -397,13 +391,4 @@ body {
 
 .transferTop-p{
     height: 28px;line-height: 28px;margin-right:5px
-}
-
-
-.selectPropertyUsageDiv{
-    line-height: normal !important; margin-top: -4px;
-}
-
-.el-autocompleteDiv{
-    height: 54px;
 }

@@ -52,7 +52,7 @@ public class BuildingPo implements Serializable {
     /**
      * 栋座类型
      **/
-    @Compare(value = "栋座类型", enumName = "BuildingType")
+    @Compare(value = "栋座类型",enumName = "BuildingType")
     public Integer buildingType;
 
     /**
@@ -68,7 +68,7 @@ public class BuildingPo implements Serializable {
     /**
      * 建筑类型
      **/
-    @Compare(value = "建筑类型", enumName = "ArchitectureType")
+    @Compare(value = "建筑类型",enumName = "ArchitectureType")
     public Integer architectureType;
 
     /**
@@ -128,7 +128,7 @@ public class BuildingPo implements Serializable {
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_YEAR_FORMAT)
     @JsonFormat(pattern = JwtConstants.DATE_YEAR_FORMAT, timezone = "Asia/Shanghai")
-    @Compare(value = "竣工年份", pattern = JwtConstants.DATE_YEAR_FORMAT)
+    @Compare(value = "竣工年份",pattern = JwtConstants.DATE_YEAR_FORMAT)
     public Date completeYear;
 
     /**
@@ -139,7 +139,7 @@ public class BuildingPo implements Serializable {
     /**
      * 楼梯类型
      **/
-    @Compare(value = "楼梯类型", enumName = "StairType")
+    @Compare(value = "楼梯类型",enumName = "StairType")
     public Integer stairType;
 
     /**
@@ -332,12 +332,4 @@ public class BuildingPo implements Serializable {
      * 空调费  取楼层集合去重
      **/
     public String airFeeDescStr;
-    /**
-     * 禁止开售
-     */
-    public Boolean noPublicSale;
-    /**
-     * 禁止开租
-     */
-    public Boolean noPublicRent;
 }

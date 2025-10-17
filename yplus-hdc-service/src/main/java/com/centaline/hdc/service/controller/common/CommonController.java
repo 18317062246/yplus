@@ -1,24 +1,14 @@
 package com.centaline.hdc.service.controller.common;
 
 import com.centaline.hdc.entity.dto.DockerStatusResult;
-import com.centaline.hdc.entity.dto.request.clean.*;
-import com.github.pagehelper.PageInfo;
-import com.centaline.hdc.entity.dto.DataResult;
-import com.centaline.hdc.entity.dto.response.clean.ImportEstateResult;
-import com.centaline.hdc.entity.po.clean.CleanDataDifferentResultPo;
-import com.centaline.hdc.entity.po.clean.CleanPo;
-import com.centaline.hdc.entity.po.clean.CleanDataDifferentPo;
-import com.centaline.hdc.service.service.clean.CleanService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
 
 /**
  * 清洗工具服务
@@ -28,6 +18,7 @@ import java.util.List;
 @RequestMapping("common")
 @Api(tags="公共方法")
 public class CommonController {
+
     /**
      * docker check
      */
@@ -46,4 +37,5 @@ public class CommonController {
         log.info(formatter.format(today) + "docker-service-status-check");
         return result;
     }
+
 }

@@ -3,6 +3,7 @@ package com.centaline.hdc.web.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.centaline.hdc.entity.dto.request.estate.*;
+import com.centaline.hdc.entity.vo.EstateFrameDetailView;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.dubbo.impl.baseinfo.IAuthorizedUserDubboService;
 import com.centaline.hdc.dubbo.impl.baseinfo.IDistrictDubboService;
@@ -87,7 +88,6 @@ public class EstateController {
         String inCentaSpace = request.getParameter("inCentaSpace");
         model.addAttribute("inCentaSpace", inCentaSpace);
         model.addAttribute("cityValue", appConfig.getCityInfoId());
-        model.addAttribute("cityShortEname",appConfig.getCityInfoName());
         return "houseManage/index";
     }
 
@@ -110,7 +110,10 @@ public class EstateController {
                 "hdc.estate.manager.images.edit," +
                 "hdc.estate.manager.brochure.edit," +
                 "hdc.estate.manager.into-advantage.edit," +
-                "hdc.estate.manager.info-subway.edit";
+                "hdc.estate.manager.info-subway.edit,"+
+                "hdc.estate.manager.overview.edit,"+
+                "hdc.estate.manager.assorted.edit,"+
+                "hdc.estate.manager.port-property.edit";
         verifyPermissionsRequest.setCodes(Arrays.asList(codes.split(",")));
         DataResult<HashMap<String, Boolean>> dataResult = authorizedUserDubboService.verifyPermissions(verifyPermissionsRequest);
         model.addAttribute("estateId", estateId);
@@ -120,7 +123,7 @@ public class EstateController {
         }
         String inCentaSpace = request.getParameter("inCentaSpace");
         model.addAttribute("inCentaSpace", inCentaSpace);
-        model.addAttribute("cityShortEname",appConfig.getCityInfoName());
+        model.addAttribute("sensitive", appConfig.getSensitive());
         return "houseManage/estateDetail";
     }
 
@@ -152,6 +155,13 @@ public class EstateController {
     @ResponseBody
     public DataResult<Boolean> editBuilding(@RequestBody EditBuildingRequest request) {
         return buildingDubboService.editBuilding(request);
+    }
+
+    @PostMapping("editPeerCompanyEstateById")
+    @ResponseBody
+    public DataResult<Boolean> editPeerCompanyEstateById(@RequestBody EditPeerCompanyEstateRequest editPeerCompanyEstateRequest) {
+        DataResult<Boolean> dataResult = estateDubboService.EditPeerCompanyEstateById(editPeerCompanyEstateRequest);
+        return dataResult;
     }
 
     @PostMapping("getEstateSchoolByEstateId")

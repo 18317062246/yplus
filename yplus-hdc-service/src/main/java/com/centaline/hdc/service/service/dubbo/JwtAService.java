@@ -49,8 +49,9 @@ public class JwtAService {
         }
         return identity;
     }
+
     /**
-     *  验证a+ token 是否有效
+     * 验证a+ token 是否有效
      *
      * @param token
      * @return

@@ -29,7 +29,6 @@ public class BigEstateController {
         output.addAttribute("inCentaSpace", inCentaSpace);
         output.addAttribute("Title","大盘列表");
         output.addAttribute("cityValue", appConfig.getCityInfoId());
-        output.addAttribute("cityShortEname",appConfig.getCityInfoName());
         return "bigestate/managelist";
     }
 
@@ -44,7 +43,6 @@ public class BigEstateController {
     public String manageEdit(Model output,Integer estateID) {
         output.addAttribute("Title",estateID==null?"大盘新增":"大盘编辑");
         output.addAttribute("cityValue", appConfig.getCityInfoId());
-        output.addAttribute("cityShortEname",appConfig.getCityInfoName());
         return "bigestate/manageedit";
     }
 

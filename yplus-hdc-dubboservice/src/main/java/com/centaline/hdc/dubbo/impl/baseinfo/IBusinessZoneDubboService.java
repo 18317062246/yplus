@@ -36,9 +36,4 @@ public interface IBusinessZoneDubboService {
      * 根据城市id和片区id查询地理片区信息
      */
     DataResult<BusinessZonePo> getBusinessZoneById(GetBusinessZoneByIdRequest request);
-
-    /**
-     * 通过坐标获取所属板块/行政区
-     */
-    DataResult<BusinessZonePo> getBusinessZoneByLatLong(GetBusinessZoneByLatLongRequest request);
 }

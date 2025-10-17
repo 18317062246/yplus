@@ -21,11 +21,3 @@
                                         <div class="plus" onclick="reduceEstateAddress(this);" >-</div>
                                     </div>
 </script>
-
-<script type="text/x-jquery-tmpl" class="addDetailAddressHtml">
- <form class="layui-form" action="">
-    <input lay-verify="required" name="inputAddDetailAddress" id="name="inputAddDetailAddress""  class="layui-input inputAddDetailAddress" placeholder="请输入需要添加的地址"></input>
-    <div class="saveBtnLarge" name="btnAddDetailAddress" id="btnAddDetailAddress" lay-submit lay-filter="btnAddDetailAddress">提交</div>
- </form>
-
-</script>

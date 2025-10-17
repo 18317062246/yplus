@@ -3,8 +3,6 @@ package com.centaline.hdc.entity.po.house;
 import com.centaline.hdc.entity.constants.Compare;
 import lombok.Data;
 
-import java.math.BigInteger;
-
 /**
  *批量修改房间名称
  **/
@@ -35,4 +33,5 @@ public class SimpleHousePo {
      **/
     @Compare("楼层ID")
     public Long FloorId;
+
 }

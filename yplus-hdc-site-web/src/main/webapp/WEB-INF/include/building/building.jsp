@@ -10,7 +10,7 @@
                                         <div class="layui-inline selects-div-superlarge">
 <%--                                            <select cname="栋座" lay-ignore multiple="multiple" placeholder="请选择" class="estateSumo">
                                             </select>--%>
-                                            <select lay-ignore cname="楼盘" class="estateSumo2" id="estateSumo2" name="state" >
+                                            <select lay-ignore cname="栋座" class="estateSumo2" id="estateSumo2" name="state" >
                                                 <option></option>
                                             </select>
                                         </div>
@@ -119,7 +119,7 @@
 
 <!-- 新增栋座 -->
 <script type="text/x-jquery-tmpl" class="addBuildingHtmlTmpl">
-                            <form class="layui-form layui-form-pane openForm" action="" >
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
 
                                 <div class="popHeader">
                                     <div class="addSomeBuild">
@@ -144,7 +144,7 @@
 <script type="text/x-jquery-tmpl" id="addBuildingHtmlContentTopTmpl">
                                 <div class="contentTop">
                                     <div class="contentTop-one">
-                                        <div class="layui-form-item" style="width:680px">
+                                        <div class="layui-form-item">
                                             <label class="layui-form-label borderNone">栋座类型</label>
 <%--                                            <input type="radio" name="buildingType[{{= id}}{{= data[0].enumItemID}}]" lay-filter="buildingType[{{= id}}]" value="住宅" title="住宅" checked>
                                             <input type="radio" name="buildingType[{{= id}}]" lay-filter="buildingType[{{= id}}]" value="写字楼" title="写字楼">
@@ -205,18 +205,12 @@
                                             <input type="text" placeholder=""  name="elevatorRoomNumber[{{= id}}]"   class="layui-input inputWidth inputSmall" />
                                             <p class="square3">户</p>
                                         </div>
-                                        <div class="layui-inline cbx-addBuilding-jzkz">
-                                            <input id="noPublicRent[{{= id}}]" name="noPublicRent[{{= id}}]"  type="checkbox" name="" title="禁止开租" lay-skin="primary">
-                                        </div>
-                                        <div class="layui-inline cbx-addBuilding-jzks">
-                                            <input id="noPublicSale[{{= id}}]" name="noPublicSale[{{= id}}]"  type="checkbox" name="" title="禁止开售" lay-skin="primary">
-                                        </div>
-
                                     </div>
 
                                     <div class="contentTop-four">
-                                        <div class="layui-inline divAddress">
-                                            <jsp:include page="${cityShortEname}/building/part1.jsp"/>
+                                        <div class="layui-inline">
+                                            <p>栋座地址</p>
+                                            <input type="text" placeholder=""   name="address[{{= id}}]"   class="address layui-input inputWidth" />
                                         </div>
                                         <div class="layui-inline" style="display:none">
                                             <p >划盘用途</p>
@@ -260,8 +254,6 @@
 <script type="text/x-jquery-tmpl" class="batchAddBuildingBuildingTypeTmpl">
     {{each(i,buildingType) data}} <input type="radio" name="buildingType" {{if i==0}}checked{{/if}} lay-filter="buildingType" value="{{= buildingType.enumItemID}}" title="{{= buildingType.enumItemName}}"> {{/each}}
 </script>
-
-
 <script type="text/x-jquery-tmpl" class="batchAddBuildingHtmlContentTmpl">
 <form class="layui-form layui-form-pane" action="">
     <div class="batchAddBuildingContentTop">
@@ -316,10 +308,11 @@
                 至
             </div>
             <div class="layui-inline batchAddBuildingRoomNoRule">
-                <div style="display: flex;"><p>房号规则</p><p class="required-fields">（必填）</p></div>
-                <select class="" name="roomNoRule" lay-verify="required"   id="roomNoRule" lay-verify="" lay-filter="roomNoRule">
-                    <option value="">房号规则</option>
-                </select>
+                                                        <div style="display: flex;"><p>房号规则</p><p class="required-fields">（必填）</p></div>
+                                                <select class="" name="roomNoRule" lay-verify="required"   id="roomNoRule" lay-verify=""
+                                                        lay-filter="roomNoRule">
+                                                    <option value="">房号规则</option>
+                                                </select>
             </div>
 
         </div>
@@ -348,15 +341,7 @@
                 <input type="text" placeholder=""  name="elevatorRoomNumber"   class="layui-input inputWidth inputSmall" />
                 <p class="square3">户</p>
             </div>
-                                        <div class="layui-inline cbx-addBuilding-jzkz">
-                                            <input id="noPublicRent" name="noPublicRent"  type="checkbox" name="" title="禁止开租" lay-skin="primary">
-                                        </div>
-                                        <div class="layui-inline cbx-addBuilding-jzks">
-                                            <input id="noPublicSale" name="noPublicSale"  type="checkbox" name="" title="禁止开售" lay-skin="primary">
-                                        </div>
         </div>
-        <jsp:include page="${cityShortEname}/building/part2.jsp"/>
-
     </div>
         <div class="batchAddBuildingTwoBtn">
             <div id="cancelBatchAddBuildingHtml" class="cancelAdd">取消</div>
@@ -414,20 +399,13 @@
                                     <div class="inputBox-two">
                                         <div class="layui-inline">
                                             <p>梯户数</p>
-                                            <input type="text" placeholder=""  name="elevatorNumber" id="elevatorNumber"   class="layui-input inputWidth inputSmall3" />
-                                            <div  class="square4">梯</div>
+                                            <input type="text" placeholder=""  name="elevatorNumber" id="elevatorNumber"   class="layui-input inputWidth inputSmall2" />
+                                            <div  class="square2 marginLeft0">梯</div>
                                         </div>
-                                        <div class="layui-inline square4Left" >
+                                        <div class="layui-inline square3Left" >
                                             <p style="visibility:hidden">梯户数</p>
-                                            <input type="text" placeholder=""  name="elevatorRoomNumber" id="elevatorRoomNumber"  class="layui-input inputWidth inputSmall3 batchEditBuildingElevatorRoomNumber" />
-                                            <div  class="square4">户</div>
-                                        </div>
-
-                                        <div class="layui-inline cbx-editBuilding-jzkz">
-                                            <input id="noPublicRent" name="noPublicRent"  type="checkbox" name="" title="禁止开租" lay-skin="primary">
-                                        </div>
-                                        <div class="layui-inline cbx-editBuilding-jzks">
-                                            <input id="noPublicSale" name="noPublicSale"  type="checkbox" name="" title="禁止开售" lay-skin="primary">
+                                            <input type="text" placeholder=""  name="elevatorRoomNumber" id="elevatorRoomNumber"  class="layui-input inputWidth inputSmall2 batchEditBuildingElevatorRoomNumber" />
+                                            <div  class="square2 marginLeft0">户</div>
                                         </div>
                                     </div>
 
@@ -447,7 +425,8 @@
                                     </div>
 
                                     <div class="buildingAdress">
-                                        <jsp:include page="${cityShortEname}/building/part3.jsp"/>
+                                        <p>栋座地址</p>
+                                        <input   type="text" placeholder="" id="address" name="address" class="layui-input inputSize-two inputLarge2" />
                                     </div>
                                 </div>
                                 <div class="editBuildingTwoBtn">

@@ -10,21 +10,10 @@
                                     </div>
 </script>
 
-
-
 <script type="text/x-jquery-tmpl" id="portConfigurationTmpl">
                                 <div class="layui-inline marginRight">
                                     <p>{{= enumItemName}}</p>
                                     <input id="portConfiguration{{= enumItemID}}" value="{{= value}}" name="portConfiguration{{= enumItemID}}" type="text" placeholder="" class="layui-input inputWidth"/>
                                 </div>
 </script>
-
-<script type="text/x-jquery-tmpl" class="addDetailAddressHtml">
- <form class="layui-form" action="">
-    <input lay-verify="required" name="inputAddDetailAddress" id="name="inputAddDetailAddress""  class="layui-input inputAddDetailAddress" placeholder="请输入需要添加的地址"></input>
-    <div class="saveBtnLarge" name="btnAddDetailAddress" id="btnAddDetailAddress" lay-submit lay-filter="btnAddDetailAddress">提交</div>
- </form>
-
-</script>
-
 

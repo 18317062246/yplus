@@ -64,13 +64,13 @@ var newPagelist=function(obj) {
 
 var pageCommunityInfoList;
 $(function () {
-
-    verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.add");
     verifypermissions.verifyButtonPermission("hdc.estate-big.manager.delete");
 	//bindEstateName($("#communityNameSelect"),true,null,null,1,true);
 
-
+	if(!verifypermissions.verifyPagePermission("nav.hdc.estate-big.manager","无大盘权限")){
+		return
+	}
 
 	locationSelect2.bindCity(false,null,true,function () {
 		pageCommunityInfoList=newPagelist()

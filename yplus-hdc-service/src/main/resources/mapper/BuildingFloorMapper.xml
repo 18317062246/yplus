@@ -197,7 +197,47 @@
         @FloorName=#{floorName},
         <include refid="spParams" />
     </select>
-
+    <select id="batchUpdateBuildingFloorBase" resultType="java.lang.Integer">
+        UPDATE [dbo].[EST_BuildingFloor] SET
+        <if test="t.elevatorNumber!=null and t.elevatorNumber!=0 ">
+            ElevatorNumber=#{t.elevatorNumber},
+        </if>
+        <if test="t.elevatorRoomNumber!=null and t.elevatorRoomNumber!=0 ">
+            ElevatorRoomNumber=#{t.elevatorRoomNumber},
+        </if>
+        <if test="t.propertyManagementFeeDesc!=null and t.propertyManagementFeeDesc!='' ">
+            PropertyManagementFeeDesc=#{t.propertyManagementFeeDesc},
+        </if>
+        <if test="t.floorHight!=null and t.floorHight!=0 ">
+            FloorHight=#{t.floorHight},
+        </if>
+        <if test="t.propertyRightYears!=null and t.propertyRightYears!=0 ">
+            PropertyRightYears=#{t.propertyRightYears},
+        </if>
+        <if test="t.waterType!=null and t.waterType!='' ">
+            WaterType=#{t.waterType},
+        </if>
+        <if test="t.electricityType!=null and t.electricityType!='' ">
+            ElectricityType=#{t.electricityType},
+        </if>
+        <if test="t.airConditioningOpenTime!=null and t.airConditioningOpenTime!='' ">
+            AirConditioningOpenTime=#{t.airConditioningOpenTime},
+        </if>
+        <if test="t.airFeeDesc!=null and t.airFeeDesc!='' ">
+            AirFeeDesc=#{t.airFeeDesc},
+        </if>
+        <if test="t.airFeeType!=null and t.airFeeType!=0 ">
+            AirFeeType=#{t.airFeeType},
+        </if>
+        [UpdateTime]=GETDATE(),
+        UpdateUserNo=#{t.updateUserNo},
+        UpdateUserName=#{t.updateUserName}
+        WHERE  [FloorID] IN
+        <foreach item="item" collection="floorIds" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        AND [BuildingID] = #{buildingID}
+    </select>
     <select id="updateBatchByIds"  resultType="java.lang.Integer">
         DECLARE @IDs [dbo].[TYPE_TABLE_intID]
         insert into @IDs values
@@ -291,45 +331,4 @@
     <update id="updateBuildingFloorElectricityAndWaterTypeForHouseId" parameterType="com.centaline.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo">
         UPDATE [dbo].[EST_BuildingFloor] SET ElectricityType=#{electricityType},WaterType=#{waterType} WHERE FloorID=#{floorID}
     </update>
-    <select id="batchUpdateBuildingFloorBase" resultType="java.lang.Integer">
-        UPDATE [dbo].[EST_BuildingFloor] SET
-        <if test="t.elevatorNumber!=null and t.elevatorNumber!=0 ">
-            ElevatorNumber=#{t.elevatorNumber},
-        </if>
-        <if test="t.elevatorRoomNumber!=null and t.elevatorRoomNumber!=0 ">
-            ElevatorRoomNumber=#{t.elevatorRoomNumber},
-        </if>
-        <if test="t.propertyManagementFeeDesc!=null and t.propertyManagementFeeDesc!='' ">
-            PropertyManagementFeeDesc=#{t.propertyManagementFeeDesc},
-        </if>
-        <if test="t.floorHight!=null and t.floorHight!=0 ">
-            FloorHight=#{t.floorHight},
-        </if>
-        <if test="t.propertyRightYears!=null and t.propertyRightYears!=0 ">
-            PropertyRightYears=#{t.propertyRightYears},
-        </if>
-        <if test="t.waterType!=null and t.waterType!='' ">
-            WaterType=#{t.waterType},
-        </if>
-        <if test="t.electricityType!=null and t.electricityType!='' ">
-            ElectricityType=#{t.electricityType},
-        </if>
-        <if test="t.airConditioningOpenTime!=null and t.airConditioningOpenTime!='' ">
-            AirConditioningOpenTime=#{t.airConditioningOpenTime},
-        </if>
-        <if test="t.airFeeDesc!=null and t.airFeeDesc!='' ">
-            AirFeeDesc=#{t.airFeeDesc},
-        </if>
-        <if test="t.airFeeType!=null and t.airFeeType!=0 ">
-            AirFeeType=#{t.airFeeType},
-        </if>
-        [UpdateTime]=GETDATE(),
-        UpdateUserNo=#{t.updateUserNo},
-        UpdateUserName=#{t.updateUserName}
-        WHERE  [FloorID] IN
-        <foreach item="item" collection="floorIds" open="(" close=")" separator=",">
-            #{item}
-        </foreach>
-        AND [BuildingID] = #{buildingID}
-    </select>
 </mapper>

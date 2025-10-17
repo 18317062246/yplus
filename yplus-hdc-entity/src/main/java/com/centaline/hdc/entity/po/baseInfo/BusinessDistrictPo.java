@@ -12,12 +12,12 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * 住宅战区（城区）
+ * 业务行政区 Table
  * */
 @Data
 public class BusinessDistrictPo implements Serializable {
     /**
-     * 住宅战区（城区）id
+     * 行政区id
      */
     public Integer businessDistrictID;
     /**
@@ -25,17 +25,17 @@ public class BusinessDistrictPo implements Serializable {
      */
     public Integer cityID;
     /**
-     * 住宅战区（城区）名称
+     * 行政区名称
      */
     @Compare("住宅战区名称")
     public String businessDistrictName;
     /**
-     * 住宅战区（城区）名字全拼
+     * 片区名字全拼
      */
     public String fullPY;
 
     /**
-     * 住宅战区（城区）名字拼音首字母
+     * 片区名字拼音首字母
      */
     public String firstPY;
     /**

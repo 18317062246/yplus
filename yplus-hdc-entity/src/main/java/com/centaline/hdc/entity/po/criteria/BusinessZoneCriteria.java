@@ -32,10 +32,6 @@ public class BusinessZoneCriteria  extends BaseCriteria implements Serializable 
      * 行政区id
      */
     public String orderBySQL = orderBySQL();
-    /**
-     * 归属部门
-     **/
-    public String departmentNameMatch;
 
     @Override
     public String orderBySQL() {

@@ -73,6 +73,11 @@ public class CommunityInfoView {
      **/
     public String isLock;
 
+    /**
+     * 是否主营楼盘
+     **/
+    public String isMainEstate;
+
     private Integer propertyNumber;
 
 
@@ -172,9 +177,5 @@ public class CommunityInfoView {
      **/
     public String shopZoneName;
 
-    public String marketLevel;
 
-    public String parentEstateName;
-
-    public Integer parentEstateID;
 }

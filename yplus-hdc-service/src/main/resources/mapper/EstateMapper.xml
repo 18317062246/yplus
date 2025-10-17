@@ -22,6 +22,7 @@
       ,E.[CertName]
       ,E.[CertNameFullPY]
       ,E.[CertNameFirstPY]
+      ,E.[PropertyRight]
       ,E.[ArchitectureType]
       ,E.[BuildingArea]
       ,E.[CertAddress]
@@ -104,6 +105,8 @@
       ,E.[Sync_FangYouQuan] AS SyncFangYouQuan
       ,E.[PlanHouseNumber]
       ,E.[IsNewEstate]
+      ,E.[IsMainEstate]
+      ,E.[IsCertificate]
       ,E.[ProxyBeginTime]
       ,E.[ProxyEndTime]
       ,E.[ElectricityType]
@@ -136,12 +139,6 @@
       ,E.[UpdateUserName]
       ,E.[FloorHeightType]
       ,E.[DistrictType]
-      ,E.[DepartmentName]
-      ,E.[ParentEstateName]
-      ,E.[ParentEstateAlias]
-      ,E.[IsLuxurious]
-      ,E.[StreetID]
-      ,E.[StreetName]
     </sql>
     <sql id="spParams">
         <if test="cityID!=null and cityID > 0">
@@ -153,12 +150,9 @@
         <if test="gscopeID!=null  and gscopeID > 0">
       @GscopeID=#{gscopeID},
         </if>
-      <if test="zoneID!=null and zoneID > 0">
-        @ZoneID=#{zoneID},
-      </if>
-      <if test="streetID!=null and streetID > 0">
-        @StreetID=#{streetID},
-      </if>
+        <if test="zoneID!=null and zoneID > 0">
+      @ZoneID=#{zoneID},
+        </if>
         <if test="estateType!=null">
       @EstateType=#{estateType},
         </if>
@@ -169,7 +163,7 @@
       @EstateNameFirstPY=#{estateNameFirstPY},
         </if>
         <if test="estateAlias!=null">
-        @EstateAlias=#{estateAlias},
+      @EstateAlias=#{estateAlias},
         </if>
         <if test="certName!=null">
       @CertName=#{certName},
@@ -179,6 +173,9 @@
         </if>
         <if test="certNameFirstPY!=null">
       @CertNameFirstPY=#{certNameFirstPY},
+        </if>
+        <if test="propertyRight!=null">
+      @PropertyRight=#{propertyRight},
         </if>
         <if test="architectureType!=null">
       @ArchitectureType=#{architectureType},
@@ -409,9 +406,15 @@
         <if test="planHouseNumber!=null">
       @PlanHouseNumber=#{planHouseNumber},
         </if>
-        <if test="isNewEstate!=null">
-      @IsNewEstate=#{isNewEstate},
-        </if>
+      <if test="isNewEstate!=null">
+        @IsNewEstate=#{isNewEstate},
+      </if>
+      <if test="isMainEstate!=null">
+        @IsMainEstate=#{isMainEstate},
+      </if>
+      <if test="isCertificate!=null">
+        @IsCertificate=#{isCertificate},
+      </if>
       <if test="proxyBeginTime!=null">
          @ProxyBeginTime=#{proxyBeginTime},
       </if>
@@ -454,9 +457,6 @@
       <if test="noPublic!=null">
         @NoPublic=#{noPublic},
       </if>
-      <if test="IsLuxurious!=null">
-        @IsLuxurious=#{isLuxurious},
-      </if>
       <if test="elevatorNumber!=null">
         @ElevatorNumber=#{elevatorNumber},
       </if>
@@ -491,38 +491,11 @@
         <if test="estateName!=null and estateName!='' ">
             AND ( EstateName LIKE '%'+ #{estateName} + '%' OR [EstateAlias] LIKE '%' + #{estateName}+ '%' OR  [EstateNameFirstPY]  LIKE '%'+ LOWER(#{estateName}) + '%')
         </if>
-      <if test="certName!=null and certName!='' ">
-        AND ( CertName LIKE #{certName}+ '%'  OR  [CertNameFirstPY]  LIKE '%'+ LOWER(#{certName}) + '%')
-      </if>
-        <if test="estateAlias!=null and estateAlias!='' ">
-          AND EstateAlias LIKE '%'+ #{estateAlias} + '%'
-        </if>
-        <if test="departmentName!=null and departmentName!='' ">
-           AND DepartmentName LIKE '%'+ #{departmentName} + '%'
+        <if test="certName!=null and certName!='' ">
+            AND ( CertName LIKE #{certName}+ '%'  OR  [CertNameFirstPY]  LIKE '%'+ LOWER(#{certName}) + '%')
         </if>
         <if test="detailAddress!=null and detailAddress!='' ">
-          AND EstateID IN (
-          SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE  WITH(NOLOCK)
-          INNER JOIN [dbo].[EST_EstateAddress] OA ON OA.AddressID=OE.AddressID
-          WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddress} + '%'
-          )
-        </if>
-        <if test="bigEstateName!=null and bigEstateName!='' ">
-          AND ParentEstateID IN (
-          SELECT  [EstateID] FROM [dbo].[EST_Estate] WITH(NOLOCK) WHERE
-           ( EstateName LIKE '%'+ #{bigEstateName} + '%' OR  [EstateNameFirstPY]  LIKE '%'+ LOWER(#{bigEstateName}) + '%') AND [IsBigEstate]=1 AND [IsDelete]=0
-          )
-        </if>
-        <if test="detailAddressForBig!=null and detailAddressForBig!='' ">
-          AND ParentEstateID IN (
-            SELECT OE.[EstateID]  FROM [dbo].[ORM_EstateAddress] OE
-            INNER JOIN [dbo].[EST_EstateAddress] OA
-            ON OA.AddressID=OE.AddressID
-            WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OA.Address  LIKE '%'+ #{detailAddressForBig} + '%'
-          )
-        </if>
-        <if test="marketLevel!=null and marketLevel>0 ">
-          AND Marketlevel =#{marketLevel}
+            AND DetailAddress LIKE #{detailAddress}+ '%'
         </if>
         <if test="districtID!=null and districtID>0 ">
             AND DistrictID =#{districtID}
@@ -548,6 +521,15 @@
         <if test="isBigEstate!=null">
             AND IsBigEstate =#{isBigEstate}
         </if>
+        <if test="isMainEstate!=null  and isMainEstate==true">
+          AND IsMainEstate =#{isMainEstate}
+        </if>
+        <if test="isMainEstate!=null and isMainEstate==false">
+          AND (IsMainEstate =#{isMainEstate} OR IsMainEstate IS NULL )
+        </if>
+        <if test="isCertificate!=null">
+          AND IsCertificate =#{isCertificate}
+        </if>
         <if test="parentEstateID!=null and parentEstateID!=0 ">
             AND ParentEstateID =#{parentEstateID}
         </if>
@@ -567,12 +549,11 @@
                 </foreach>
             )
         </if>
+
         <if test="isHouseTypeImgLock!=null ">
             AND  IsHouseTypeImgLock = #{isHouseTypeImgLock}
         </if>
-        <if test="isEstateImgLock!=null  and isEstateImgLock==true">
-          AND IsEstateImgLock = #{isEstateImgLock}
-        </if>
+
         <if test="isLock!=null  and isLock==true">
             AND IsLock = #{isLock}
         </if>
@@ -601,7 +582,7 @@
             AND EstateID IN (
             SELECT
             [EstateID]
-            FROM [V_HDC_ORM_Estate_Station]  WITH(NOLOCK) WHERE LineID = #{lineID}
+            FROM [V_HDC_ORM_Estate_Station] WHERE LineID = #{lineID}
             <if test="stationID!=null  and stationID!=0">
                 AND StationID = #{stationID}
             </if>
@@ -846,6 +827,36 @@
     ORDER BY HouseTypeName DESC
   </select>
 
+
+  <!--获取户型图信息 A+-->
+  <select id="searchHouseTypeImgForEstate"  parameterType="com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria"  resultType="com.centaline.hdc.entity.po.house.HouseTypeImgPo" >
+    SELECT [HouseTypeImgID]
+            ,[EstateID]
+            ,[HouseTypeName]
+            ,[RoomNumber]
+            ,[HallNumber]
+            ,[ToiletNumber]
+            ,[BalconyNumber]
+            ,[KitchenNumber]
+            ,[GardenNumber]
+            ,[BuildingArea]
+            ,[ActualArea]
+            ,[ShareArea]
+            ,[ImgPath]
+            ,[HouseTypeDESC]
+            ,[IsDelete]
+            ,[IsMain]
+            ,[CreateTime]
+            ,[UpdateTime]
+    FROM [dbo].[EST_HouseTypeImg] WITH (NOLOCK) WHERE [IsDelete] = 0 AND  EstateID = #{estateID}
+    <if test="roomNumber!=null and roomNumber!=0">
+      AND RoomNumber = #{roomNumber}
+    </if>
+    <if test="houseTypeName!=null ">
+      AND HouseTypeName LIKE '%'+ #{houseTypeName} + '%'
+    </if>
+    ORDER BY HouseTypeName DESC
+  </select>
   <!--查找正在使用的户型图-->
   <select id="getInUseHouseTypeImgByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Long">
     SELECT O.HouseTypeImgID
@@ -876,15 +887,9 @@
         </if>
       DECLARE @StationIds [dbo].[TYPE_TABLE_intID]
       <if test="stationIds!=null and stationIds.size()>0">
-        <foreach collection="stationIds" item="item" index="index" open="" close="" separator="">
-          INSERT INTO @StationIds VALUES(#{item});
-        </foreach>
-      </if>
-      DECLARE @AddressIds [dbo].[TYPE_TABLE_intID]
-      <if test="detailAddressList!=null and detailAddressList.size()>0">
-        <foreach collection="detailAddressList" item="item" index="index" open="" close="" separator="">
-          INSERT INTO @AddressIds VALUES(#{item.addressID});
-        </foreach>
+          <foreach collection="stationIds" item="item" index="index" open="" close="" separator="">
+              INSERT INTO @StationIds VALUES(#{item});
+          </foreach>
       </if>
       DECLARE @EstatePropertyUsages [dbo].[TYPE_TABLE_intID]
       <if test="propertyUsages!=null and propertyUsages.size()>0">
@@ -898,20 +903,12 @@
         INSERT INTO @MappingEstateIds VALUES(#{item});
       </foreach>
     </if>
-    DECLARE @PropertyRightIds [dbo].[TYPE_TABLE_intID]
-    <if test="propertyRightList!=null and propertyRightList.size()>0">
-      <foreach collection="propertyRightList" item="item" index="index" open="" close="" separator="">
-        INSERT INTO @PropertyRightIds VALUES(#{item});
-      </foreach>
-    </if>
         EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
             @OperationType='ADD',
             @SchoolIDs=@SchoolIds,
             @StationIDs=@StationIds,
-            @AddressIds=@AddressIds,
             @EstatePropertyUsages =@EstatePropertyUsages,
             @MappingEstateIds =@MappingEstateIds,
-            @PropertyRightIds =@PropertyRightIds,
       <include refid="spParams" ></include>
   </select>
 
@@ -1027,12 +1024,6 @@
                 INSERT INTO @StationIds VALUES(#{item});
             </foreach>
         </if>
-      DECLARE @AddressIds [dbo].[TYPE_TABLE_intID]
-      <if test="detailAddressList!=null and detailAddressList.size()>0">
-        <foreach collection="detailAddressList" item="item" index="index" open="" close="" separator="">
-          INSERT INTO @AddressIds VALUES(#{item.addressID});
-        </foreach>
-      </if>
         DECLARE @EstatePropertyUsages [dbo].[TYPE_TABLE_intID]
         <if test="propertyUsages!=null and propertyUsages.size()>0">
             <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
@@ -1045,23 +1036,15 @@
           INSERT INTO @MappingEstateIds VALUES(#{item});
         </foreach>
       </if>
-      DECLARE @PropertyRightIds [dbo].[TYPE_TABLE_intID]
-      <if test="propertyRightList!=null and propertyRightList.size()>0">
-        <foreach collection="propertyRightList" item="item" index="index" open="" close="" separator="">
-          INSERT INTO @PropertyRightIds VALUES(#{item});
-        </foreach>
-      </if>
       DECLARE @IDs [dbo].[TYPE_TABLE_intID]
       INSERT INTO @IDs VALUES(#{estateID})
       EXEC [dbo].[SP_HDC_EDIT_EST_Estate]
-            @OperationType = 'UPDATE',
-            @EstateIDs = @IDs,
-            @SchoolIDs = @SchoolIds,
-            @AddressIds = @AddressIds,
-            @StationIDs = @StationIds,
-            @EstatePropertyUsages = @EstatePropertyUsages,
-            @MappingEstateIds = @MappingEstateIds,
-            @PropertyRightIds = @PropertyRightIds,
+		   @OperationType = 'UPDATE',
+           @EstateIDs = @IDs,
+           @SchoolIDs = @SchoolIds,
+           @StationIDs = @StationIds,
+           @EstatePropertyUsages = @EstatePropertyUsages,
+           @MappingEstateIds = @MappingEstateIds,
         <include refid="spParams" />
     </update>
 
@@ -1076,15 +1059,7 @@
             <foreach collection="allHouseTypeImg" item="item" index="index" open="(" close=")" separator=",">
                 #{item}
             </foreach>
-        </if>;
-      DELETE FROM [dbo].[ORM_House_HouseTypeImg] WHERE HouseTypeImgID IN
-      (
-      select HouseTypeImgID from [dbo].[EST_HouseTypeImg] where IsDelete=1 and EstateID= #{estateID}
-      );
-      UPDATE [EST_House] SET UpdateTime= GETDATE(),[IsHouseTypeImgLinked] = 0 WHERE HouseTypeImgID IN
-      (
-      select HouseTypeImgID from [dbo].[EST_HouseTypeImg] where IsDelete=1 and EstateID= #{estateID}
-      );
+        </if>
     </update>
     <!--获取物业类型列表-->
     <select id="getPropertyUsagesByEstateId" resultType="com.centaline.hdc.entity.po.enumItem.EnumItemPo">
@@ -1206,117 +1181,6 @@
     </foreach>
   </select>
 
-  <!--获取楼盘地址列表-->
-  <select id="getEstateAddressByIds" resultType="com.centaline.hdc.entity.po.estate.EstateAddressPo" parameterType="java.lang.Integer">
-    SELECT OE.ID,OE.[AddressID],OE.[EstateID],OA.[Address] FROM [dbo].[ORM_EstateAddress] OE
-    INNER JOIN [dbo].[EST_EstateAddress] OA ON OA.AddressID=OE.AddressID
-    WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0 AND OE.[EstateID] IN
-    <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
-      #{item}
-    </foreach>
-  </select>
-  <!--查看地址是否存在-->
-  <select id="existEstateAddress" resultType="java.lang.Integer" parameterType="java.lang.String">
-    SELECT COUNT(1) FROM [dbo].[EST_EstateAddress]  WITH(NOLOCK) WHERE [Address]=#{value}
-  </select>
-
-  <select id="insertEstateAddress" parameterType="java.lang.String" resultType="java.lang.Integer">
-    INSERT INTO [dbo].[EST_EstateAddress]
-    ([Address]
-      ,[IsDelete]
-      ,[CreateTime]
-      ,[UpdateTime])
-    VALUES
-      (#{value}
-            ,0
-            ,GETDATE()
-            ,GETDATE());
-    SELECT SCOPE_IDENTITY()
-  </select>
-
-  <select id="getPropertyRightByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
-    SELECT [PropertyRight] FROM [dbo].[EST_EstatePropertyRight]  WITH(NOLOCK) WHERE [EstateID]=#{value}
-  </select>
-
-  <!--搜索楼盘地址-->
-  <select id="searchEstateAddress" resultType="com.centaline.hdc.entity.po.estate.EstateAddressPo" parameterType="com.centaline.hdc.entity.po.criteria.EstateAddressCriteria">
-    SELECT
-    <if test="count != null">
-      TOP ${count}
-    </if>
-           OA.ID,OE.[AddressID],OA.[EstateID],OE.[Address] FROM [dbo].[EST_EstateAddress] OE  WITH(NOLOCK)
-    LEFT JOIN [dbo].[ORM_EstateAddress] OA  WITH(NOLOCK) ON OA.AddressID=OE.AddressID
-    WHERE OA.[IsDelete]=0 AND OE.[IsDelete]=0
-    <if test="parentEstateID != null and parentEstateID!=0">
-      AND OA.[EstateID] IN(
-        SELECT [EstateID] FROM  [dbo].[EST_Estate]  WITH(NOLOCK) WHERE [ParentEstateID]=#{parentEstateID} OR [EstateID]=#{parentEstateID}
-      )
-    </if>
-    <if test="estateIds!=null and estateIds.size() >0">
-      AND OA.[EstateID] IN
-      <foreach collection="estateIds" item="item" index="index" open="(" close=")" separator=",">
-        #{item}
-      </foreach>
-    </if>
-    <if test="address != null and address!=''">
-        AND OE.[Address]  LIKE '%'+ #{address} + '%'
-    </if>
-  </select>
-
-  <!--转移图库-->
-  <update id="transferEstateImages"  >
-    <if test="imgTypes!=null and imgTypes.size() >0">
-      UPDATE [dbo].[EST_EstateImg] SET [EstateID]=#{targetEstateId},IsDefault=0,UpdateTime= GETDATE() WHERE
-      [EstateID]=#{sourceEstateId} AND IsDelete=0
-      AND ImgType IN
-      <foreach collection="imgTypes" item="item" index="index" open="(" close=")" separator=",">
-        #{item}
-      </foreach>
-    </if>
-  </update>
-  <!--转移户型图-->
-  <update id="transferEstateImagesForHouseType">
-    UPDATE [dbo].[EST_HouseTypeImg] SET [EstateID]=#{targetEstateId},UpdateTime= GETDATE() WHERE
-    [EstateID]=#{sourceEstateId} AND IsDelete=0
-  </update>
-  <!--验证户型图是否被使用-->
-  <select id="checkHouseTypeImageUseHouse" resultType="java.lang.Integer" parameterType="java.lang.Long">
-    SELECT count(1)
-    FROM [dbo].[EST_House] H WITH (NOLOCK)
-    LEFT JOIN [dbo].[ORM_House_HouseTypeImg] O WITH (NOLOCK) ON H.HouseID = O.HouseID
-    WHERE H.IsDelete = 0 AND O.HouseTypeImgID = #{value}
-  </select>
-
-
-  <!--获取户型图信息 A+-->
-  <select id="searchHouseTypeImgForEstate"  parameterType="com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria"  resultType="com.centaline.hdc.entity.po.house.HouseTypeImgPo" >
-    SELECT [HouseTypeImgID]
-    ,[EstateID]
-    ,[HouseTypeName]
-    ,[RoomNumber]
-    ,[HallNumber]
-    ,[ToiletNumber]
-    ,[BalconyNumber]
-    ,[KitchenNumber]
-    ,[GardenNumber]
-    ,[BuildingArea]
-    ,[ActualArea]
-    ,[ShareArea]
-    ,[ImgPath]
-    ,[HouseTypeDESC]
-    ,[IsDelete]
-    ,[IsMain]
-    ,[CreateTime]
-    ,[UpdateTime]
-    FROM [dbo].[EST_HouseTypeImg] WITH (NOLOCK) WHERE [IsDelete] = 0 AND  EstateID = #{estateID}
-    <if test="roomNumber!=null and roomNumber!=0">
-      AND RoomNumber = #{roomNumber}
-    </if>
-    <if test="houseTypeName!=null ">
-      AND HouseTypeName LIKE '%'+ #{houseTypeName} + '%'
-    </if>
-    ORDER BY HouseTypeName DESC
-  </select>
   <!--判断楼盘是否存在 - 住宅战区-->
   <select id="existsEstateBusinessDistrictID" resultType="java.lang.Integer">
     SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Estate] AS E
@@ -1324,7 +1188,6 @@
     AND E.[IsRecycleBin] = 0
     AND E.BusinessDistrictID = #{businessDistrictID}
     AND E.EstateName = LTRIM(RTRIM(#{estateName}))
-    AND E.IsBigEstate =#{isBigEstate}
     <if test="estateId!=null and estateId!=0">
       AND EstateID != #{estateId}
     </if>
@@ -1336,7 +1199,6 @@
     AND E.[IsRecycleBin] = 0
     AND E.ShopDistrictID = #{shopDistrictID}
     AND E.EstateName = LTRIM(RTRIM(#{estateName}))
-    AND E.IsBigEstate =#{isBigEstate}
     <if test="estateId!=null and estateId!=0">
       AND EstateID != #{estateId}
     </if>
@@ -1349,12 +1211,10 @@
     AND E.[IsRecycleBin] = 0
     AND E.OfficeDistrictID = #{officeDistrictID}
     AND E.EstateName = LTRIM(RTRIM(#{estateName}))
-    AND E.IsBigEstate =#{isBigEstate}
     <if test="estateId!=null and estateId!=0">
       AND EstateID != #{estateId}
     </if>
   </select>
-
   <!--根据楼盘id 修改楼盘信息 UPDATE-->
   <update id="updatePeerCompanyEstateById" >
     DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
@@ -1370,5 +1230,4 @@
     @EstateID =  #{estateID},
     @PeerCompanyEstates = @PeerCompanyEstates
   </update>
-
 </mapper>

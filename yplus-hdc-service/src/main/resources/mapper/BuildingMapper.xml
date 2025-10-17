@@ -56,8 +56,6 @@
       ,B.AirConditioningOpenTimeStr
       ,B.AirFeeDescStr
       ,B.SchoolNameStr
-      ,B.NoPublicSale
-      ,B.NoPublicRent
     </sql>
     <sql id="selectFromBuilding">
         SELECT
@@ -206,12 +204,6 @@
         <if test="updateUserName!=null">
             @UserName = #{updateUserName},
         </if>
-        <if test="noPublicSale!=null">
-            @NoPublicSale = #{noPublicSale},
-        </if>
-        <if test="noPublicRent!=null">
-            @NoPublicRent = #{noPublicRent},
-        </if>
         <if test="updateUserNo!=null">
             @UserNo = #{updateUserNo}
         </if>
@@ -250,7 +242,7 @@
                 INSERT INTO @SchoolIds VALUES(#{item});
             </foreach>
         </if>
-        EXEC [dbo].[SP_HDC_EDIT_EST_Building]
+        EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
         @OperationType ='BATCHADD',
         @EstateID = #{estateID},
         <if test="buildingType!=null">
@@ -334,17 +326,8 @@
         <if test="buildingArea!=null">
         @BuildingArea = #{buildingArea},
         </if>
-        <if test="noPublicSale!=null">
-            @NoPublicSale = #{noPublicSale},
-        </if>
-        <if test="noPublicRent!=null">
-            @NoPublicRent = #{noPublicRent},
-        </if>
         <if test="denyUpdateFloor!=null">
         @DenyUpdateFloor = #{denyUpdateFloor},
-        </if>
-        <if test="address!=null">
-            @Address = #{address},
         </if>
         @SchoolIds = @SchoolIds
     </select>
@@ -390,11 +373,11 @@
         DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
         <if test="buildingPeerCompanyEstates!=null and buildingPeerCompanyEstates.size() >0">
             <foreach collection="buildingPeerCompanyEstates" item="item" index="index" open="" close="" separator="">
-                <if test="item.peerEstate!=null and item.peerEstate!='' ">
+                 <if test="item.peerEstate!=null and item.peerEstate!='' ">
                     INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(
                     #{item.enumItemID},#{item.peerEstate}
                     );
-                </if>
+                 </if>
             </foreach>
         </if>
         DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]

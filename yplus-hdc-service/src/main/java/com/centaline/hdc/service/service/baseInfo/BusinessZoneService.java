@@ -1,11 +1,8 @@
 package com.centaline.hdc.service.service.baseInfo;
 
 import com.centaline.hdc.entity.dto.request.businessZone.*;
-import com.centaline.hdc.entity.dto.request.gscope.GetGscopeByLatLongRequest;
-import com.centaline.hdc.entity.po.baseInfo.GscopePo;
 import com.centaline.hdc.service.config.ServiceAppConfig;
 import com.centaline.hdc.service.dao.baseInfo.BusinessZoneDao;
-import com.centaline.hdc.service.dao.baseInfo.StreetDao;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.entity.dto.ResultCode;
 import com.centaline.hdc.entity.po.baseInfo.BusinessZonePo;
@@ -18,7 +15,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 
@@ -30,12 +26,7 @@ public class BusinessZoneService {
     @Autowired
     private BusinessZoneDao businessZoneDao;
     @Autowired
-    private StreetDao streetDao;
-    @Autowired
     private OperationLogService operationLogService;
-    @Autowired
-    private GeometryService geometryService;
-
     @Autowired
     private ServiceAppConfig serviceAppConfig;
     /**
@@ -49,6 +40,7 @@ public class BusinessZoneService {
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.BusinessZoneExists.getCode().toString());
         }
+
         BusinessZonePo result = businessZoneDao.insert(request.getModel());
 
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Zone, OpertionTypeEnum.Add, String.format("新增住宅片区：%s", request.getModel().getZoneName()));
@@ -75,6 +67,7 @@ public class BusinessZoneService {
         if (checkName > 0) {
             throw new RuntimeException(ResultCode.BusinessZoneExists.getCode().toString());
         }
+
         Integer result = businessZoneDao.updateById(request.getModel());
         BusinessZonePo businessZone = businessZoneDao.getById(request.getModel().getZoneID());
 
@@ -149,16 +142,4 @@ public class BusinessZoneService {
         Integer count = businessZoneDao.getByCityAndBusinessZone(request.getCityId(), request.getZoneId(), request.getZoneName());
         return count > 0;
     }
-    /**
-     * 通过坐标获取所属板块/行政区
-     */
-    public BusinessZonePo getBusinessZoneByLatLong(GetBusinessZoneByLatLongRequest request) {
-        if (request.latitudes == null ||
-                request.longitudes == null
-        ) {
-            throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
-        }
-        return geometryService.getBusinessZoneByLatLong(request.getLongitudes(), request.getLatitudes());
-    }
-
 }

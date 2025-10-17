@@ -301,7 +301,7 @@ body {
 /* 内容框卡片部分 */
 .main-middle {
     /* width: 1410px; */
-    /*height: 650px;*/
+    height: 650px;
     background-color: #fff;
     border-radius: 6px;
     margin-left: 10px;

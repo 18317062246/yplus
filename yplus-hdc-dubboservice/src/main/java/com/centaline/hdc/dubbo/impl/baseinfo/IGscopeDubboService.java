@@ -45,12 +45,7 @@ public interface IGscopeDubboService {
 
 
     /**
-     * 通过行政区ID查询板块信息
+     * 通过行政区ID查询版块信息
      */
     DataResult<List<GscopePo>> getGScopeByDistrictId(GetGscopeByDistrictIdRequest request);
-
-    /**
-     * 通过坐标获取所属板块/行政区
-     */
-    DataResult<GscopePo> getGscopeByLatLong(GetGscopeByLatLongRequest request);
 }

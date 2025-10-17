@@ -296,6 +296,7 @@ body {
     margin-top: 20px;
     background-color: #fff;
     overflow: hidden;
+    margin-bottom: 10px;
 }
 .main-bottom .main-bottom-btns {
     display: flex;

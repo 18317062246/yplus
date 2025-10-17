@@ -1,7 +1,5 @@
 package com.centaline.hdc.entity.vo;
 
-import com.centaline.hdc.entity.constants.Compare;
-import com.centaline.hdc.entity.po.estate.EstateAddressPo;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.centaline.hdc.entity.constants.JwtConstants;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
@@ -49,13 +47,6 @@ public class EstateFrameDetailView {
     private String detailAddress;
 
     /**
-     * 详细地址 20230807修改 上海存在多个地址
-     * 编辑时需要传入 ID,estateid,addressid,Address
-     * 新增时关联楼盘的地址需要传入 AddressID,Address
-     **/
-    public List<EstateAddressPo> detailAddressList;
-
-    /**
      * 宗地号
      */
     public String landNumber;
@@ -63,6 +54,7 @@ public class EstateFrameDetailView {
     private Integer districtID;
     private Integer zoneID;
     private Integer gscopeID;
+    private String gscopeName;
     private Integer cityID;
     private Integer webDistrictID;
 
@@ -88,11 +80,6 @@ public class EstateFrameDetailView {
     private String certName ;
 
     private String districtName;
-
-    /**
-     * 板块名称
-     **/
-    public String gscopeName;
 
     public String businessDistrictName;
 
@@ -141,8 +128,8 @@ public class EstateFrameDetailView {
     private String isEstateImgLock;
     private String isOnlyRent;
     private String showInWeb;
-    private String isLuxurious;
-    private String cbx6;
+    private String isMainEstate;
+    private String isCertificate;
 
     public List<Integer> subEstateIds;
 
@@ -198,32 +185,6 @@ public class EstateFrameDetailView {
     private String districtTypeName;
     // 功能类型
     private String operationSource;
-
-    /**
-     * 楼盘类别 一手：2 二手：3
-     **/
-    public Byte marketLevel;
-
-    /**
-     * 经度
-     **/
-    public BigDecimal longitudes = BigDecimal.ZERO;
-
-
-    /**
-     * 纬度
-     **/
-    public BigDecimal latitudes = BigDecimal.ZERO;
-
-    /**
-     * 街道ID
-     **/
-    public Integer streetID;
-
-    /**
-     * 街道名称
-     **/
-    public String streetName;
 
     @Data
     public static class portConfiguration{

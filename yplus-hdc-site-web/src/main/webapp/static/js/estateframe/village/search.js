@@ -3,7 +3,9 @@ var pageSize=20;
 var tempTotalCount = -1;
 
 $(function () {
-    verifypermissions.verifyPagePermission("nav.hdc.estate.frame","无楼盘框架权限");
+    if(!verifypermissions.verifyPagePermission("hdc.estate.manager.port-property.edit","无端口房源对应权限")){
+        return;
+    }
     searchAnjkCommunity(null, null, render);
     $("#btnSearch").click(function () {
         pageIndex = 1;

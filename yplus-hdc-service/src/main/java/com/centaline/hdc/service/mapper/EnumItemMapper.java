@@ -63,14 +63,9 @@ public interface EnumItemMapper {
     Integer markForDelete(Integer id);
 
     /**
-     * 获取单个
+     * 删除
      */
     EnumItemPo getById(Integer id);
-
-    /**
-     * 获取多个
-     */
-    List<EnumItemPo> getByIds(@Param("enumItemIds") List<Integer> ids);
 
     /***
      * 批量检查重复
@@ -81,9 +76,9 @@ public interface EnumItemMapper {
      * 根据ItemId搜索下级枚举项
      */
     List<EnumItemPo> searchRelationByItemID(EnumItemCriteria criteria);
-
     /**
      * APlusItemID 获取 Itemid
      */
     ORMEnumItemIDPo getOrmEnumItemId(String aplusItemId);
+
 }

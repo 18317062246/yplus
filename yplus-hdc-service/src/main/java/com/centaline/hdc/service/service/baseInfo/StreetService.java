@@ -24,7 +24,6 @@ public class StreetService {
     private StreetDao streetDao;
     @Autowired
     private OperationLogService operationLogService;
-
     @Autowired
     private ServiceAppConfig serviceAppConfig;
 
@@ -47,11 +46,10 @@ public class StreetService {
         checkStreetNameRequest.setStreetName(request.getModel().getStreetName());
         checkStreetNameRequest.setCityID(request.getModel().getCityID());
         Boolean checkName = streetDao.checkStreetName(checkStreetNameRequest);
-        if (checkName)
+        if (!checkName)
         {
-            throw new RuntimeException(ResultCode.StreetExist.getCode().toString());
+            throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());
         }
-
         StreetPo insert = streetDao.insert(request.getModel());
         operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Street, OpertionTypeEnum.Add, String.format("添加街道：%s", insert.getStreetID()));
         return insert.getStreetID();
@@ -66,20 +64,24 @@ public class StreetService {
         checkStreetNameRequest.setStreetName(request.getModel().getStreetName());
         checkStreetNameRequest.setCityID(request.getModel().getCityID());
         Boolean checkName = streetDao.checkStreetName(checkStreetNameRequest);
-        if (checkName) {
+        if (!checkName)
+        {
             throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());
         }
 
         StreetPo streetInDb = streetDao.getById(request.getModel().getStreetID());
-        if (streetInDb == null) {
+        if (streetInDb == null)
+        {
             throw new RuntimeException(ResultCode.StreetNotFound.getCode().toString());
         }
-        if (streetInDb.getUpdateTime() != null && streetInDb.getUpdateTime().getTime() > request.getModel().getUpdateTime().getTime()) {
+        if (streetInDb.getUpdateTime().getTime() > request.getModel().getUpdateTime().getTime())
+        {
             throw new RuntimeException(ResultCode.StreetOutofDate.getCode().toString());
         }
         Integer integer = streetDao.updateById(request.getModel());
-        if (!request.getModel().getStreetName().equals(streetInDb.getStreetName())) {
-            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Change, String.format("街道名:%->%s", streetInDb.getStreetName(), request.getModel().getStreetName()));
+        if (!request.getModel().getStreetName().equals(streetInDb.getStreetName()))
+        {
+            operationLogService.insert(FunctionModuleEnum.DictionaryParam, OperationItemEnum.Store, OpertionTypeEnum.Change,String.format("街道名:%->%s",streetInDb.getStreetName(),request.getModel().getStreetName()));
         }
         return integer;
     }

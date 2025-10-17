@@ -99,17 +99,6 @@
       WHERE E.ItemID = #{value} AND E.IsDelete = 0
     </select>
 
-    <select id="getByIds"  resultType="com.centaline.hdc.entity.po.enumItem.EnumItemPo">
-        <include refid="selectFromEnumItem"/>
-        WHERE  E.IsDelete = 0
-        <if test="enumItemIds!=null and enumItemIds.size() >0">
-            AND E.ItemID IN
-            <foreach collection="enumItemIds" item="item" index="index" open="(" close=")" separator=",">
-               #{item}
-            </foreach>
-        </if>
-    </select>
-
     <select id="insert" parameterType="com.centaline.hdc.entity.po.enumItem.EnumItemPo" resultType="java.lang.Integer">
       EXEC	[dbo].[SP_HDC_EDIT_CFG_EnumItem]
 		      @OperationType = 'ADD',
@@ -185,4 +174,5 @@
                 ,[APlusItemID]
         FROM [dbo].[ORM_EnumItemID] WHERE APlusItemID = #{value};
     </select>
+
 </mapper>

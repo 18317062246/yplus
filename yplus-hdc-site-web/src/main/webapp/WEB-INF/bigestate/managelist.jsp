@@ -21,7 +21,7 @@
                 <jsp:include page="../include/aside.jsp"/>
             </c:if>
             <el-container>
-                <div class="layui-form" style="width: 100%">
+                <div class="layui-form">
 
 
                     <div class="font-one">大盘管理</div>
@@ -43,8 +43,36 @@
                                 <option value="">板块</option>
                             </select>
                         </div>
-                        <jsp:include page="${cityShortEname}/managelist/part1.jsp"/>
-
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectWebDistrict" id="selectWebDistrict" lay-verify="" lay-filter="selectWebDistrict">
+                                <option value="">住宅战区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectZone" id="selectZone" lay-verify="" lay-filter="selectZone">
+                                <option value="">住宅片区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectShopDistrict" id="selectShopDistrict" lay-verify="" lay-filter="selectShopDistrict">
+                                <option value="">商铺战区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectShopZone" id="selectShopZone" lay-verify="" lay-filter="selectShopZone">
+                                <option value="">商铺片区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectOfficeDistrict" id="selectOfficeDistrict" lay-verify="" lay-filter="selectOfficeDistrict">
+                                <option value="">写字楼战区</option>
+                            </select>
+                        </div>
+                        <div class="layui-inline selects-div-large" >
+                            <select  name="selectOfficeZone" id="selectOfficeZone" lay-verify="" lay-filter="selectOfficeZone">
+                                <option value="">写字楼片区</option>
+                            </select>
+                        </div>
                         <div class="layui-inline selects-div-middle"  >
                             <select class="selects" name="selectSearchStr" id="selectSearchStr" lay-verify="" lay-filter="selectSearchStr">
                                 <option value="estateName">大盘名</option>
@@ -59,15 +87,15 @@
                                     <option></option>
                                 </select>
                             </div>--%>
-                            <div id="communityNameDiv" class="el-autocompleteDiv" style=" ">
-                                <el-autocomplete style=""
-                                                 v-model="estateName"
-                                                 placeholder="请输入大盘名称"
-                                                 :fetch-suggestions="remoteEstateMethod"
-                                                 :popper-class="el-autocomplete-suggestion"
-                                                 :popper-append-to-body="false"
-                                                 size="mini">
-                                </el-autocomplete>
+                            <div id="communityNameDiv" style="height: 54px;">
+                            <el-autocomplete style=""
+                                             v-model="estateName"
+                                             placeholder="请输入大盘名称"
+                                             :fetch-suggestions="remoteEstateMethod"
+                                             :popper-class="el-autocomplete-suggestion"
+                                             :popper-append-to-body="false"
+                                             size="mini">
+                            </el-autocomplete>
                             </div>
                         </div>
 
@@ -83,13 +111,13 @@
                     <!-- 下方表格 -->
                     <div class="main-bottom">
                         <div class="main-bottom-btns">
-                            <a class="hdcestate-bigmanageradd"   href="/hdc/bigestate/manage/edit" target="v iew_window"><div class="search-middle">新增</div> </a>
+                            <a class="hdcestate-bigmanageradd" href="/hdc/bigestate/manage/edit" target="view_window"><div class="search-middle">新增</div> </a>
                             <%--<div id="main-bottom-btns-export" class="search-middle">导出</div>--%>
-                            <div id="main-bottom-btns-del" class="search-middle">删除</div>
+                            <div id="main-bottom-btns-del" class="search-middle hdcestate-bigmanagerdelete">删除</div>
                         </div>
-                        <div class="bigestate-table-div">
+                        <div class="bigestateTableDiv">
 
-                        <table class="layui-table bigestate-table" lay-even lay-skin="nob">
+                        <table class="layui-table bigestateTable" lay-even lay-skin="nob">
 
                             <thead>
                             <tr>
@@ -100,12 +128,12 @@
                                 <th>板块</th>
                                 <th>住宅战区</th>
                                 <th>住宅片区</th>
-                                <th>工商铺战区</th>
-                                <th>工商铺片区</th>
+                                <th>商铺战区</th>
+                                <th>商铺片区</th>
                                 <th>写字楼战区</th>
                                 <th>写字楼片区</th>--%>
                                 <th style="width: 70px">行政区/板块</th>
-                                <th style="width: 200px"><jsp:include page="${cityShortEname}/managelist/part2.jsp"/></th>
+                                <th style="width: 200px">战区/片区</th>
                                 <th style="width: 100px">大盘地址</th>
                                 <th style="width: 40px;">楼盘数</th>
                                 <th style="width: 40px;">栋座数</th>

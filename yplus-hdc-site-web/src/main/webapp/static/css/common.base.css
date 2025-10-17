@@ -179,7 +179,7 @@ body{
 #lableTop,.lableTop {
     margin-top: 12px !important;
 }
-#lableTop-two,.lableTop-two {
+#lableTop-two,lableTop-two {
     margin-top: 12px !important;
     margin-left: 26px !important;
 }
@@ -384,12 +384,6 @@ body ,tr ,div ,span, td ,th, a {
     width: 441px;margin: 20px auto
 }
 
-.transferFlex{
-    width: 524px;
-    margin: 20px auto;
-    display: flex;
-}
-
 .transferHtmlForm{
     width: 100%;margin: 35px auto;
 }
@@ -440,7 +434,6 @@ body ,tr ,div ,span, td ,th, a {
 
 }
 
-
 .layui-layer-content {overflow: visible !important;}
 
 .layui-form-select .layui-anim{
@@ -480,26 +473,6 @@ input[type="text"] {
     cursor: pointer
 }
 
-.selectMultiPlus{
-    font-size: 12px !important;
-    border-radius: 0 6px 6px 0;
-    width: 71px;
-    height: 32px;
-    text-align: center;
-    line-height: 32px;
-    position: absolute;
-    top: 34px;
-    right: 0px;
-    cursor: pointer;
-    background-color: #EE6B6B !important;
-    color: white;
-}
-
-.inputAddDetailAddress{
-    width: 500px;
-    margin: 30px auto !important;
-}
-
 .roomplus {
     font-size: 20px !important;
     border-radius: 0 6px 6px 0;
@@ -519,18 +492,8 @@ input[type="text"] {
     margin-right: 40px;
 }
 
-.selectMultiMargin{
-    margin-top: 6px;
-    margin-right:70px
-}
-
 .smallTop{
     margin-top: 5px;
-}
-
-.transferDivFlex{
-    margin-top: 5px;
-    line-height: 30px;
 }
 
 .smallRight{

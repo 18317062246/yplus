@@ -23,24 +23,13 @@ import java.util.Locale;
 @ToString
 @Slf4j
 public   class MyInterceptor implements HandlerInterceptor {
-    @Autowired
-    private JwtInitProperties properties;
-    @Autowired
-    private ServiceAppConfig serviceAppConfig;
-    @Autowired
-    private JwtAService jwtAService;
-    @Autowired
-    private AuthUserUtils authUserUtils;
-    //无需验证URL
-    private static List<String> returnUrl = Arrays.asList("/authorizeduser/login");
 
     /**
      * 在请求处理之前进行调用（Controller方法调用之前
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
-        if (request.getRequestURI().equals("/common/docker-service-status-check"))
-        {
+        if (request.getRequestURI().equals("/common/docker-service-status-check") || request.getRequestURI().equals("/common/checkPermission")) {
             return true;
         }
         //服务端调用使用dubbo rest请求全部拒绝
@@ -51,5 +40,4 @@ public   class MyInterceptor implements HandlerInterceptor {
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
 
     }
-
 }

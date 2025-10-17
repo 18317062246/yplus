@@ -133,10 +133,10 @@ public enum ResultCode  implements Serializable {
     DistrictIdListEmpty(0x00000404, "行政区列表为空"),
     DistrictNotDelete(0x00000405, "行政区不能删除，请删除对应板块再执行"),
 
-    BusinessDistrictNotFound(0x00000406, "住宅战区(城区)未找到"),
-    BusinessDistrictExists(0x00000407, "住宅战区(城区)已存在"),
-    BusinessDistrictNotDelete(0x00000408, "住宅战区(城区)不能删除，请删除对应片区再执行"),
-    BusinessDistrictOutofDate(0x00000503, "住宅战区(城区)已过期"),
+    BusinessDistrictNotFound(0x00000406, "住宅战区未找到"),
+    BusinessDistrictExists(0x00000407, "住宅战区已存在"),
+    BusinessDistrictNotDelete(0x00000408, "住宅战区不能删除，请删除对应片区再执行"),
+    BusinessDistrictOutofDate(0x00000503, "住宅战区已过期"),
     /**
      * 枚举项未找到
      **/
@@ -160,27 +160,27 @@ public enum ResultCode  implements Serializable {
     /**
      * 住宅片区未找到
      **/
-    BusinessZoneNotFound(0x00000601, "住宅片区(片区)未找到"),
+    BusinessZoneNotFound(0x00000601, "住宅片区未找到"),
 
     /**
      * 住宅片区名已存在
      **/
-    BusinessZoneExists(0x00000602, "住宅片区(片区)名已存在"),
+    BusinessZoneExists(0x00000602, "住宅片区名已存在"),
 
     /**
      * 住宅片区已过期
      **/
-    BusinessZoneOutofDate(0x00000603, "住宅片区(片区)已过期"),
+    BusinessZoneOutofDate(0x00000603, "住宅片区已过期"),
 
     /**
      * 住宅片区列表为空
      **/
-    BusinessZoneIdListEmpty(0x00000604, "住宅片区(片区)列表为空"),
+    BusinessZoneIdListEmpty(0x00000604, "住宅片区列表为空"),
 
     /**
      * 住宅片区不允许删除
      **/
-    BusinessZoneNotDelete(0x00000605, "要删除的住宅片区(片区)中还有对应{0}，无法删除"),
+    BusinessZoneNotDelete(0x00000605, "要删除的住宅片区中还有对应{0}，无法删除"),
 
     /**
      * 枚举未找到
@@ -267,6 +267,7 @@ public enum ResultCode  implements Serializable {
      * 楼盘名已存在
      **/
     EstateExists(0x00002003, "楼盘名已存在!"),
+
     /**
      * 导入楼盘数据,模板格式不正确
      **/
@@ -552,7 +553,6 @@ public enum ResultCode  implements Serializable {
     StreetIdEmpty(0x00009002, "街道ID为空"),
 
     StreetOutofDate(0x00009003, "街道已过期"),
-    StreetExist(0x00009004, "街道已存在"),
 
     /**
      * 街道未找到
@@ -606,12 +606,6 @@ public enum ResultCode  implements Serializable {
     ShopZoneIdListEmpty(0x00000604, "商铺片区列表为空"),
     ShopZoneNotDelete(0x00000605, "要删除的商铺片区中还有对应{0}，无法删除"),
     CityNotFound(0x00000606, "城市找到"),
-
-    /**
-     * 楼盘地址相关
-     **/
-    AddressIsEmpty(0x00000701, "地址不能为空!"),
-    AddressRepeat(0x00000701, "地址不能重复!"),
     ;
 
 

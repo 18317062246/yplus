@@ -73,7 +73,6 @@ public class BuildingFloorDubboService implements  IBuildingFloorDubboService {
     public DataResult<Boolean> batchGenerateBuildingFloorBase(BatchGenerateBuildingFloorBaseRequest request){
         return DataResult.Success(buildingFloorService.batchUpdateBuildingFloorBase(request));
     }
-
     /**
      * 新增栋座楼层
      */

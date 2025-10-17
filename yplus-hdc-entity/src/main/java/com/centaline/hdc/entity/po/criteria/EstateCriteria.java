@@ -20,7 +20,7 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      **/
     public Integer districtID;
     /**
-     * 住宅片区（片区）ID
+     * 营业片区ID
      **/
     public Integer zoneID;
 
@@ -74,10 +74,6 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 是否锁定
      **/
     public Boolean isLock;
-    /**
-     * 小区图锁定
-     **/
-    public Boolean isEstateImgLock;
 
     /**
      * 楼盘id集合
@@ -98,14 +94,6 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 楼盘名称
      **/
     public String estateName;
-    /**
-     * 楼盘别名
-     **/
-    public String estateAlias;
-    /**
-     * 大盘楼盘名称
-     **/
-    public String bigEstateName;
 
     /**
      * 楼盘产证名
@@ -116,10 +104,6 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 楼盘详细地址
      **/
     public String detailAddress;
-    /**
-     * 大盘详细地址
-     **/
-    public String detailAddressForBig;
 
     /**
      * 是否公共盘
@@ -127,7 +111,7 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
     public Boolean isPublic;
 
     /**
-     * 楼盘类别 一手：2 二手：3
+     * 市场级别
      **/
     public Byte marketLevel;
 
@@ -140,7 +124,7 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      **/
     public Integer parentEstateID;
     /**
-     * 住宅战区（城区）
+     * 业务行政区ID
      **/
     public Integer businessDistrictID;
 
@@ -149,11 +133,18 @@ public class EstateCriteria extends  BaseCriteria implements Serializable {
      * 物业用途
      **/
     public List<Integer> propertyUsages;
-    public String orderBySQL=orderBySQL();
+
     /**
-     * 归属部门
+     * 是否主营楼盘
      **/
-    public String departmentName;
+    public Boolean isMainEstate = false;
+
+    /**
+     * 【未出证】选项，是/否；默认值给“是”
+     **/
+    public Boolean isCertificate;
+
+    public String orderBySQL=orderBySQL();
 
     @Override
     public String orderBySQL() {

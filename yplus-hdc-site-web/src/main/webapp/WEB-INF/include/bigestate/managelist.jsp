@@ -21,7 +21,9 @@
                     <td>{{= officeZoneName}}</td>--%>
 
                     <td>{{if districtName!='无'&&districtName!=''&&districtName!=null}}{{= districtName}}/{{= gscopeName}}{{/if}}</td>
-                    <td><jsp:include page="${cityShortEname}/managelist/part1.jsp"/>
+                    <td>{{if businessDistrictName!='无'&&businessDistrictName!=''&&businessDistrictName!=null}}住宅战区/住宅片区：{{= businessDistrictName}}/{{= businessZoneName}}{{/if}}<br>
+                        {{if shopDistrictName!='无'&&shopDistrictName!=''&&shopDistrictName!=null}}商铺战区/商铺片区：{{= shopDistrictName}}/{{= shopZoneName}}<br>{{/if}}
+                        {{if officeDistrictName!='无'&&officeDistrictName!=''&&officeDistrictName!=null}}写字楼战区/写字楼片区：{{= officeDistrictName}}/{{= officeZoneName}}{{/if}}
                     </td>
 
                     <td>{{= detailAddress}}</td>

@@ -200,17 +200,17 @@
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>楼层</p>
                                                 <span>（必填）</span>
-                                                <input  type="text"  name="floor" id="floor" lay-verify="number" placeholder="" class="layui-input inputWidth inputSingleNumberVerify" />
+                                                <input style="width:166px !important;" type="text"  name="floor" id="floor" lay-verify="number" placeholder="" class="layui-input inputWidth inputSingleNumberVerify" />
                                             </div>
                                            <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始楼层</p>
                                                 <span>（必填）</span>
-                                                <input type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify2" />
+                                                <input style="width:166px !important;" type="text"  name="floorFrom"  id="floorFrom" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>结束楼层</p>
                                                 <span>（必填）</span>
-                                                <input " type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify2" />
+                                                <input style="width:166px !important;" type="text"  name="floorTo"  id="floorTo" placeholder="" class="layui-input inputWidth inputBatchNumberVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>跳过以下楼层</p>
@@ -231,12 +231,12 @@
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>起始房间号</p>
                                                 <span>（必填）</span>
-                                                <input  type="text" name="roomNoFrom"  id="roomNoFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
+                                                <input style="width:166px !important;" type="text" name="roomNoFrom"  id="roomNoFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>结束房间号</p>
                                                 <span>（必填）</span>
-                                                <input  type="text" name="roomNoTo"  id="roomNoTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
+                                                <input style="width:166px !important;" type="text" name="roomNoTo"  id="roomNoTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                             </div>
                                             <div class="layui-inline inputWidth divBatch" style="display:none">
                                                 <p>跳过以下房号</p>
@@ -248,11 +248,11 @@
                                         <div class="inputBox-two">
                                             <div class="layui-inline inputWidth">
                                                 <p>建筑面积</p>
-                                                <input  type="text" name="buildingArea" id="buildingArea" placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;;" type="text" name="buildingArea" id="buildingArea" placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth">
                                                 <p>实用面积</p>
-                                                <input  type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
+                                                <input style="width:166px !important;;" type="text" name="actualArea" id="actualArea"  placeholder="" class="layui-input inputWidth" />
                                             </div>
                                             <div class="layui-inline inputWidth xzfj divBatch" style="display:none">
                                                 <p>朝向</p>
@@ -263,7 +263,7 @@
                                             <div class="layui-inline inputWidth divSingle">
                                                 <p>房号产证名<span class="tag">(请以英文逗号间隔房号)</span></p>
                                                 <div id="houseRightNameHtml">
-                                                    <input  type="text" name="houseRightName" id="houseRightName"  placeholder="" class="houseRightName layui-input inputWidth" />
+                                                    <input style="width:166px !important;;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="houseRightName layui-input inputWidth" />
                                                     <div class="roomplus" onclick="plusHouseRightName();" >+</div>
                                                 </div>
 
@@ -271,22 +271,15 @@
                                         </div>
                                         <div class="inputBox-four divSingle">
                                             <div class="layui-inline" id="RoomStyle">
-                                                <p class="roomstyle-title" >房型</p>
-
-                                                <input type="text" id="roomNumber" style="" name="roomNumber" placeholder="" class="layui-input roomInputStyle" />
-                                                <p class="RoomStyle-p" style="">室</p>
-
-                                                <input type="text" id="hallNumber" style="" name="hallNumber" placeholder="" class="layui-input roomInputStyle"  />
-                                                <p class="RoomStyle-p" style="">厅</p>
-
-                                                <input type="text" id="toiletNumber" style="" name="toiletNumber" placeholder="" class="layui-input roomInputStyle"  />
-                                                <p class="RoomStyle-p" style="">卫</p>
-
-                                                <input type="text" id="balconyNumber" style="" name="balconyNumber" placeholder="" class="layui-input roomInputStyle" />
-                                                <p class="RoomStyle-p" style="">阳台</p>
-
-                                                <input type="text" id="kitchenNumber" style="" name="kitchenNumber" placeholder="" class="layui-input roomInputStyle" />
-                                                <p class="RoomStyle-p" style="">厨</p>
+                                                <p class="marginTop10" style="width:50px;margin-top: 10px !important;">房型</p>
+                                                <input type="text" id="roomNumber" style="width:80px !important;margin-left:-5px !important;" name="roomNumber" placeholder="" class="layui-input roomInputStyle" />
+                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">室</p>
+                                                <input type="text" id="hallNumber" style="width:80px !important;margin-left:17px !important;" name="hallNumber" placeholder="" class="layui-input roomInputStyle"  />
+                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">厅</p>
+                                                <input type="text" id="toiletNumber" style="width:80px !important;margin-left:17px !important;" name="toiletNumber" placeholder="" class="layui-input roomInputStyle"  />
+                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">卫</p>
+                                                <input type="text" id="balconyNumber" style="width:80px !important;margin-left:17px !important;" name="balconyNumber" placeholder="" class="layui-input roomInputStyle" />
+                                                <p class="marginTop10" style="margin-left:2px !important;margin-top: 10px !important;">阳台</p>
                                             </div>
                                         </div>
                                     </div>
@@ -300,14 +293,6 @@
 
                                         <div class="CheckBox-two">
                                             <input id="isNewHouse" name="isNewHouse" type="checkbox" name="" title="一手房源" lay-skin="primary" >
-                                        </div>
-
-                                        <div class="CheckBox-two">
-                                            <input id="noPublicRent" name="noPublicRent"  type="checkbox" name="" title="禁止开租" lay-skin="primary">
-                                        </div>
-
-                                        <div class="CheckBox-two">
-                                            <input id="noPublicSale" name="noPublicSale"  type="checkbox" name="" title="禁止开售" lay-skin="primary">
                                         </div>
 
                                         <div class="CheckBox-three divSingle">
@@ -330,14 +315,14 @@
                     </script>
 <script type="text/x-jquery-tmpl" id="houseRightNameTmpl">
                     <div class="houseRightNameTmplContent">
-                        <input style="margin-top: -20px !important;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="houseRightName layui-input inputWidth" />
+                        <input style="width:166px !important;margin-top: -20px !important;" type="text" name="houseRightName" id="houseRightName"  placeholder="" class="houseRightName layui-input inputWidth" />
                         <div class="roomplus" onclick="reduceHouseRightName(this);" >-</div>
                     </div>
 </script>
 
 <!-- 新增车位 -->
 <script type="text/x-jquery-tmpl" class="addCarportHtml">
-                            <form class="layui-form layui-form-pane addCarportForm" action=""  >
+                            <form class="layui-form layui-form-pane" action="" style="width: 100%;margin: auto;margin-top: 35px;">
                                 <div class="addCarportContentTop">
                                     <div class="layui-form-item">
                                         <input type="radio" name="radioCarport" lay-filter="radioCarport" value="roomSingle" title="生成单个" checked>
@@ -351,32 +336,32 @@
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>前缀</p>
                                             <span></span>
-                                            <input   type="text" name="namePrefix" id="namePrefix" placeholder="" class="layui-input inputWidth addCarportInputWidth1" />
+                                            <input style="width:65px !important"  type="text" name="namePrefix" id="namePrefix" placeholder="" class="layui-input inputWidth" />
                                         </div>
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>起始车位号</p>
                                             <span>（必填）</span>
-                                            <input   type="text" name="roomNoFrom" id="roomNoFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify addCarportInputWidth2" />
+                                            <input style="width:135px !important"  type="text" name="roomNoFrom" id="roomNoFrom" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                         </div>
                                         <div class="layui-inline inputWidth divBatch" style="display:none">
                                             <p>结束车位号</p>
                                             <span>（必填）</span>
-                                            <input   type="text" name="roomNoTo" id="roomNoTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify addCarportInputWidth2" />
+                                            <input style="width:135px !important"   type="text" name="roomNoTo" id="roomNoTo" placeholder="" class="layui-input inputWidth inputBatchRequiredVerify" />
                                         </div>
                                         <div class="layui-inline inputWidth divSingle " >
                                             <p>车位号</p>
                                             <span>（必填）</span>
-                                            <input   lay-verify="required" name="roomNo" id="roomNo" type="text" placeholder="" class="layui-input inputWidth inputSingleRequiredVerify addCarportInputWidth3" />
+                                            <input style="width:177px !important" lay-verify="required" name="roomNo" id="roomNo" type="text" placeholder="" class="layui-input inputWidth inputSingleRequiredVerify" />
                                         </div>
                                         <div class="layui-inline inputWidth">
                                             <p>楼层</p>
                                             <span>（必填）</span>
-                                            <input   lay-verify="number" name="floor" id="floor"  type="text" placeholder="" class="layui-input inputWidth addCarportInputWidth3" />
+                                            <input style="width:177px !important" lay-verify="number" name="floor" id="floor"  type="text" placeholder="" class="layui-input inputWidth" />
                                         </div>
                                         <div class="layui-inline inputWidth divSingle">
                                             <p>车位产证名</p>
                                             <span>（必填）</span>
-                                            <input   lay-verify="required" name="houseRightName" id="houseRightName" type="text" placeholder="" class="layui-input inputWidth inputSingleRequiredVerify addCarportInputWidth3" />
+                                            <input style="width:177px !important" lay-verify="required" name="houseRightName" id="houseRightName" type="text" placeholder="" class="layui-input inputWidth inputSingleRequiredVerify" />
                                         </div>
                                     </div>
                                 </div>

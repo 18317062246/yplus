@@ -25,7 +25,6 @@ import com.centaline.hdc.service.mapper.EnumItemMapper;
 import com.centaline.hdc.service.mapper.EstateMapper;
 import com.centaline.hdc.service.mapper.HouseMapper;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
@@ -69,10 +68,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
         t.setUpdateUserName(authorizedUserPo.getUserName());
         t.setUpdateUserNo(authorizedUserPo.getUserNo());
 
-        if (StringUtils.isEmpty(t.getDetailAddress()) && !CollectionUtils.isEmpty(t.getDetailAddressList())) {
-            //地址为空时 默认设置第一个
-            t.setDetailAddress(t.getDetailAddressList().stream().findFirst().get().getAddress());
-        }
         Integer result = estateMapper.addEstate(t);
         t.setEstateID(result);
         return t;
@@ -132,22 +127,22 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
     /**
      * 判断楼盘是否存在 - 住宅战区
      */
-    public Integer existsEstateBusinessDistrictID(Integer cityId, Integer businessDistrictID, String estateName, Boolean isBigEstate, Integer estateId) {
-        return estateMapper.existsEstateBusinessDistrictID(cityId, businessDistrictID, estateName, isBigEstate, estateId);
+    public Integer existsEstateBusinessDistrictID(Integer cityId, Integer businessDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateBusinessDistrictID(cityId, businessDistrictID, estateName, estateId);
     }
 
     /**
      * 判断楼盘是否存在 - 商铺战区
      */
-    public Integer existsEstateShopDistrictID(Integer cityId, Integer shopDistrictID, String estateName, Boolean isBigEstate, Integer estateId) {
-        return estateMapper.existsEstateShopDistrictID(cityId, shopDistrictID, estateName, isBigEstate, estateId);
+    public Integer existsEstateShopDistrictID(Integer cityId, Integer shopDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateShopDistrictID(cityId, shopDistrictID, estateName, estateId);
     }
 
     /**
      * 判断楼盘是否存在 - 写字楼战区
      */
-    public Integer existsEstateOfficeDistrictID(Integer cityId, Integer officeDistrictID, String estateName, Boolean isBigEstate, Integer estateId) {
-        return estateMapper.existsEstateOfficeDistrictID(cityId, officeDistrictID, estateName, isBigEstate, estateId);
+    public Integer existsEstateOfficeDistrictID(Integer cityId, Integer officeDistrictID, String estateName, Integer estateId) {
+        return estateMapper.existsEstateOfficeDistrictID(cityId, officeDistrictID, estateName, estateId);
     }
 
     /**
@@ -785,62 +780,6 @@ public class EstateDao implements IBaseDao<EstatePo, Integer> {
      **/
     public List<EstatePo> getByIds(List<Integer> estateIds) {
         return estateMapper.getByIds(estateIds);
-    }
-
-    /**
-     * 获取楼盘地址列表
-     */
-    public List<EstateAddressPo> getEstateAddressByIds(List<Integer> estateIds) {
-        return estateMapper.getEstateAddressByIds(estateIds);
-    }
-
-    /**
-     * 判断楼盘地址是否存在
-     */
-    public Integer existEstateAddress(String address) {
-        return estateMapper.existEstateAddress(address);
-    }
-
-    /**
-     * 添加地址
-     */
-    public Integer insertEstateAddress(String address) {
-        return estateMapper.insertEstateAddress(address);
-    }
-
-    /**
-     * 获取产权性质
-     */
-    public List<Integer> getPropertyRightByEstateId(Integer estateId) {
-        return estateMapper.getPropertyRightByEstateId(estateId);
-    }
-
-    /**
-     * 搜索楼盘地址
-     */
-    public List<EstateAddressPo> searchEstateAddress(EstateAddressCriteria criteria) {
-        return estateMapper.searchEstateAddress(criteria);
-    }
-
-    /**
-     * 转移楼盘图片
-     */
-    public Integer transferEstateImages(Integer sourceEstateId, Integer targetEstateId, List<Integer> imgTypes) {
-        return estateMapper.transferEstateImages(sourceEstateId, targetEstateId, imgTypes);
-    }
-
-    /**
-     * 转移户型图
-     */
-    public Integer transferEstateImagesForHouseType(Integer sourceEstateId, Integer targetEstateId) {
-        return estateMapper.transferEstateImagesForHouseType(sourceEstateId, targetEstateId);
-    }
-
-    /**
-     * 验证户型图是否被房间使用
-     **/
-    public Integer checkHouseTypeImageUseHouse(Long houseTypeImgID) {
-        return estateMapper.checkHouseTypeImageUseHouse(houseTypeImgID);
     }
 
     /**

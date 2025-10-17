@@ -57,12 +57,10 @@ public class HdcService {
     private BuildingFloorDao buildingFloorDao;
     @Autowired
     private EstateDao estateDao;
-
     @Autowired
     private OperationLogService operationLogService;
     @Autowired
     private RecycleBinDao recycleBinDao;
-
     /**
      * 根据楼盘Keyid或房间keyid获取户型图
      */
@@ -82,7 +80,7 @@ public class HdcService {
                 if (ormestate == null) {
                     return HdcApiDataResult.Fail(0x00000002, "获取楼盘对象失败!", result);
                 }
-                HdcEstateHouseTypeImgCriteria criteria = new HdcEstateHouseTypeImgCriteria();
+                HdcEstateHouseTypeImgCriteria criteria=new HdcEstateHouseTypeImgCriteria();
                 criteria.setEstateID(ormestate.getEstateID());
                 criteria.setHouseTypeName(request.getHouseTypeName());
                 criteria.setRoomNumber(request.getRoomNumber());
@@ -159,34 +157,9 @@ public class HdcService {
         }
         return HdcApiDataResult.Success(true);
     }
-    /**
-     * 判断房间标识，图片地址，房间号，实勘优先级
-     * 获取A+对应的房间
-     *         找房间对应的栋座
-     * 初始化户型图信息
-     * 根据A+图片标识 获取户型图ID  ------- [dbo].[ORM_HouseTypeImgID]  WHERE B.AplusHouseTypeImgKeyID
-     * 存在取消关联 -------DELETE FROM [dbo].[ORM_HouseTypeImgID] WHERE [HouseTypeImgID]
-     * 删除户型图  -------UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1, UpdateTime= GETDATE() WHERE [HouseTypeImgID]
-     * 获取户型图关系------- B.[HouseID] FROM  [dbo].[ORM_House_HouseTypeImg] B WITH(NOLOCK)  WHERE B.[HouseTypeImgID]
-     * 删除户型图关系 ------- DELETE FROM [dbo].[ORM_House_HouseTypeImg] WHERE [HouseID] IN
-     * 取消是否关联户型图标识 -------UPDATE [EST_House] SET UpdateTime= GETDATE() ,[IsHouseTypeImgLinked] = 0 WHERE [HouseID] IN
-     * 根据 HouseTypePrimary 删除 -------[dbo].[EST_HouseTypeImg],[dbo].[ORM_HouseTypeImgID]
-     * DELETE FROM [dbo].[ORM_HouseTypeImgID] WHERE [HouseTypeImgID] IN (
-     *         SELECT HouseTypeImgID  FROM [dbo].[EST_HouseTypeImg] WITH(NOLOCK) WHERE [HouseTypePrimary]= #{value}
-     * 			);
-     * UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1, UpdateTime= GETDATE() WHERE [HouseTypePrimary]= #{value};
-     * 添加户型图
-     * INSERT INTO [dbo].[EST_HouseTypeImg]
-     * 添加户型图关系
-     * INSERT INTO [dbo].[ORM_HouseTypeImgID]
-     *         ([HouseTypeImgID]
-     *         ,[AplusHouseTypeImgKeyID])
-     **/
 
     /**
      * 添加户型实勘图片，关联户型图
-     *
-     * 上海添加户型图 ORM_House_HouseTypeImg 房间的户型图关系不绑定，他们再楼盘字典绑定，所以调用houseTypeImg接口查询时，只传递housekeyid是找不到的
      **/
     public HdcApiDataResult<Boolean> addHouseTypeImgBySurvey(HdcAddHouseTypeImgBySurveyRequest request) {
         if (StringUtils.isEmpty(request.getHouseKeyId())) {
@@ -228,39 +201,39 @@ public class HdcService {
             return HdcApiDataResult.Fail(0x00000014, "找不到栋座信息！", false);
         }
         //获取栋座类型对象（住宅）
-//        EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
-//        enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
-//        List<EnumItemPo> listEnumItem = enumItemDao.searchByCriteria(enumItemCriteria);
-//        Optional<EnumItemPo> enumItems = listEnumItem.stream()
-//                .filter((x) -> x.getItemName().equals(StringConstants.ZHU_ZHAI))
-//                .findFirst();
-//        if (!enumItems.isPresent()) {
-//            return HdcApiDataResult.Fail(0x00000016, "住宅类型字典筛选错误！", false);
-//        }
-//        if (!enumItems.get().getItemID().equals(buildingPo.getBuildingType())) {
-//            return HdcApiDataResult.Fail(0x00000017, "该房间所属栋座不是住宅类型！", false);
-//        }
+        EnumItemCriteria enumItemCriteria = new EnumItemCriteria();
+        enumItemCriteria.setEnumName(HDCEnumConstants.BUILDING_TYPE);
+        List<EnumItemPo> listEnumItem = enumItemDao.searchByCriteria(enumItemCriteria);
+        Optional<EnumItemPo> enumItems = listEnumItem.stream()
+                .filter((x) -> x.getItemName().equals(StringConstants.ZHU_ZHAI))
+                .findFirst();
+        if (!enumItems.isPresent()) {
+            return HdcApiDataResult.Fail(0x00000016, "住宅类型字典筛选错误！", false);
+        }
+        if (!enumItems.get().getItemID().equals(buildingPo.getBuildingType())) {
+            return HdcApiDataResult.Fail(0x00000017, "该房间所属栋座不是住宅类型！", false);
+        }
         //楼层（2位）+房间号(2位数字)
         //楼层（2位）+房间号(1位字母)
         //房号规则是否支持批量新增验证
-//        EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
-//        roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
-//        List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
-//        Optional<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(i -> i.getItemID().equals(buildingPo.getRoomNoRule())).findFirst();
-//        if (!roomNoRuleItems.isPresent()) {
-//            return HdcApiDataResult.Fail(0x00000018, "栋座房号规则获取失败！", false);
-//        }
-//        EnumItemPo roomNoRuleItem = roomNoRuleItems.get();
-//        if (roomNoRuleItem == null ||
-//                (!roomNoRuleItem.getItemName().trim().equals("楼层（2位）+房间号(2位数字)")
-//                        && !roomNoRuleItem.getItemName().trim().equals("楼层（2位）+房间号(1位字母)"))) {
-//            return HdcApiDataResult.Fail(0x00000019, "该房间所属栋座房间号规则不属于楼层（2位）+房间号(2位数字)/房间号(1位字母)！", false);
-//        }
-//        int roomNoLength = roomNoRuleItem.getItemName().trim().equals("楼层（2位）+房间号(2位数字)") ? 4 : 3;
-//        if (request.getRoomNo().length() != roomNoLength) {
-//            return HdcApiDataResult.Fail(0x00000020, "入参房间号不符合规则：" +
-//                    (roomNoLength == 4 ? "楼层（2位）+房间号(2位数字)" : "楼层（2位）+房间号(1位字母)") + "！", false);
-//        }
+        EnumItemCriteria roomNoRuleCriteria = new EnumItemCriteria();
+        roomNoRuleCriteria.setEnumName(HDCEnumConstants.ROOMNO_RULE);
+        List<EnumItemPo> roomNoRuleListEnumItem = enumItemDao.searchByCriteria(roomNoRuleCriteria);
+        Optional<EnumItemPo> roomNoRuleItems = roomNoRuleListEnumItem.stream().filter(i -> i.getItemID().equals(buildingPo.getRoomNoRule())).findFirst();
+        if (!roomNoRuleItems.isPresent()) {
+            return HdcApiDataResult.Fail(0x00000018, "栋座房号规则获取失败！", false);
+        }
+        EnumItemPo roomNoRuleItem = roomNoRuleItems.get();
+        if (roomNoRuleItem == null ||
+                (!roomNoRuleItem.getItemName().trim().equals("楼层（2位）+房间号(2位数字)")
+                        && !roomNoRuleItem.getItemName().trim().equals("楼层（2位）+房间号(1位字母)"))) {
+            return HdcApiDataResult.Fail(0x00000019, "该房间所属栋座房间号规则不属于楼层（2位）+房间号(2位数字)/房间号(1位字母)！", false);
+        }
+        int roomNoLength = roomNoRuleItem.getItemName().trim().equals("楼层（2位）+房间号(2位数字)") ? 4 : 3;
+        if (request.getRoomNo().length() != roomNoLength) {
+            return HdcApiDataResult.Fail(0x00000020, "入参房间号不符合规则：" +
+                    (roomNoLength == 4 ? "楼层（2位）+房间号(2位数字)" : "楼层（2位）+房间号(1位字母)") + "！", false);
+        }
         String mathRoom = request.getRoomNo().length() > 1 ? request.getRoomNo().substring(2) : request.getRoomNo();
         HouseTypeImgPo po = new HouseTypeImgPo();
         BeanUtils.copyProperties(housePo, po);
@@ -269,7 +242,7 @@ public class HdcService {
         //栋座名称+房号位-后1/2位作为楼盘管理
         po.setHouseTypeName(buildingPo.getBuildingName() + mathRoom);
         //栋座名称+房号位-后1/2位作为楼盘管理-户型图-户型名称
-        po.setHouseTypePrimary(request.getHouseKeyId());
+        po.setHouseTypePrimary(String.format("%s%s%s", buildingPo.getEstateID(), buildingPo.getBuildingID(), mathRoom));
         po.setGrade(request.getGrade());
         po.setEstateID(buildingPo.getEstateID());
         po.setRoomNumber(request.getRoomNumber());
@@ -278,19 +251,19 @@ public class HdcService {
         po.setBalconyNumber(request.getBalconyNumber());
         po.setBuildingArea(request.getBuildingArea());
         po.setActualArea(request.getActualArea());
-//        Integer count = houseDao.getHouseTypeByGradeCount(po.getGrade(), po.getHouseTypePrimary());
-//        if (count > 0) {
-//            return HdcApiDataResult.Fail(0x00000015, "已拥有更高的实勘优先级户型图！", false);
-//        }
-//        List<HousePo> housePoList = houseDao.searchAPlusEstTypeImage(buildingPo.getBuildingID(), roomNoLength, mathRoom);
-//        if (CollectionUtils.isEmpty(housePoList)) {
-//            return HdcApiDataResult.Fail(0x00000021, "未找到符合的房间列表！", false);
-//        }
+        Integer count = houseDao.getHouseTypeByGradeCount(po.getGrade(), po.getHouseTypePrimary());
+        if (count > 0) {
+            return HdcApiDataResult.Fail(0x00000015, "已拥有更高的实勘优先级户型图！", false);
+        }
+        List<HousePo> housePoList = houseDao.searchAPlusEstTypeImage(buildingPo.getBuildingID(), roomNoLength, mathRoom);
+        if (CollectionUtils.isEmpty(housePoList)) {
+            return HdcApiDataResult.Fail(0x00000021, "未找到符合的房间列表！", false);
+        }
         List<HouseTypeImgPo> poList = new ArrayList<>();
         List<Long> houseTypeImgIdList = houseDao.getBatchId(StringConstants.HOUSE_Type_Image, request.getKeyPaths().size());
         int index = 0;
         List<HouseTypeAPlusImgPo> addHouseTypeAPlusImgList = new ArrayList<>();
-        List<String> aplusHouseTypeImgKeys = new ArrayList<>();
+        List<String> aplusHouseTypeImgKeys=new ArrayList<>();
         for (HdcAddHouseTypeImgKeyPathRequest pathRequest : request.getKeyPaths()) {
             HouseTypeImgPo poTemp = new HouseTypeImgPo();
             BeanUtils.copyProperties(po, poTemp);
@@ -305,54 +278,50 @@ public class HdcService {
             index++;
         }
 
-//        if (poList.size() == 1) {
-//            //删除历史户型图
-//            houseDao.updateHouseTypeImageForAPlus(poList.get(0).getHouseTypePrimary());
-//        }
+        if (poList.size() == 1) {
+            //删除历史户型图
+            houseDao.updateHouseTypeImageForAPlus(poList.get(0).getHouseTypePrimary());
+        }
         //获取aplusHouseTypeImgKey存在的数据
-        //此处理是防止同步户型图时 因重复key导致失败
         List<Long> aplusHouseTypeImgKeyList = houseDao.getHouseTypeImgIDByAplusHouseTypeImgKey(aplusHouseTypeImgKeys);
-        if (!CollectionUtils.isEmpty(aplusHouseTypeImgKeyList)) {
+        if(!CollectionUtils.isEmpty(aplusHouseTypeImgKeyList)) {
             houseDao.deleteAPlusHouseTypeImg(aplusHouseTypeImgKeyList);
             List<Long> houseIds = houseDao.getHouseIdByAplusHouseTypeImgKey(aplusHouseTypeImgKeyList);
             if (!CollectionUtils.isEmpty(houseIds)) {
                 houseDao.deleteAPlusHouseTypeImgByHouseIds(houseIds);
             }
         }
-        //根据 HouseTypePrimary 删除 [dbo].[EST_HouseTypeImg],[dbo].[ORM_HouseTypeImgID]
-        houseDao.deleteHouseTypeImageForAPlusByhouseTypePrimary(po.getHouseTypePrimary());
         //添加户型图
         houseDao.addHouseTypeImageForAPlus(poList);
-        houseDao.setAPlusHouseTypeImgIDList(addHouseTypeAPlusImgList);
         //单张修改关系 ，多张不修改
-//        if (poList.size() == 1) {
-//
-//            //添加符合条件的房间关系
-//            //house集合
-//            List<Long> canUpdateHouseIds = housePoList.stream().map(x -> x.getHouseID()).collect(Collectors.toList());
-//            //不能修改的
-//            List<Long> canNotUpdateHouseIds = houseDao.getAPlusNotUpdateHouse(canUpdateHouseIds);
-//            if (!CollectionUtils.isEmpty(canNotUpdateHouseIds)) {
-//                for (Long removeid : canNotUpdateHouseIds) {
-//                    canUpdateHouseIds.remove(removeid);
-//                }
-//            }
-//            List<Long> deleteHouseTypeImg = new ArrayList<>();
-//            for (HousePo va : housePoList) {
-//                if (canUpdateHouseIds.contains(va.getHouseID())) {
-//                    deleteHouseTypeImg.add(va.getHouseTypeImgID());
-//                }
-//            }
-//            if (!CollectionUtils.isEmpty(canUpdateHouseIds)) {
-//                //添加绑定ORM_House_HouseTypeImg
-//                // houseDao.setAPlusHouseTypeImgLink(canUpdateHouseIds, poList.get(0).getHouseTypeImgID());
-//            }
-//            //添加ORM_HouseTypeImgID
-//            houseDao.setAPlusHouseTypeImgID(addHouseTypeAPlusImgList.get(0).getHouseTypeImgID(), addHouseTypeAPlusImgList.get(0).getAPlusHouseTypeImgKeyID(), deleteHouseTypeImg);
-//        } else {
-//            //多张直接添加
-//            houseDao.setAPlusHouseTypeImgIDList(addHouseTypeAPlusImgList);
-//        }
+        if (poList.size() == 1) {
+
+            //添加符合条件的房间关系
+            //house集合
+            List<Long> canUpdateHouseIds = housePoList.stream().map(x -> x.getHouseID()).collect(Collectors.toList());
+            //不能修改的
+            List<Long> canNotUpdateHouseIds = houseDao.getAPlusNotUpdateHouse(canUpdateHouseIds);
+            if (!CollectionUtils.isEmpty(canNotUpdateHouseIds)) {
+                for (Long removeid : canNotUpdateHouseIds) {
+                    canUpdateHouseIds.remove(removeid);
+                }
+            }
+            List<Long> deleteHouseTypeImg = new ArrayList<>();
+            for (HousePo va : housePoList) {
+                if (canUpdateHouseIds.contains(va.getHouseID())) {
+                    deleteHouseTypeImg.add(va.getHouseTypeImgID());
+                }
+            }
+            if (!CollectionUtils.isEmpty(canUpdateHouseIds)) {
+                //添加绑定ORM_House_HouseTypeImg
+                houseDao.setAPlusHouseTypeImgLink(canUpdateHouseIds, poList.get(0).getHouseTypeImgID());
+            }
+            //添加ORM_HouseTypeImgID
+            houseDao.setAPlusHouseTypeImgID(addHouseTypeAPlusImgList.get(0).getHouseTypeImgID(), addHouseTypeAPlusImgList.get(0).getAPlusHouseTypeImgKeyID(), deleteHouseTypeImg);
+        } else {
+            //多张直接添加
+            houseDao.setAPlusHouseTypeImgIDList(addHouseTypeAPlusImgList);
+        }
 
         return HdcApiDataResult.Success(true);
     }
@@ -360,6 +329,9 @@ public class HdcService {
     public HdcApiDataResult<Boolean> updateHouseInfoForAplus(HdcUpdateHouseInfoRequest request) {
         if (StringUtils.isEmpty(request.getHouseKeyId())) {
             return HdcApiDataResult.Fail(0x00000001, "房间标识不能为空！", false);
+        }
+        if (StringUtils.isEmpty(request.getDirectionKeyId())) {
+            return HdcApiDataResult.Fail(0x00000002, "朝向标识不能为空！", false);
         }
         if (StringUtils.isEmpty(request.getUpdateUserName())) {
             return HdcApiDataResult.Fail(0x00000003, "修改人不能为空！", false);
@@ -380,17 +352,14 @@ public class HdcService {
         if (buildingPo == null) {
             return HdcApiDataResult.Fail(0x00000007, "找不到房间对应的栋座!", false);
         }
-
-
+        ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
+        if (enumItemIDPo == null) {
+            return HdcApiDataResult.Fail(0x00000008, "找不到A+中对应的朝向!", false);
+        }
         UpdateHouseApulsPo updateHouseApulsPo = new UpdateHouseApulsPo();
         BeanUtils.copyProperties(request, updateHouseApulsPo);
         updateHouseApulsPo.setHouseId(housePo.getHouseID());
-        if (!StringUtils.isEmpty(request.getDirectionKeyId())) {
-            ORMEnumItemIDPo enumItemIDPo = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
-            if (enumItemIDPo != null) {
-                updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
-            }
-        }
+        updateHouseApulsPo.setDirection(enumItemIDPo.getItemID());
         int result = houseDao.updateHouseAplus(updateHouseApulsPo);
         if (result > -1) {
             String log = String.format("A+编辑[%s]%s-%s 栋座下%s房面积信息回写。建筑面积:%s,%s室%s厅",
@@ -425,7 +394,7 @@ public class HdcService {
         }
         housePo.setBuildingID(buildingPo.getBuildingID());
         housePo.setEstateID(estatePo.getEstateID());
-        ArrayList<String> roomNoTempArr = new ArrayList<String>();
+        ArrayList<String> roomNoTempArr=new ArrayList<String>();
         roomNoTempArr.add(housePo.getRoomNo());
         Boolean recyclees = recycleBinDao.isHouseExitsRecycle(housePo.getBuildingID(), roomNoTempArr);
         if (recyclees) {
@@ -492,16 +461,15 @@ public class HdcService {
                         , ResultCode.HouseUniqueHouseRightName.getMessage(), null);
             }
         }
-        if (!StringUtils.isEmpty(request.getDirectionKeyId())) {
-            ORMEnumItemIDPo directionOrm = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
-            if (directionOrm != null) {
-                housePo.setDirection(directionOrm.getItemID());
-            }
+        ORMEnumItemIDPo directionOrm = enumItemDao.getOrmEnumItemId(request.getDirectionKeyId());
+        if (directionOrm == null) {
+            return HdcApiDataResult.Fail(0x00000006, "找不到A+中对应的朝向!", null);
         }
         housePo.setCreateUserNo(request.getCreateUserNo());
         housePo.setCreateUserName(request.getCreateUserName());
         housePo.setUpdateUserNo(request.getUpdateUserNo());
         housePo.setUpdateUserName(request.getUpdateUserName());
+        housePo.setDirection(directionOrm.getItemID());
         housePo.setCreateTime(new Date());
         housePo.setUpdateTime(new Date());
         HousePo result = houseDao.insert(housePo);
@@ -517,4 +485,5 @@ public class HdcService {
         }
         return HdcApiDataResult.Fail(0x00000007, "新增房间失败!", null);
     }
+
 }

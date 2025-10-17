@@ -34,8 +34,8 @@
 
                         <div class="title">
                             <div class="one-font">
-                                <span>战区：<span id="districtName"></span></span>
-                                <span class="loupanNo">片区：<span id="zoneName"></span></span>
+                                <span>行政区：<span id="districtName"></span></span>
+                                <span class="loupanNo">地理片区：<span id="zoneName"></span></span>
                                 <span class="loupanNo">楼盘编号：<span id="estateCode"></span></span>
                             </div>
                         </div>

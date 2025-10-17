@@ -43,10 +43,16 @@ public class HouseController {
     }
     @RequestMapping("/addAHouse")
     public void addAHouse() {
-        HdcAddHouseRequest request = JSON.parseObject("{\"estateName\":\"测试楼盘01\",\"buildingName\":\"1号\",\"buildingKeyId\":\"7E144F25-AA77-42C3-BB19-E84EA578FEBC\",\"createUserName\":\"上海中原管理员\",\"createUserNo\":\"9999\",\"roomNameRule\":\"楼层（2位）+房间号(2位数字)\",\"floor\":\"12\",\"roomNo\":\"1212\",\"houseRoomNoRule\":\"^\\\\d{2}\\\\d{2}$\",\"directionKeyId\":\"F667ECAC-D0AB-49EA-959F-9C8E33B999B7\",\"buildingArea\":\"122\",\"actualArea\":\"222\",\"houseRightName\":\"\",\"roomNumber\":\"1\",\"hallNumber\":\"1\",\"kitchenNumber\":\"1\",\"toiletNumber\":\"1\",\"balconyNumber\":\"1\"}", HdcAddHouseRequest.class);
-
+        HdcAddHouseRequest request = new HdcAddHouseRequest();
+        request.setBuildingKeyId("C395183F-9FD5-4B92-B95B-000188D3A358");
+        request.setRoomNo("A0015");
+        request.setCreateUserNo("system");
+        request.setCreateUserName("system");
+        request.setUpdateUserNo("system");
+        request.setUpdateUserName("system");
+        request.setDirectionKeyId("798B6706-D1AD-4065-A187-D9EACAB43579");
         HdcApiDataResult<String> result1 = iHdcDubboService.addHouse(request);
-        System.out.println("返回结果：" + result1.getMessage() + result1.getResult());
+        System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
     }
     @RequestMapping("/mergeHouse")
     public void mergeHouse() {
@@ -59,7 +65,7 @@ public class HouseController {
     @RequestMapping("/updateHouseInfo")
     public void updateHouseInfo() {
         HdcUpdateHouseInfoRequest request=new HdcUpdateHouseInfoRequest();
-        request.setHouseKeyId("A975FB65-1FAB-438D-8A8C-6B232AFE6A16");
+        request.setHouseKeyId("BA7F3177-7918-44DE-8D2D-056A677F1C5E");
         request.setDirectionKeyId("4F1AEC83-2ACF-49EA-BB52-11D00E12BD29");
         request.setBalconyNumber(11);
         request.setBuildingArea(new BigDecimal("123.23"));
@@ -68,6 +74,7 @@ public class HouseController {
         request.setActualArea(new BigDecimal("153.23"));
         request.setHallNumber(22);
         request.setBalconyNumber(21);
+        request.setUpdateUserName("system");
         HdcApiDataResult<Boolean> result1 = iHdcDubboService.updateHouseInfo(request);
         System.out.println("返回结果：" + result1.getResultNo() + result1.getResult());
     }

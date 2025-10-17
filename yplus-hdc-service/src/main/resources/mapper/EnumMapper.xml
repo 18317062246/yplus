@@ -27,12 +27,6 @@
         <if test="enumID!=null">
             and EnumID = #{enumID}
         </if>
-        <if test="enumIdList!=null and enumIdList.size() >0">
-            AND EnumID IN
-            <foreach collection="enumIdList" item="item" index="index" open="(" close=")" separator=",">
-                #{item}
-            </foreach>
-        </if>
         ORDER BY ${orderBySQL}
     </select>
 </mapper>

@@ -259,7 +259,7 @@ body {
 
 
 .layui-form .layui-input {
-    height: 28px;
+
 
 }
 .urban {
@@ -338,7 +338,3 @@ body {
     width: 145px;
 }
 
-
-.selectMultiMargin .select2 {
-    width: 100% !important;
-}

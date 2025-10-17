@@ -1,6 +1,5 @@
 package com.centaline.hdc.entity.dto.request.estate;
 
-import com.centaline.hdc.entity.constants.Compare;
 import com.centaline.hdc.entity.dto.BaseSearch;
 import lombok.Data;
 
@@ -21,7 +20,7 @@ public class SearchEstateRequest extends BaseSearch {
      **/
     public Integer districtID;
     /**
-     * 住宅片区（片区）ID
+     * 营业片区ID
      **/
     public Integer zoneID;
 
@@ -72,10 +71,6 @@ public class SearchEstateRequest extends BaseSearch {
      * 是否锁定
      **/
     public Boolean isLock;
-    /**
-     * 小区图锁定
-     **/
-    public Boolean isEstateImgLock;
 
     /**
      * 楼盘id集合
@@ -96,14 +91,6 @@ public class SearchEstateRequest extends BaseSearch {
      * 楼盘名称
      **/
     public String estateName;
-    /**
-     * 楼盘别名
-     **/
-    public String estateAlias;
-    /**
-     * 大盘楼盘名称
-     **/
-    public String bigEstateName;
 
     /**
      * 楼盘产证名
@@ -114,10 +101,6 @@ public class SearchEstateRequest extends BaseSearch {
      * 楼盘详细地址
      **/
     public String detailAddress;
-    /**
-     * 大盘详细地址
-     **/
-    public String detailAddressForBig;
 
     /**
      * 是否公共盘
@@ -125,7 +108,7 @@ public class SearchEstateRequest extends BaseSearch {
     public Boolean isPublic;
 
     /**
-     * 楼盘类别 一手：2 二手：3
+     * 市场级别
      **/
     public Byte marketLevel;
     /**
@@ -137,7 +120,7 @@ public class SearchEstateRequest extends BaseSearch {
      **/
     public Integer parentEstateID;
     /**
-     * 住宅战区（城区）ID
+     * 业务行政区ID
      **/
     public Integer businessDistrictID;
     /**
@@ -152,8 +135,12 @@ public class SearchEstateRequest extends BaseSearch {
      **/
     public Boolean isEstateManage = false;
     /**
-     * 归属部门
+     * 是否主营楼盘
      **/
-    public String departmentName;
+    public Boolean isMainEstate = null;
 
+    /**
+     * 【未出证】选项，是/否；默认值给“是”
+     **/
+    public Boolean isCertificate = null;
 }

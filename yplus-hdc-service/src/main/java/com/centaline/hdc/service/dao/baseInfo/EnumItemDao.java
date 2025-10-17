@@ -90,12 +90,6 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     }
 
     /**
-     * 获取多个
-     */
-    public List<EnumItemPo> getByIds(List<Integer> ids) {
-        return enumItemMapper.getByIds(ids);
-    }
-    /**
      * 批量插入
      */
     public Boolean batchInsert(List<EnumItemPo> enumItemList) {
@@ -205,7 +199,8 @@ public class EnumItemDao implements IBaseDao<EnumItemPo, Integer> {
     /**
      * APlusItemID 获取 Itemid
      */
-    public ORMEnumItemIDPo  getOrmEnumItemId(String aplusItemId){
+    public ORMEnumItemIDPo getOrmEnumItemId(String aplusItemId){
         return enumItemMapper.getOrmEnumItemId(aplusItemId);
     }
+
 }

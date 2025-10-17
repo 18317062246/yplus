@@ -1,7 +1,0 @@
-com\centaline\hdc\test\filter\DubboArgsFilter.class
-com\centaline\hdc\test\controller\HouseController.class
-com\centaline\hdc\test\controller\BuildingController.class
-com\centaline\hdc\test\controller\EstateController.class
-com\centaline\hdc\test\controller\APlusController.class
-com\centaline\hdc\test\filter\GlobalExceptionHandler.class
-com\centaline\hdc\test\TestApplication.class

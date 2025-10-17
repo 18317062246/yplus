@@ -121,15 +121,6 @@ public class EstatePo implements Serializable {
     public String shopZoneName;
 
     /**
-     * 街道ID
-     **/
-    public Integer streetID;
-
-    /**
-     * 街道名称
-     **/
-    public String streetName;
-    /**
      * 楼盘类型
      **/
     public Integer estateType;
@@ -174,7 +165,8 @@ public class EstatePo implements Serializable {
     /**
      * 产权性质
      **/
-    public List<Integer> propertyRightList;
+    @Compare(value = "产权性质",enumName = "PropertyRight")
+    public Integer propertyRight;
 
     /**
      * 物业用途 详情用
@@ -240,12 +232,6 @@ public class EstatePo implements Serializable {
     @Compare("详细地址")
     public String detailAddress;
 
-    /**
-     * 详细地址 20230807修改 上海存在多个地址
-     * 编辑时需要传入 ID,estateid,addressid,Address
-     * 新增时关联楼盘的地址需要传入 AddressID,Address
-     **/
-    public List<EstateAddressPo> detailAddressList;
     /**
      * 房企名称
      **/
@@ -472,11 +458,6 @@ public class EstatePo implements Serializable {
     public Boolean isDynamicEstate = false;
 
     /**
-     * 是否豪宅盘
-     **/
-    public Boolean IsLuxurious = false;
-
-    /**
      * 是否公盘
      **/
     public Boolean isPublic = false;
@@ -523,7 +504,7 @@ public class EstatePo implements Serializable {
     public String dataSource;
 
     /**
-     * 楼盘类别 一手：2 二手：3
+     * 市场级别
      **/
     public Byte marketLevel;
 
@@ -650,6 +631,11 @@ public class EstatePo implements Serializable {
     public Boolean isNewEstate = false;
 
     /**
+     * 是否主营楼盘
+     **/
+    public Boolean isMainEstate = false;
+
+    /**
      * 代理开始时间
      **/
     @DateTimeFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
@@ -677,15 +663,6 @@ public class EstatePo implements Serializable {
      **/
     @Compare("大盘")
     public Integer parentEstateID;
-
-    /**
-     * 父楼盘名称
-     **/
-    public String parentEstateName;
-    /**
-     * 父楼盘别名
-     **/
-    public String parentEstateAlias;
     /**
      * 是否大楼盘
      **/
@@ -828,8 +805,9 @@ public class EstatePo implements Serializable {
      **/
     @Compare(value = "房源类型",enumName = "DistrictType")
     public Integer districtType;
+
     /**
-     * 归属部门
-     */
-    public String departmentName;
+     * 【未出证】选项，是/否；默认值给“是”
+     **/
+    public Boolean isCertificate = true;
 }

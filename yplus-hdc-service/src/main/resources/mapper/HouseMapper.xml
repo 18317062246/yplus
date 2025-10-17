@@ -56,8 +56,6 @@
       ,H.[AreaNetRate]
       ,H.[FloorHeight]
       ,H.[FloorID]
-      ,H.NoPublicSale
-      ,H.NoPublicRent
     </sql>
 
     <sql id="selectFromHouse">
@@ -204,12 +202,6 @@
         </if>
         <if test="floorHeight!=null">
         @FloorHeight = #{floorHeight},
-        </if>
-        <if test="noPublicSale!=null">
-            @NoPublicSale = #{noPublicSale},
-        </if>
-        <if test="noPublicRent!=null">
-            @NoPublicRent = #{noPublicRent},
         </if>
         @FloorID = #{floorID}
     </sql>
@@ -371,12 +363,6 @@
         <if test="namePrefix!=null">
             @NamePrefix = #{namePrefix},
         </if>
-        <if test="noPublicSale!=null">
-            @NoPublicSale = #{noPublicSale},
-        </if>
-        <if test="noPublicRent!=null">
-            @NoPublicRent = #{noPublicRent},
-        </if>
         @FloorID = #{floorID}
     </select>
 
@@ -479,8 +465,7 @@
     <update id="mergeHouse" >
        UPDATE  [EST_House] SET IsDelete =1,IsRecycleBin =1,UpdateTime= GETDATE() WHERE HouseID = #{houseID};
         <!--目标栋座房间不变 源栋座房间-1 楼盘房间-1 -->
-       UPDATE [EST_Building] SET UpdateTime= GETDATE(),[RoomNumber] = [RoomNumber] - 1 WHERE BuildingID = #{originBuildingId};
-
+     UPDATE [EST_Building] SET UpdateTime= GETDATE(),[RoomNumber] = [RoomNumber] - 1 WHERE BuildingID = #{originBuildingId}
     </update>
 
     <!--户型图关联-->
@@ -598,12 +583,6 @@
         <if test="direction!=null and direction!=0">
             ,[Direction] = #{direction}
         </if>
-        <if test="noPublicSale!=null and noPublicSale!=0">
-            ,[NoPublicSale] = #{noPublicSale}
-        </if>
-        <if test="noPublicRent!=null and noPublicRent!=0">
-            ,[NoPublicRent] = #{noPublicRent}
-        </if>
      WHERE  [HouseID] IN
         <if test="houseIds!=null and houseIds.size() >0">
             <foreach collection="houseIds" item="item" index="index"  open="(" close=")" separator=",">
@@ -622,7 +601,7 @@
         FROM [ORM_HouseID]  WHERE [APlusID] = #{value}
     </select>
 
-    <!--根据房间映射表查询映射信息-->
+    <!--根据房间映射表查询栋座信息-->
     <select id="getORMHouseIDByKeyIds"  resultType="com.centaline.hdc.entity.po.house.ORMHouseIDPo">
          SELECT [HouseID]
         ,[HouseCode]
@@ -839,7 +818,6 @@
         FROM [dbo].[V_HDC_EST_House] AS H
         WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0 AND BuildingID = #{value} ORDER BY H.[RoomNo] ASC
     </select>
-
     <!--批量修改房间号-->
     <select id="batchUpdateHouseRoomNo">
         <if test="poList!=null and poList.size() >0">
@@ -858,13 +836,6 @@
             </foreach>
         </if>
     </select>
-    <update id="deleteHouseTypeImageForAPlusByhouseTypePrimary" parameterType="java.lang.String">
-        DELETE FROM [dbo].[ORM_HouseTypeImgID] WHERE [HouseTypeImgID] IN (
-            SELECT HouseTypeImgID  FROM [dbo].[EST_HouseTypeImg] WITH(NOLOCK) WHERE [HouseTypePrimary]= #{value}
-            );
-
-        UPDATE [dbo].[EST_HouseTypeImg] SET [IsDelete]=1, UpdateTime= GETDATE() WHERE [HouseTypePrimary]= #{value};
-    </update>
 
     <select id="getHouseIdByAplusHouseTypeImgKey" resultType="java.lang.Long">
         <if test="houseImgKeys!=null and houseImgKeys.size() >0">
@@ -909,9 +880,6 @@
             </foreach>
         </if>;
     </delete>
-    <select id="getBuildingFloorID" resultType="java.lang.Long">
-     SELECT  [FloorID],[FloorName] FROM [dbo].[EST_BuildingFloor] WHERE [BuildingID]=  #{value }
-    </select>
     <update id="updateHouseAplus" parameterType="com.centaline.hdc.entity.po.house.UpdateHouseApulsPo">
         UPDATE [EST_House] SET [UpdateTime] = GETDATE()
         <if test="buildingArea!=null and buildingArea!=0">
@@ -940,10 +908,10 @@
     <!--根据房间映射表查询映射信息-->
     <select id="getORMHouseIDByKeyId"  resultType="com.centaline.hdc.entity.po.house.ORMHouseIDPo">
         SELECT [HouseID]
-        ,[HouseCode]
-        ,[APlusID]
-        ,[CreateTime]
-        ,[UpdateTime]
+                ,[HouseCode]
+                ,[APlusID]
+                ,[CreateTime]
+                ,[UpdateTime]
         FROM [ORM_HouseID]  WHERE [HouseID] = #{value}
     </select>
 </mapper>

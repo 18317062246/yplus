@@ -118,9 +118,6 @@ public class HouseService {
             housePo.setHouseID(view.getHouseId());
             housePo.setDirection(view.getDirection());
             housePo.setFloorName(view.getFloor().toString());
-            housePo.setNoPublicSale(ConvertUtils.StringToBool(view.getNoPublicSale()));
-            housePo.setNoPublicRent(ConvertUtils.StringToBool(view.getNoPublicRent()));
-            housePo.setKitchenNumber(view.getKitchenNumber());
 
             if(view.getHouseId()!=null&& view.getHouseId()>0){
                 EditHouseRequest addHouseRequest=new EditHouseRequest();
@@ -155,8 +152,6 @@ public class HouseService {
             generateHousePo.setExcludeFloorNumber(view.getExcludeFloorNumber());
             generateHousePo.setExcludeRoomNumber(view.getExcludeRoomNumber());
             batchGenerateHouseRequest.setModel(generateHousePo);
-            generateHousePo.setNoPublicSale(ConvertUtils.StringToBool(view.getNoPublicSale()));
-            generateHousePo.setNoPublicRent(ConvertUtils.StringToBool(view.getNoPublicRent()));
             result= houseDubboService.batchGenerateHouse(batchGenerateHouseRequest);
         }
         return result;

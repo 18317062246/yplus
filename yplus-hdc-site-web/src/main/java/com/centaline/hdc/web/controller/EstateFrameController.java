@@ -1,18 +1,16 @@
 package com.centaline.hdc.web.controller;
 
-import com.centaline.hdc.dubbo.impl.estate.IEstateDubboService;
 import com.centaline.hdc.entity.dto.DataResult;
 import com.centaline.hdc.entity.dto.PagingResult;
-import com.centaline.hdc.entity.dto.request.estate.*;
-import com.centaline.hdc.entity.dto.request.estateFrame.ExistEstateAddressRequest;
-import com.centaline.hdc.entity.dto.response.estate.SearchEstateAddressResponse;
 import com.centaline.hdc.entity.vo.CommunityInfoView;
 import com.centaline.hdc.entity.vo.EstateFrameDetailView;
+import com.centaline.hdc.entity.dto.request.estate.DeleteEstateRequest;
+import com.centaline.hdc.entity.dto.request.estate.GetEstateByIdRequest;
+import com.centaline.hdc.entity.dto.request.estate.SearchEstateRequest;
+import com.centaline.hdc.entity.dto.request.estate.TransferEstateRequest;
 import com.centaline.hdc.entity.dto.request.file.ImportEstateReguest;
-import com.centaline.hdc.utils.ConstantUtils;
 import com.centaline.hdc.web.config.AppConfig;
 import com.centaline.hdc.web.service.EstateFrameService;
-import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -38,9 +36,6 @@ public class EstateFrameController {
     @Autowired
     private ServletContext context;
 
-    @DubboReference(interfaceClass = IEstateDubboService.class, registry = ConstantUtils.DUBBO_HDC)
-    private IEstateDubboService estateDubboService;
-
     /**
      * 楼盘框架列表
      * @param output
@@ -52,7 +47,6 @@ public class EstateFrameController {
         output.addAttribute("inCentaSpace", inCentaSpace);
         output.addAttribute("Title","楼盘框架列表");
         output.addAttribute("cityValue", appConfig.getCityInfoId());
-        output.addAttribute("cityShortEname",appConfig.getCityInfoName());
         return "estateframe/managelist";
     }
 
@@ -66,7 +60,6 @@ public class EstateFrameController {
     public String manageEdit(Model output,Integer estateID) {
         output.addAttribute("Title", estateID == null ? "楼盘框架新增" : "楼盘框架编辑");
         output.addAttribute("cityValue", appConfig.getCityInfoId());
-        output.addAttribute("cityShortEname",appConfig.getCityInfoName());
         return "estateframe/manageedit";
     }
 
@@ -153,36 +146,4 @@ public class EstateFrameController {
         return dataResult;
     }
 
-
-    @PostMapping("/address/search")
-    @ResponseBody
-    public DataResult<SearchEstateAddressResponse> searchEstateAddress(@RequestBody SearchEstateAddressRequest request){
-        return estateDubboService.searchEstateAddress(request);
-    }
-
-    @PostMapping("/address/exist")
-    @ResponseBody
-    public DataResult<Boolean> existEstateAddress(@RequestBody ExistEstateAddressRequest request) {
-        return estateDubboService.existEstateAddress(request.getAddress());
-    }
-
-    @PostMapping("/subEstateUseAddress/check")
-    @ResponseBody
-    public DataResult<Boolean> checkSubEstateUseAddress(@RequestBody CheckSubEstateUseAddressRequest request) {
-        return estateDubboService.checkSubEstateUseAddress(request);
-    }
-
-
-    @PostMapping("/image/transfer")
-    @ResponseBody
-    public DataResult<Boolean> transferEstateImages(@RequestBody  TransferEstateImagesRequest request){
-        return estateDubboService.transferEstateImages(request);
-    }
-
-
-    @PostMapping("/checkHouseTypeImageUseHouse")
-    @ResponseBody
-    public DataResult<Boolean> checkHouseTypeImageUseHouse(@RequestBody  CheckHouseTypeImageUseHouseRequest request){
-        return estateDubboService.checkHouseTypeImageUseHouse(request);
-    }
 }

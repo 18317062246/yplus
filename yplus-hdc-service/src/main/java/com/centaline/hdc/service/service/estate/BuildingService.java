@@ -71,7 +71,6 @@ public class BuildingService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         BuildingPo building = request.getModel();
-
         Integer i = buildingDao.existsBuilding(building.getEstateID(), building.getBuildingName());
         if (i > 0) {
             throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
@@ -106,7 +105,6 @@ public class BuildingService {
             throw new RuntimeException(ResultCode.ParameterVerificationFailed.getCode().toString());
         }
         BuildingPo building = request.getModel();
-
         BuildingPo oldBuilding = buildingDao.getById(building.getBuildingID());
         if (oldBuilding == null) {
             throw new RuntimeException(ResultCode.BuildingNotFound.getCode().toString());
@@ -278,7 +276,6 @@ public class BuildingService {
             if(x.getRoomNoRule()==null ||x.getRoomNoRule()==0) {
                 x.setRoomNoRule(estate.getRoomNoRule());
             }
-
         });
         buildings.forEach((x) -> {
             if (names.contains(x.getBuildingName())) {
@@ -341,6 +338,7 @@ public class BuildingService {
         }
         buildings.forEach((x) -> {
             if (names.contains(x.getBuildingName())) {
+
                 throw new RuntimeException(ResultCode.BuildingExists.getCode().toString());
             }
         });
@@ -348,7 +346,6 @@ public class BuildingService {
         if( request.getModel().getRoomNoRule()==null || request.getModel().getRoomNoRule()==0) {
             request.getModel().setRoomNoRule(estate.getRoomNoRule());
         }
-
         List<Long> result = buildingDao.batchGenerateBuilding(request.getModel());
         if (result.size() > 0) {
             List<String> logList = new ArrayList<>();

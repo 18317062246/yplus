@@ -44,10 +44,4 @@ public class StreetPo implements Serializable {
     @JsonFormat(pattern = JwtConstants.DATE_TIME_FORMAT)
     public Date updateTime;
     public Boolean isDelete = false;
-
-    /**
-     * 地图围栏坐标
-     */
-    public String mapPoints;
-
 }

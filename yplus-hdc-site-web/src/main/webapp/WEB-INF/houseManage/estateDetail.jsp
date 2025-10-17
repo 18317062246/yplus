@@ -107,7 +107,7 @@
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isEstateImgLock ? 'warning' : 'info'">小区图锁定</el-tag>
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isLock ? 'warning' : 'info'">清洗后锁定</el-tag>
                                         <el-tag style="margin-left: 10px" :type="estateFrom.isHouseTypeImgLock ? 'warning' : 'info'">户型图锁定</el-tag>
-                                        <jsp:include page="${cityShortEname}/estateDetail/part1.jsp"/>
+                                        <el-tag style="margin-left: 10px" :type="estateFrom.isMainEstate ? 'warning' : 'info'">主营楼盘</el-tag>
                                     </div>
                                 </div>
                             </div>
@@ -123,7 +123,7 @@
                                                        @click="saveEstateGKXX(estateFrom)"
                                                        :disabled="isGKXXDisabled">保存</el-button>
                                             <el-button @click="cancelEditEstate(1)" v-if="!isEstateFromGKXXDisabled" size="mini">取消</el-button>
-                                            <el-button v-show="verifyPermissions['hdc.estate.manager.information.edit']" type="danger" size="mini" @click="editEstate(1)" v-else>编辑</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.information.edit']||verifyPermissions['hdc.estate.manager.overview.edit']||verifyPermissions['hdc.estate.manager.assorted.edit']" type="danger" size="mini" @click="editEstate(1)" v-else>编辑</el-button>
                                         </el-col>
                                     </el-row>
                                     <el-form :model="estateFrom"
@@ -132,7 +132,7 @@
                                              :disabled="isEstateFromGKXXDisabled"
                                              ref="estateGkxxFromRef"
                                              label-width="auto">
-                                        <el-row :gutter="20">
+                                        <el-row v-if="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])" :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="architectureType" :show-message="false">
                                                     <span slot="label">
@@ -175,7 +175,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="20">
+                                        <el-row v-if="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="propertyRightYears" :show-message="false">
                                                      <span slot="label">
@@ -192,20 +192,11 @@
                                                 </el-form-item>
                                             </el-col>
                                             <el-col :span="6">
-                                                <el-form-item prop="propertyRightList" :show-message="false">
+                                                <el-form-item prop="propertyRight" :show-message="false">
                                                      <span slot="label">
                                                         产权性质<span style="color: red;">(必填):</span>
                                                      </span>
-<%--                                                    <el-select v-model="estateFrom.propertyRight" clearable placeholder="请选择">
-                                                        <el-option
-                                                                v-for="item in propertyRights"
-                                                                :key="item.itemID"
-                                                                :label="item.itemName"
-                                                                :value="item.itemID">
-                                                        </el-option>
-                                                    </el-select>--%>
-                                                    <el-select v-model="estateFrom.propertyRightList" multiple
-                                                                 placeholder="请选择">
+                                                    <el-select v-model="estateFrom.propertyRight" clearable placeholder="请选择">
                                                         <el-option
                                                                 v-for="item in propertyRights"
                                                                 :key="item.itemID"
@@ -227,7 +218,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="20">
+                                        <el-row v-if="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item label="房企名称:">
                                                     <el-input v-model="estateFrom.developer" placeholder="请输入内容"></el-input>
@@ -260,7 +251,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="20">
+                                        <el-row v-if="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item prop="propertyCompany" :show-message="false">
                                                     <span slot="label">
@@ -290,7 +281,7 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row :gutter="20">
+                                        <el-row v-if="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
                                             <el-col :span="6">
                                                 <el-form-item label="供暖类型:">
                                                     <el-select v-model="estateFrom.heatingType" clearable placeholder="请选择">
@@ -338,8 +329,8 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row>
-                                            <el-col :span="10">
+                                        <el-row v-if="verifyPermissions['hdc.estate.manager.information.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])"  :gutter="20">
+                                            <el-col :span="12">
                                                 <el-form-item label="产证地址:">
                                                     <el-input
                                                             type="textarea"
@@ -349,11 +340,30 @@
                                                     </el-input>
                                                 </el-form-item>
                                             </el-col>
+                                            <el-col :span="6">
+                                                <el-form-item prop="buildingNumber"  >
+                                                    <span slot="label">
+                                                        规划栋座数<%--<span style="color: red;">(必填):</span>--%>
+                                                    </span>
+                                                    <el-input type="number"  v-model="estateFrom.buildingNumber" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                            <el-col :span="6">
+                                                <el-form-item  prop="propertyNumber" >
+                                                    <span slot="label">
+                                                        规划总户数<%--<span style="color: red;">(必填):</span>--%>
+                                                    </span>
+                                                    <el-input type="number" min="0"  v-model="estateFrom.propertyNumber" placeholder="请输入内容"></el-input>
+                                                </el-form-item>
+                                            </el-col>
                                         </el-row>
-                                        <el-row>
+
+
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||verifyPermissions['hdc.estate.manager.overview.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])">
                                             <el-col :span="20">
                                                 <el-form-item label="楼盘概况:">
                                                     <el-input
+                                                            @input="handleInput(1)"
                                                             type="textarea"
                                                             :rows="4"
                                                             maxlength="200"
@@ -364,10 +374,11 @@
                                                 </el-form-item>
                                             </el-col>
                                         </el-row>
-                                        <el-row>
+                                        <el-row v-show="verifyPermissions['hdc.estate.manager.information.edit']||verifyPermissions['hdc.estate.manager.assorted.edit']||(!verifyPermissions['hdc.estate.manager.information.edit']&&!verifyPermissions['hdc.estate.manager.overview.edit']&&!verifyPermissions['hdc.estate.manager.assorted.edit'])">
                                             <el-col :span="20">
                                                 <el-form-item label="周边配套:">
                                                     <el-input
+                                                            @input="handleInput(2)"
                                                             type="textarea"
                                                             :rows="4"
                                                             maxlength="200"
@@ -635,33 +646,31 @@
                                                        @click="deleteEstateSchool(school.schoolID)">删除</el-button>
                                         </el-descriptions-item>
                                     </el-descriptions>--%>
-                                    <div v-for="(school,index) in schoolData" :key="index"></div>
+                                       <div v-for="(school,index) in schoolData" :key="index"></div>
 
-                                    <div v-for="(schoolData, key, index) in schoolDataGroup" style="margin-top: 15px">
-                                        <div class="el-descriptions__header"><div class="el-descriptions__title">{{key}}</div><div class="el-descriptions__extra"></div></div>
-                                        <el-table :data="schoolData" border style="width: 100%" :header-cell-style="{background:'#DDDDDD'}">
-                                            <el-table-column prop="schoolName" label="学校名称" ></el-table-column>
-                                            <el-table-column prop="schoolGradeName" label="学校等级"></el-table-column>
-                                            <el-table-column prop="schoolPropertyName" label="公/私" ></el-table-column>
-                                            <el-table-column prop="featureLabel" label="特色标签" ></el-table-column>
-                                            <el-table-column prop="enrollmentScore" label="入学积分" ></el-table-column>
-                                            <el-table-column   label="招生简章" >
-                                                <template slot-scope="scope">
-                                                    <el-button type="text" size="mini" @click="seeEstateSchool(scope.row.schoolID, scope.row.schoolName)">查看</el-button>
-                                                </template>
-                                            </el-table-column>
-                                            <el-table-column prop="schoolAddress" label="学校地址" ></el-table-column>
-                                            <el-table-column   label="操作" width="180">
-                                                <template slot-scope="scope">
-                                                    <el-button type="text" size="mini"
-                                                               :disabled=!verifyPermissions['hdc.estate.manager.info-school.edit']
-                                                               @click="deleteEstateSchool(scope.row.schoolID)">删除</el-button>
-                                                </template>
-                                            </el-table-column>
-                                        </el-table>
-                                    </div>
-
-
+                                       <div v-for="(schoolData, key, index) in schoolDataGroup" style="margin-top: 15px">
+                                           <div class="el-descriptions__header"><div class="el-descriptions__title">{{key}}</div><div class="el-descriptions__extra"></div></div>
+                                           <el-table :data="schoolData" border style="width: 100%" :header-cell-style="{background:'#DDDDDD'}">
+                                               <el-table-column prop="schoolName" label="学校名称" ></el-table-column>
+                                               <el-table-column prop="schoolGradeName" label="学校等级"></el-table-column>
+                                               <el-table-column prop="schoolPropertyName" label="公/私" ></el-table-column>
+                                               <el-table-column prop="featureLabel" label="特色标签" ></el-table-column>
+                                               <el-table-column prop="enrollmentScore" label="入学积分" ></el-table-column>
+                                               <el-table-column   label="招生简章" >
+                                                   <template slot-scope="scope">
+                                                       <el-button type="text" size="mini" @click="seeEstateSchool(scope.row.schoolID, scope.row.schoolName)">查看</el-button>
+                                                   </template>
+                                               </el-table-column>
+                                               <el-table-column prop="schoolAddress" label="学校地址" ></el-table-column>
+                                               <el-table-column   label="操作" width="180">
+                                                   <template slot-scope="scope">
+                                                       <el-button type="text" size="mini"
+                                                                  :disabled=!verifyPermissions['hdc.estate.manager.info-school.edit']
+                                                                  @click="deleteEstateSchool(scope.row.schoolID)">删除</el-button>
+                                                   </template>
+                                               </el-table-column>
+                                           </el-table>
+                                       </div>
                                 </el-tab-pane>
                                 <el-tab-pane label="地铁线路" name="dtxl">
                                     <el-row>
@@ -928,8 +937,7 @@
                                             accept="application/pdf">
                                         <el-button v-loading.fullscreen.lock="isShowJinDuTiao"
                                                    element-loading-text="文件上传中"
-                                                   type="primary"
-                                                   size="mini">{{isShowJinDuTiao==true?'上传中':'上传文件'}}<i class="el-icon-upload el-icon--right"></i></el-button>
+                                                   type="primary" size="mini">{{isShowJinDuTiao==true?'上传中':'上传文件'}}<i class="el-icon-upload el-icon--right"></i></el-button>
                                         <span style="font-size: 12px;color: #F56C6C">（说明：只能上传pdf文件，不超过30M）</span>
                                     </el-upload>
                                     <div style="margin-top: 15px">
@@ -963,6 +971,32 @@
                                         <el-button v-show="verifyPermissions['hdc.estate.manager.into-advantage.edit']" type="danger" size="mini" @click="exportPDFEstateAdvantage">导出PDF</el-button>
                                     </div>
                                     <script id="editor" type="text/plain" style="width:1024px;height:500px;"></script>
+                                </el-tab-pane>
+                                <el-tab-pane label="端口房源对应名称" name="dkfy">
+                                    <el-row style="margin-bottom: 10px">
+                                        <el-col :span="12" >
+                                            <el-link type="primary" target="_blank" href="/hdc/estateframe/village/search">查询磐石小区</el-link>
+                                        </el-col>
+                                        <el-col :span="12" :push="8">
+                                            <el-button type="danger"
+                                                       v-if="!isEstateFromDKFYDisabled"
+                                                       size="mini"
+                                                       @click="saveEstateDKFY()"
+                                                       :disabled="isDKFYDisabled">保存</el-button>
+                                            <el-button @click="cancelEditEstate(10)" v-if="!isEstateFromDKFYDisabled" size="mini">取消</el-button>
+                                            <el-button v-show="verifyPermissions['hdc.estate.manager.port-property.edit']" type="danger" size="mini" @click="editEstate(10)" v-else>编辑</el-button>
+
+                                        </el-col>
+                                    </el-row>
+                                    <el-row style="margin-bottom: 10px">
+
+                                        <el-form :disabled="isEstateFromDKFYDisabled" :inline="true" label-position="top" label-width="80px" >
+                                            <el-form-item v-for='(item,index) in portConfigurationlist' :key="index" :label="item.enumItemName">
+                                                <el-input v-model="item.peerEstate"></el-input>
+                                            </el-form-item>
+                                        </el-form>
+                                    </el-row>
+
                                 </el-tab-pane>
                             </el-tabs>
                         </div>
@@ -1134,6 +1168,22 @@
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                             </el-form>
                             <div slot="footer" style="text-align: center">
                                 <el-button @click="buildingFloorBatchUpdateVisible = false">取消</el-button>
@@ -1312,6 +1362,7 @@
                 isAddOrUpdateEstateAdvantage: false,
                 uploadImageVisible: false,
                 isEstateFromGKXXDisabled: true,
+                isEstateFromDKFYDisabled: true,
                 sampleImgHeight: '',
                 isEstateFromJCSSDisabled: true,
                 isEstateFromDTXLDisabled: true,
@@ -1319,6 +1370,7 @@
                 cancelLPTPButton:true,
                 isJJSSDisabled: false,
                 isGKXXDisabled: false,
+                isDKFYDisabled: false,
                 isDTXLDisabled: false,
                 isLPTPDisabled: false,
                 loading: false,
@@ -1540,6 +1592,8 @@
                 estateSchools: [],
                 propertyRights: [],
                 estateFrom: {
+                    buildingNumber:'',
+                    propertyNumber:'',
                     estateID: '',
                     estateName: '',
                     architectureType: '',
@@ -1772,14 +1826,14 @@
                 gkxxCheck: {
                     latitudes: [
                         {
-                            pattern:  new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/,'g'),
+                            pattern: new RegExp(/^[+]?((0|[1-8]?[0-9]?)(([.][0-9]{1,6})?)|90(([.][0]{1,6})?))$/, 'g'),
                             message: "请输入正确的纬度",
                             trigger: "blur"
                         }
                     ],
                     longitudes: [
                         {
-                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/,'g'),
+                            pattern: new RegExp(/^[+]?(((\d|[1-9]\d|1[0-7]\d|0{1,3})\.\d{0,6})|(\d|[1-9]\d|1[0-7]\d|0{1,3})|180\.0{0,6}|180)$/, 'g'),
                             message: "请输入正确的经度",
                             trigger: "blur"
                         }
@@ -1810,6 +1864,12 @@
                     ],
                     electricityType: [
                         {required: true, message: '用电类型为必填项', trigger: 'change'}
+                    ],
+                    buildingNumber: [
+                        {  message: '最小值1，最大值99999', trigger: 'blur', pattern: /(^[1-9]\d{0,4}$)/ }
+                    ],
+                    propertyNumber: [
+                        {  message: '最小值1，最大值99999', trigger: 'blur', pattern: /(^[1-9]\d{0,4}$)/ }
                     ]
                 },
 
@@ -1819,14 +1879,16 @@
                     ]
                 },
 
-
+                badwords:'${sensitive}',
+                badwordsList:[],
                 isShowJinDuTiao:false,
                 isShowJinDuTiaoImage:false,
-                curPercentage:0
+                portConfigurationlist:[]
             }
         },
 
         mounted() {
+            this.badwordsList =this.badwords==''?[]: this.badwords.split(",")
             this.getEstateById();
             // 楼盘图片小区图id
             searchEnumByEnumName('EstateImgType').then(res=>{
@@ -1888,6 +1950,10 @@
         },
 
         methods: {
+            handleInput(index) {
+                console.log(this.badwordsList)
+
+            },
             cancelEditEstate(type) {
                 switch (type) {
                     case 1:
@@ -1909,6 +1975,9 @@
                         let ue = UE.getEditor('editor');
                         //设置当前编辑区域不可编辑
                         ue.setDisabled();
+                        break;
+                    case 10:
+                        this.isEstateFromDKFYDisabled = true
                         break;
                 }
             },
@@ -1932,16 +2001,76 @@
                         UE.getEditor('editor').setEnabled();
                         this.isAddOrUpdateEstateAdvantage = true;
                         break;
+                    case 10:
+                        this.isEstateFromDKFYDisabled = false
+                        break;
                 }
             },
+            saveEstateDKFY() {
+                console.log(this.portConfigurationlist, this.estateFrom)
+                this.isDKFYDisabled = false;
+                this.isEstateFromDKFYDisabled = true;
+
+
+                let temp=this.portConfigurationlist.map(obj => {
+                    obj.estateID = this.estateFrom.estateID;
+                    return obj;
+                })
+                let datas = {
+                    estateID: this.estateFrom.estateID,
+                    estatePeerCompanyEstates: temp
+                }
+                const url = '/estatemanage/editPeerCompanyEstateById';
+                axios.post(url, datas).then(
+                    response => {
+                        let data = response.data;
+                        if (data.resultNo == 0) {
+
+                            this.$message({
+                                message: '保存成功!',
+                                type: 'success',
+                                duration: 800,
+                                onClose: () => {
+                                    this.getEstateById();
+                                }
+                            });
+                        } else {
+                            this.$message.error(data.message);
+                        }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    }
+                );
+            },
             saveEstateGKXX(model) {
+                //this.badwordsList.push('唯一')
+                let str = ''
+                let filteredInput1 =this.estateFrom.estateDESC==null?this.estateFrom.estateDESC: this.estateFrom.estateDESC.replace('满五唯一')
+                let filteredInput2 =this.estateFrom.aroundDESC==null?this.estateFrom.aroundDESC: this.estateFrom.aroundDESC.replace('满五唯一')
+                for (let i = 0; i < this.badwordsList.length; i++) {
+                    const sensitiveWord = this.badwordsList[i]
+                    if (filteredInput1!=null&& filteredInput1.includes(sensitiveWord)) {
+                        str += sensitiveWord + ' '
+                        console.log(str,sensitiveWord, this.badwordsList)
+                    }
+                    else if (filteredInput2!=null&& filteredInput2.includes(sensitiveWord)) {
+                        str += sensitiveWord + ' '
+                        console.log(str,sensitiveWord, this.badwordsList)
+                    }
+                }
+                if(str!=='') {
+                    this.$message.error('楼盘概况和周边配套不能使用敏感词：' + str);
+                    return
+                }
+
                 this.$refs.estateGkxxFromRef.validate((valid) => {
                     if (valid) {
                         this.isGKXXDisabled = true;
                         let datas = {
                             model
                         }
-                        console.log('aaa333',datas.model);
                         this.isGKXXDisabled = false;
                         this.isEstateFromGKXXDisabled = true;
                         const url = '/estatemanage/editEstate';
@@ -2721,7 +2850,6 @@
                     )
                 })
             },
-
             deleteBuildingFloor: function (buildingId, floorId) {
                 this.$confirm('此操作将删除该数据, 是否继续?', '提示', {
                     confirmButtonText: '确定',
@@ -2966,6 +3094,9 @@
                         this.initUEditor();
                         this.getEstateAdvantage();
                         break;
+                    case 'dkfy':
+                        this.searchDKFY();
+                        break;
                 }
             },
             searchBuildingApi() {
@@ -2985,6 +3116,44 @@
                         } else {
                             this.$message.error(data.message);
                         }
+                    }
+                ).catch(
+                    response => {
+                        this.$message.error('请求失败');
+                    }
+                );
+            },
+            searchDKFY(){
+                axios.post("/dictionarymanage/enumitem/list", {enumName: "PeerCompanyEstate", isShow: true}).then(
+                    response1 => {
+                        const datalj = response1.data.data.find(obj => obj.enumItemName == '链家');
+                        axios.post("/dictionarymanage/enumitem/list", {enumName: "PortConfiguration", isShow: true}).then(
+                            response => {
+                                const data = response.data;
+
+                                let portConfigurationlist=data.data
+                                if(datalj){
+                                    datalj.enumItemName = '行家对应楼盘'
+                                    portConfigurationlist.push(datalj)
+                                }
+
+                                for (let i in portConfigurationlist){
+                                    for (let j in this.estateFrom.estatePeerCompanyEstates) {
+                                        if (portConfigurationlist[i].enumItemID == this.estateFrom.estatePeerCompanyEstates[j].enumItemID) {
+                                            portConfigurationlist[i].peerEstate = this.estateFrom.estatePeerCompanyEstates[j].peerEstate
+                                            break;
+                                        }
+                                    }
+                                }
+                                this.portConfigurationlist=portConfigurationlist
+                                console.log(3333,datalj,this.portConfigurationlist,this.estateFrom.estatePeerCompanyEstates)
+                                //this.$set(this, 'portConfigurationlist', data.data)
+                            }
+                        ).catch(
+                            response => {
+                                this.$message.error('请求失败');
+                            }
+                        );
                     }
                 ).catch(
                     response => {
@@ -3074,13 +3243,13 @@
                                 }
                             });
 
+
                             for(let item in this.schoolDataGroup){
                                 console.log(item,this.schoolDataGroup[item])
                             }
 
                             console.log('schoolData',this.schoolData)
                             console.log('schoolDataGroup',this.schoolDataGroup)
-
                         } else {
                             this.$message.error(data.message);
                         }
@@ -3316,64 +3485,10 @@
                 return isLt6M && isPDF && isData
             },
             removeEstateImageItem(item) {
-                //alert(1)
-                console.log(item)
-                let houseTypeImgID=item["houseTypeImgID"];
-                if(!!houseTypeImgID){
-                    let datas= {"houseTypeImgID":houseTypeImgID}
-                    let url="/estateframe/checkHouseTypeImageUseHouse"
-                    axios.post(url, datas).then(
-                        response => {
-                            console.log(2222)
-                            let data = response.data;
-                            if (data.resultNo == 0) {
-                                console.log(33333)
-                                if(data.result==false){
-                                    console.log(44444)
-                                    this.$confirm('删除户型图，将解除该户型房间的关联关系', '提示', {
-                                        confirmButtonText: '确定',
-                                        cancelButtonText: '取消',
-                                        type: 'warning'
-                                    }).then(() => {
-                                        let index = this.estateImages.indexOf(item)
-                                        if (index !== -1) {
-                                            this.estateImages.splice(index, 1)
-                                        }
-                                        /*this.$message({
-                                            type: 'success',
-                                            message: '删除成功!'
-                                        });*/
-                                    }).catch(() => {
-/*                                        this.$message({
-                                            type: 'info',
-                                            message: '已取消删除'
-                                        });*/
-                                    });
-                                }
-
-                                else{
-                                    console.log(55555)
-                                    this.$message.error('户型图正在使用,无法删除!');
-                                }
-
-                            } else {
-                                this.$message.error(data.message);
-                            }
-                        }
-                    ).catch(
-
-                        error => {
-                            console.error(error);
-                        }
-                    );
+                let index = this.estateImages.indexOf(item)
+                if (index !== -1) {
+                    this.estateImages.splice(index, 1)
                 }
-                else{
-                    let index = this.estateImages.indexOf(item)
-                    if (index !== -1) {
-                        this.estateImages.splice(index, 1)
-                    }
-                }
-
             },
             isDefaultEstateImage (item, estateImages) {
                 estateImages.forEach((es,index) => {

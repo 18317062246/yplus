@@ -12,7 +12,7 @@ import java.io.Serializable;
 @Data
 public class GetShopZoneByIdRequest implements Serializable {
 
-    @ApiModelProperty(value = "商铺片区id", required = true)
+    @ApiModelProperty(value = "工商铺片区id", required = true)
     public Integer shopZoneId;
 
 }

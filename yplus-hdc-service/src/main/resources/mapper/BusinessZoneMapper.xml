@@ -16,10 +16,7 @@
         @BusinessDistrictID = #{businessDistrictID},
         </if>
         <if test="sequence!=null">
-            @Sequence = #{sequence},
-        </if>
-        <if test="mapPoints!=null">
-        @MapPoints = #{mapPoints},
+        @Sequence = #{sequence},
         </if>
         <if test="userNo!=null">
         @UserNo = #{userNo},
@@ -36,8 +33,6 @@
       ,B.[BusinessDistrictID]
       ,B.[BusinessDistrictName]
       ,B.[Sequence]
-      ,B.[MapPoints]
-      ,B.[DepartmentName]
       ,B.[IsDelete]
       ,B.[CreateTime]
       ,B.[UpdateTime]
@@ -52,9 +47,6 @@
         </if>
         <if test="districtNameMatch!=null and districtNameMatch!=''">
             AND DistrictName LIKE '%' + #{districtNameMatch} + '%'
-        </if>
-        <if test="departmentNameMatch!=null and departmentNameMatch!=''">
-            AND DepartmentName LIKE '%' + #{departmentNameMatch} + '%'
         </if>
         <if test="businessDistrictID!=null and businessDistrictID>0">
             AND BusinessDistrictID = #{businessDistrictID}

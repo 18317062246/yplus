@@ -33,7 +33,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     @Override
     public HousePo insert(HousePo t) {
         t.setUpdateTime(new Date());
-        if (StringUtils.isEmpty(t.getCreateUserName())) {
+        if (StringUtils.isEmpty(t.getUpdateUserName())) {
             AuthorizedUserPo authorizedUserPo = authUserUtils.getCurrentUserInfo();
             //DB走下面的字段
             t.setUpdateUserName(authorizedUserPo.getUserName());
@@ -245,12 +245,6 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public Integer addHouseTypeImageForAPlus(List<HouseTypeImgPo> poList) {
         return houseMapper.addHouseTypeImageForAPlus(poList);
     }
-    /**
-     * 根据HouseTypePrimary标识删除户型图
-     * */
-    public Integer deleteHouseTypeImageForAPlusByhouseTypePrimary(String houseTypePrimary) {
-        return houseMapper.deleteHouseTypeImageForAPlusByhouseTypePrimary(houseTypePrimary);
-    }
 
     /**
      * 更新状态Aplus户型图
@@ -330,6 +324,7 @@ public class HouseDao implements IBaseDao<HousePo, Long> {
     public Integer deleteAPlusHouseTypeImgByHouseIds(List<Long> houseIds) {
         return houseMapper.deleteAPlusHouseTypeImgByHouseIds(houseIds);
     }
+
     /**
      *  A+修改房间信息
      */

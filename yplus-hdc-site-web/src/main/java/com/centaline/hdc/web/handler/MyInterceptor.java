@@ -32,18 +32,16 @@ public class MyInterceptor implements HandlerInterceptor {
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse httpServletResponse, Object o) throws Exception {
-
-        Cookie[] cookies = request.getCookies();
-        if (request.getRequestURI().equals("/common/docker-service-status-check"))
-        {
+        if (request.getRequestURI().equals("/common/docker-service-status-check")) {
             return true;
         }
-        if (request.getRequestURI().equals("/") ) {
+
+        Cookie[] cookies = request.getCookies();
+        if (request.getRequestURI().equals("/")) {
             httpServletResponse.sendRedirect("/login");
             return false;
         }
-        if (request.getRequestURI().equals("/login"))
-        {
+        if (request.getRequestURI().equals("/login")) {
             return true;
         }
         String token = null;
@@ -64,20 +62,20 @@ public class MyInterceptor implements HandlerInterceptor {
         log.info("atoken is :{}", StringUtils.isEmpty(atoken) ? "empty" : atoken);
         //判断是否为ajax请求，默认不是（axios请求默认没有x-requested-with属性，已通过axios请求拦截器添加）
         boolean isAjaxRequest = false;
-        if(!StringUtils.isBlank(request.getHeader("x-requested-with")) && request.getHeader("x-requested-with").equals("XMLHttpRequest")){
+        if (!StringUtils.isBlank(request.getHeader("x-requested-with")) && request.getHeader("x-requested-with").equals("XMLHttpRequest")) {
             isAjaxRequest = true;
         }
         //hdc web 和 A+ token为空
         if (StringUtils.isEmpty(token) && StringUtils.isEmpty(atoken)) {
             // 如果是ajax请求则返回json数据，不是则跳转到登录页面
-            if(isAjaxRequest){
+            if (isAjaxRequest) {
                 /*JSONObject jsonObject = new JSONObject();
                 jsonObject.put("message","登录已失效，请刷新页面重新登录");
                 httpServletResponse.setCharacterEncoding("UTF-8");
                 httpServletResponse.setContentType("application/json; charset=utf-8");
                 httpServletResponse.getWriter().append(jsonObject.toJSONString());*/
-                throw  new RuntimeException(ResultCode.Fail.getCode().toString(),new Throwable("登录已失效，请刷新页面重新登录"));
-            }else {
+                throw new RuntimeException(ResultCode.Fail.getCode().toString(), new Throwable("登录已失效，请刷新页面重新登录"));
+            } else {
                 httpServletResponse.sendRedirect("/login");
             }
 

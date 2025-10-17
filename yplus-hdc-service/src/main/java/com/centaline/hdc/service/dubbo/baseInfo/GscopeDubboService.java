@@ -11,7 +11,6 @@ import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @Component
@@ -73,19 +72,10 @@ public class GscopeDubboService implements IGscopeDubboService {
     }
 
     /**
-     * 通过行政区ID查询板块信息
+     * 通过行政区ID查询版块信息
      */
     @Override
     public DataResult<List<GscopePo>> getGScopeByDistrictId(GetGscopeByDistrictIdRequest request) {
         return DataResult.Success(gscopeService.getGScopeByDistrictId(request));
     }
-
-    /**
-     * 通过坐标获取所属板块/行政区
-     */
-    @Override
-    public DataResult<GscopePo> getGscopeByLatLong(GetGscopeByLatLongRequest request){
-        return DataResult.Success(gscopeService.getGscopeByLatLong(request));
-    }
-
 }

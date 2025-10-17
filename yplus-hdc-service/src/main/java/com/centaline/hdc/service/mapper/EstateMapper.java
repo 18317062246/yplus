@@ -2,7 +2,6 @@ package com.centaline.hdc.service.mapper;
 
 import com.centaline.hdc.entity.dto.request.estate.GetEstateImgReguest;
 import com.centaline.hdc.entity.po.building.BatchBuildingFloorPo;
-import com.centaline.hdc.entity.po.criteria.EstateAddressCriteria;
 import com.centaline.hdc.entity.po.criteria.EstateCriteria;
 import com.centaline.hdc.entity.po.criteria.HdcEstateHouseTypeImgCriteria;
 import com.centaline.hdc.entity.po.enumItem.EnumItemPo;
@@ -85,6 +84,11 @@ public interface EstateMapper {
      * 根据楼盘id获取户型图信息
      */
     List<HouseTypeImgPo> getHouseTypeImgByEstateId(Integer estateId);
+
+    /**
+     * 获取户型图信息 A+
+     */
+    List<HouseTypeImgPo> searchHouseTypeImgForEstate(HdcEstateHouseTypeImgCriteria search);
 
     /**
      * 查找正在使用的户型图
@@ -211,65 +215,20 @@ public interface EstateMapper {
     List<EstatePo> getByIds(@Param("estateIds") List<Integer> estateIds);
 
     /**
-     * 获取楼盘地址列表
-     */
-    List<EstateAddressPo> getEstateAddressByIds(@Param("estateIds") List<Integer> estateIds);
-
-    /**
-     * 判断楼盘地址是否存在
-     */
-    Integer existEstateAddress(String address);
-
-    /**
-     * 添加地址
-     */
-    Integer insertEstateAddress(String address);
-
-    /**
-     * 获取产权性质
-     */
-    List<Integer> getPropertyRightByEstateId(Integer estateId);
-
-    /**
-     * 搜索楼盘地址
-     */
-    List<EstateAddressPo> searchEstateAddress(EstateAddressCriteria criteria);
-
-
-    /**
-     * 转移楼盘图片
-     */
-    Integer transferEstateImages(@Param("sourceEstateId") Integer sourceEstateId, @Param("targetEstateId") Integer targetEstateId, @Param("imgTypes") List<Integer> imgTypes);
-
-    /**
-     * 转移户型图
-     */
-    Integer transferEstateImagesForHouseType(@Param("sourceEstateId") Integer sourceEstateId, @Param("targetEstateId") Integer targetEstateId);
-
-    /**
-     * 验证户型图是否被房间使用
-     **/
-    Integer checkHouseTypeImageUseHouse(Long houseTypeImgID);
-
-    /**
-     * 获取户型图信息 A+
-     */
-    List<HouseTypeImgPo> searchHouseTypeImgForEstate(HdcEstateHouseTypeImgCriteria search);
-
-    /**
      * 判断楼盘是否存在 - 住宅战区
      */
-    Integer existsEstateBusinessDistrictID(@Param("cityId") Integer cityID, @Param("businessDistrictID") Integer businessDistrictID, @Param("estateName") String estateName, @Param("isBigEstate") Boolean isBigEstate, @Param("estateId") Integer estateId);
+    Integer existsEstateBusinessDistrictID(@Param("cityId") Integer cityID, @Param("businessDistrictID") Integer businessDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
 
     /**
      * 判断楼盘是否存在 - 商铺战区
      */
-    Integer existsEstateShopDistrictID(@Param("cityId") Integer cityID, @Param("shopDistrictID") Integer shopDistrictID, @Param("estateName") String estateName, @Param("isBigEstate") Boolean isBigEstate, @Param("estateId") Integer estateId);
+    Integer existsEstateShopDistrictID(@Param("cityId") Integer cityID, @Param("shopDistrictID") Integer shopDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
 
     /**
      * 判断楼盘是否存在 - 写字楼战区
      */
-    Integer existsEstateOfficeDistrictID(@Param("cityId") Integer cityID, @Param("officeDistrictID") Integer officeDistrictID, @Param("estateName") String estateName, @Param("isBigEstate") Boolean isBigEstate, @Param("estateId") Integer estateId);
+    Integer existsEstateOfficeDistrictID(@Param("cityId") Integer cityID, @Param("officeDistrictID") Integer officeDistrictID, @Param("estateName") String estateName, @Param("estateId") Integer estateId);
+
     /**
      * 修改端口房源
      */

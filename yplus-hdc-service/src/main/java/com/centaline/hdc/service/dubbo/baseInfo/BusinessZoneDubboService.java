@@ -1,8 +1,6 @@
 package com.centaline.hdc.service.dubbo.baseInfo;
 
 import com.centaline.hdc.entity.dto.request.businessZone.*;
-import com.centaline.hdc.entity.dto.request.gscope.GetGscopeByLatLongRequest;
-import com.centaline.hdc.entity.po.baseInfo.GscopePo;
 import com.centaline.hdc.service.handler.VerifyAPlusPermissions;
 import com.github.pagehelper.PageInfo;
 import com.centaline.hdc.dubbo.impl.baseinfo.IBusinessZoneDubboService;
@@ -12,8 +10,6 @@ import com.centaline.hdc.service.service.baseInfo.BusinessZoneService;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
-import java.math.BigDecimal;
 
 @Component
 @DubboService(interfaceClass = IBusinessZoneDubboService.class)
@@ -71,13 +67,5 @@ public class BusinessZoneDubboService implements IBusinessZoneDubboService {
     @Override
     public DataResult<BusinessZonePo> getBusinessZoneById(GetBusinessZoneByIdRequest request) {
         return DataResult.Success(businessZoneService.getBusinessZoneById(request));
-    }
-    /**
-     * 通过坐标获取所属板块/行政区
-     */
-    @Override
-    public DataResult<BusinessZonePo> getBusinessZoneByLatLong(GetBusinessZoneByLatLongRequest request)
-    {
-        return DataResult.Success(businessZoneService.getBusinessZoneByLatLong(request));
     }
 }

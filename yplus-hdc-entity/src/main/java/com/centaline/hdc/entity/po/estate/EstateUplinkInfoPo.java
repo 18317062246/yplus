@@ -83,6 +83,7 @@ public class EstateUplinkInfoPo implements Serializable {
      * 替代network
      */
     public List<String> networkArray;
+
     /**
      * 可注册公司
      **/

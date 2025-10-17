@@ -4,12 +4,11 @@
     <sql id="streetColumnS">
         S.[StreetID],
         S.[CityID],
-        S.[DistrictID],
-        S.[DistrictName],
+        D.[DistrictID],
+        D.[DistrictName],
         S.[StreetName],
         S.[StreetNameFullPY],
         S.[Sequence],
-        S.[MapPoints],
         S.[CreateUserNo],
         S.[CreateUserName],
         S.[UpdateUserNo],
@@ -32,10 +31,7 @@
         @StreetNameFullPY=#{streetNameFullPY},
         </if>
         <if test="sequence!=null">
-            @Sequence=#{sequence},
-        </if>
-        <if test="mapPoints!=null">
-            @MapPoints = #{mapPoints},
+        @Sequence=#{sequence},
         </if>
         <if test="isDelete!=null">
         @IsDelete=#{isDelete},
@@ -58,9 +54,6 @@
         </if>
         <if test="streetNameFullPY != null and streetNameFullPY != ''">
             and StreetNameFullPY like concat('%',#{streetNameFullPY},'%')
-        </if>
-        <if test="districtID != null">
-            and DistrictID =#{districtID}
         </if>
     </sql>
     <sql id="selectFromStreet">

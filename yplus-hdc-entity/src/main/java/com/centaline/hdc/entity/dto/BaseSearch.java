@@ -28,8 +28,8 @@ public  abstract class BaseSearch implements Serializable {
 
     public Integer getPageSize() {
 
-        if (pageSize != null && pageSize > 500) {
-            pageSize = 500;
+        if (pageSize != null && pageSize > 100) {
+            pageSize = 100;
         }
         return pageSize;
     }
