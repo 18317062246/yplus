@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.OfficeZoneMapper">
+    <sql id="spParams">
+        @OfficeZoneName = #{officeZoneName},
+        <if test="fullPY!=null">
+        @FullPY = #{fullPY},
+        </if>
+        <if test="firstPY!=null">
+        @FirstPY = #{firstPY},
+        </if>
+        <if test="cityID!=null and cityID>0">
+        @CityID = #{cityID},
+        </if>
+        <if test="officeDistrictID!=null  and officeDistrictID>0">
+        @OfficeDistrictID = #{officeDistrictID},
+        </if>
+        <if test="sequence!=null">
+        @Sequence = #{sequence},
+        </if>
+        <if test="userNo!=null">
+        @UserNo = #{userNo},
+        </if>
+        @UserName = #{userName}
+    </sql>
+    <sql id="officeZoneColumnB">
+        B.[OfficeZoneID]
+      ,B.[OfficeZoneName]
+      ,B.FullPY
+      ,B.FirstPY
+      ,B.[CityID]
+      ,B.[CityName]
+      ,B.[OfficeDistrictID]
+      ,B.[OfficeDistrictName]
+      ,B.[Sequence]
+      ,B.[IsDelete]
+      ,B.[CreateTime]
+      ,B.[UpdateTime]
+    </sql>
+    <sql id="searchByCriteriaWhere">
+      WHERE IsDelete = 0
+        <if test="cityID != null and cityID >0">
+            AND CityID = #{cityID}
+        </if>
+        <if test="officeZoneNameMatch!=null and officeZoneNameMatch!=''">
+            AND (OfficeZoneName LIKE '%' + #{officeZoneNameMatch} + '%' OR FullPY LIKE '%' + #{officeZoneNameMatch} + '%' OR FirstPY LIKE '%' + #{officeZoneNameMatch} + '%')
+        </if>
+        <if test="officeDistrictNameMatch!=null and officeDistrictNameMatch!=''">
+            AND OfficeDistrictName LIKE '%' + #{officeDistrictNameMatch} + '%'
+        </if>
+        <if test="officeDistrictID!=null and officeDistrictID>0">
+            AND OfficeDistrictID = #{officeDistrictID}
+        </if>
+    </sql>
+    <sql id="selectFromBusinessZone">
+        SELECT
+        <include refid="officeZoneColumnB"></include>
+        FROM [dbo].[V_HDC_GEO_OfficeZone] B
+    </sql>
+    <delete id="markForDelete" >
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{id})
+        EXEC [dbo].[SP_HDC_EDIT_GEO_OfficeZone]
+        @OperationType = 'DELETE',
+        @OfficeZoneIDs = @IDs,
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
+
+    <select id="searchByCriteria"  parameterType="com.centaline.hdc.entity.po.criteria.OfficeZoneCriteria"
+            resultType="com.centaline.hdc.entity.po.baseInfo.OfficeZonePo">
+        <include refid="selectFromBusinessZone"/>
+        <include refid="searchByCriteriaWhere"></include>
+        ORDER BY ${orderBySQL}
+    </select>
+
+    <update id="updateById"  parameterType="com.centaline.hdc.entity.po.baseInfo.OfficeZonePo">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+    INSERT INTO @IDs VALUES(#{officeZoneID})
+      EXEC [dbo].[SP_HDC_EDIT_GEO_OfficeZone]
+		      @OperationType = 'UPDATE',
+          @OfficeZoneIDs = @IDs,
+        <include refid="spParams" />
+    </update>
+    
+    <select id="checkDelete"  parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT '楼盘' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EST_Estate] WHERE IsDelete = 0 AND OfficeZoneID = #{officeZoneId}) S WHERE S.resultcount > 0
+    </select>
+    
+    <select id="getById" parameterType="java.lang.Integer"  resultType="com.centaline.hdc.entity.po.baseInfo.OfficeZonePo">
+        <include refid="selectFromBusinessZone"/>
+         WHERE B.OfficeZoneID = #{value} AND B.IsDelete = 0
+    </select>
+    
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.baseInfo.OfficeZonePo" resultType="java.lang.Integer">
+      EXEC	[dbo].[SP_HDC_EDIT_GEO_OfficeZone]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+
+    <select id="getByCityAndOfficeZone" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM [dbo].[V_HDC_GEO_OfficeZone] B
+        WHERE B.OfficeZoneName = #{officeZoneName} AND B.IsDelete = 0 AND B.CityID = #{cityId}
+        <if test="officeZoneId !=null and officeZoneId > 0 ">
+            AND B.OfficeZoneID != #{officeZoneId}
+        </if>
+    </select>
+</mapper>

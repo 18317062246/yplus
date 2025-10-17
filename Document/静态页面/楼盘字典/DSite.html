@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="css/DSite.css">
+</head>
+
+<body>
+    <!-- 头部 -->
+    <header class="w">
+        <!-- 头部左边 -->
+        <div class="logo">
+            <img src="images/logo.png" alt="">
+        </div>
+        <!-- 头部右边 -->
+        <div class="right">
+            <img src="images/消息.png" alt="" class="news">
+            <div class="message">99+</div>
+            <img src="images/工具.png" alt="" class="tool">
+            <img src="images/工具.png" alt="" class="pic">
+            <span class="user">centa</span> | <span class="logout">退出</span>
+        </div>
+    </header>
+    <!-- 主体 -->
+    <main>
+        <aside>
+            <ul>
+                <li>
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>楼层管理</p>
+                </li>
+                <li class="active">
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>字典参数</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>学校管理</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>清洗工具</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>操作日志</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-hezi201"></i>
+                    <p>回收站</p>
+                </li>
+
+            </ul>
+        </aside>
+        <div class="container">
+            <div class="top">
+                <div class="top_left">
+                    <button>首页</button>
+                    <div class="btn"><img src="images/刷新.png" /> 通盘房源 <img src="images/关闭.png" /></div>
+                    <button>房源详情</button>
+                </div>
+                <i class="iconfont icon-xiala"></i>
+            </div>
+            <div class="content">
+                <h2>字典参数-站点</h2>
+                <div class="con-top">
+                    <a href="DictionaryParameters.html">行政区</a>
+                    <a href="DGeography.html">地理片区</a>
+                    <a href="DPlate.html">板块</a>
+                    <a href="DLine.html">地理线路</a>
+                    <a href="#" class="active">地铁站点</a>
+                    <a href="DStore.html">门店</a>
+                    <a href="DInformation.html">楼盘基本信息</a>
+                    <i class="iconfont icon-shuaxin"></i>
+                    <span>刷新参数数据</span>
+                </div>
+                <div class="c-center">
+                    <div class="c-top">
+                        <button class="add" id="add">新增</button>
+                        <button class="edit" id="edit">编辑</button>
+                        <button class="del">删除</button>
+                    </div>
+                    <div class="c-bot">
+                        <div>
+                            <input type="radio" id="all">
+                            <label for="all">全部</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="eight">
+                            <label for="eight">上海地铁八号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="sun">
+                            <label for="sun">8888号线Sun</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="yoyo">
+                            <label for="sun">yoyo测试1号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="thirteen">
+                            <label for="thirteen">上海地铁1号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="testone">
+                            <label for="testone">测试1号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="one">
+                            <label for="one">1号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="two">
+                            <label for="two">2号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="three">
+                            <label for="three">3号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="four">
+                            <label for="four">4号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="five">
+                            <label for="five">5号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="six">
+                            <label for="six">6号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="seven">
+                            <label for="seven">7号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="sevens">
+                            <label for="sevens">7号线（在建）</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="eights">
+                            <label for="eights">8号线（规划）</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="nine">
+                            <label for="none">9号线</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="ten">
+                            <label for="ten">10号线（在建）</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="eleven">
+                            <label for="eleven">11号线（规划）</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="twelve">
+                            <label for="twelve">12号线（规划）</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="thirteens">
+                            <label for="thirteens">13号线（规划）</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="b">
+                            <label for="b">B1线（规划）</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="z">
+                            <label for="z">Z1线（规划）</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="ones">
+                            <label for="ones">1号线东延线（在建）</label>
+                        </div>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox"></th>
+                            <th>地铁线路</th>
+                            <th>地铁站点</th>
+                            <th>经度</th>
+                            <th>纬度</th>
+                            <th>更新时间</th>
+                            <th>显示顺序</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td>上海地铁13号线</td>
+                            <td>世博大道站</td>
+                            <td>121.4908</td>
+                            <td>31.18855</td>
+                            <td> 2022/2/11 15:53:56 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td>上海地铁8号线</td>
+                            <td>中华艺术宫</td>
+                            <td>121.4998</td>
+                            <td>31.19161</td>
+                            <td> 2022/2/11 15:52:12 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td>7号线</td>
+                            <td>长寿路</td>
+                            <td>121.4449</td>
+                            <td>31.24723</td>
+                            <td> 2022/1/26 15:04:07 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td> yoyo测试1号线</td>
+                            <td>yoyo测试长清路站</td>
+                            <td>121.4952</td>
+                            <td>31.17978</td>
+                            <td> 2022/1/21 10:21:12 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td> yoyo测试1号线</td>
+                            <td>yoyo测试-世博大道站</td>
+                            <td>121.4908</td>
+                            <td>31.18852</td>
+                            <td> 2022/1/21 10:20:11 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td>8888号线Sun</td>
+                            <td>站点名称Sun</td>
+                            <td>8</td>
+                            <td>8</td>
+                            <td> 2022/1/18 10:39:41 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td>上海地铁13号线</td>
+                            <td>长清路</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td> 2022/1/17 17:34:46 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td>测试1号线</td>
+                            <td>测试站点1</td>
+                            <td>121.4883</td>
+                            <td>31.22</td>
+                            <td> 2022/1/14 16:47:08 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td>测试1号线</td>
+                            <td>测试站点2</td>
+                            <td>121.4906</td>
+                            <td>31.23235</td>
+                            <td> 2022/1/14 16:46:37 </td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td>11号线（规划）</td>
+                            <td>水上公园西路</td>
+                            <td>117.1653</td>
+                            <td>39.09845</td>
+                            <td> 2020/6/30 14:07:57 </td>
+                            <td>1</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul class="list">
+                    <li>上一页</li>
+                    <li class="active">1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                    <li class="dot">...</li>
+                    <li>50</li>
+                    <li>下一页</li>
+                    <li>
+                        <select>
+                            <option value="1">10条/页 </option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <!-- 遮挡层 -->
+    <div class="bg">
+        <div class="mask">
+            <div class="m-top">
+                <span>新增地铁线路</span>
+                <i class="iconfont icon-cuo " id="wrong"></i>
+            </div>
+            <form>
+                <div class="item">
+                    <label>
+                        <span>*</span>
+                        地铁线路
+                    </label>
+                    <input type="text" placeholder="请输入线路名称">
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            显示排序
+                        </label>
+                        <select>
+                            <option value="0">请选择地铁线路</option>
+                            <option value="1">上海地铁八号线</option>
+                            <option value="2">8888号线Sun</option>
+                            <option value="3">yoyo测试1号线</option>
+                            <option value="4">上海地铁13号线</option>
+                            <option value="5">测试1号线</option>
+                            <option value="6">1号线</option>
+                            <option value="6">2号线</option>
+                            <option value="6">3号线</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            显示排序
+                        </label>
+                        <select>
+                            <option value="0">1</option>
+                            <option value="1">2</option>
+                            <option value="2">3</option>
+                            <option value="3">4</option>
+                            <option value="4">5</option>
+                            <option value="5">6</option>
+                            <option value="6">7</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            行政区
+                        </label>
+                        <select>
+                            <option value="0">请选择行政区</option>
+                            <option value="1">浦东新区</option>
+                            <option value="2">上海市静安区</option>
+                            <option value="3">行政区名称Sun</option>
+                            <option value="4">上海浦东行政区</option>
+                            <option value="5">测试行政区A1</option>
+                            <option value="6">宝坻区</option>
+                            <option value="6">普陀区</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            <span>*</span>
+                            模块
+                        </label>
+                        <select>
+                            <option value="0">请选择模块</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            经度
+                        </label>
+                        <input type="text" placeholder="请输入经度">
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            <span>*</span>
+                            纬度
+                        </label>
+                        <input type="text" placeholder="请输入纬度">
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                </div>
+
+            </form>
+            <div class="m-bot">
+                <button id="cancel">取消</button>
+                <button>提交</button>
+            </div>
+        </div>
+        <div class="m-edit">
+            <div class="m-top">
+                <span>新增地铁线路</span>
+                <i class="iconfont icon-cuo " id="error"></i>
+            </div>
+            <form>
+                <div class="item">
+                    <label>
+                        <span>*</span>
+                        地铁线路
+                    </label>
+                    <input type="text" placeholder="请输入线路名称">
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            显示排序
+                        </label>
+                        <select>
+                            <option value="0">请选择地铁线路</option>
+                            <option value="1">上海地铁八号线</option>
+                            <option value="2">8888号线Sun</option>
+                            <option value="3">yoyo测试1号线</option>
+                            <option value="4">上海地铁13号线</option>
+                            <option value="5">测试1号线</option>
+                            <option value="6">1号线</option>
+                            <option value="6">2号线</option>
+                            <option value="6">3号线</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            显示排序
+                        </label>
+                        <select>
+                            <option value="0">1</option>
+                            <option value="1">2</option>
+                            <option value="2">3</option>
+                            <option value="3">4</option>
+                            <option value="4">5</option>
+                            <option value="5">6</option>
+                            <option value="6">7</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            行政区
+                        </label>
+                        <select>
+                            <option value="0">请选择行政区</option>
+                            <option value="1">浦东新区</option>
+                            <option value="2">上海市静安区</option>
+                            <option value="3">行政区名称Sun</option>
+                            <option value="4">上海浦东行政区</option>
+                            <option value="5">测试行政区A1</option>
+                            <option value="6">宝坻区</option>
+                            <option value="6">普陀区</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            <span>*</span>
+                            模块
+                        </label>
+                        <select>
+                            <option value="0">请选择模块</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            经度
+                        </label>
+                        <input type="text" placeholder="请输入经度">
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            <span>*</span>
+                            纬度
+                        </label>
+                        <input type="text" placeholder="请输入纬度">
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                </div>
+
+            </form>
+            <div class="m-bot">
+                <button id="qx">取消</button>
+                <button id="tj">提交</button>
+            </div>
+        </div>
+        <div class="remove">
+            <div class="r-top">
+                <span>信息</span>
+                <i class="iconfont icon-cuo error"></i>
+            </div>
+            <div class="r-content">
+                确认要删除此条数据吗？
+            </div>
+            <div class="r-bot">
+                <button class="sure">确认</button>
+                <button class="qx">取消</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/DLine.js"></script>
+</body>
+
+</html>

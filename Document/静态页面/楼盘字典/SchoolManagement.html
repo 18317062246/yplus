@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="css/SchoolManagement.css">
+</head>
+
+<body>
+    <!-- 头部 -->
+    <header class="w">
+        <!-- 头部左边 -->
+        <div class="logo">
+            <img src="images/logo.png" alt="">
+        </div>
+        <!-- 头部右边 -->
+        <div class="right">
+            <img src="images/消息.png" alt="" class="news">
+            <div class="message">99+</div>
+            <img src="images/工具.png" alt="" class="tool">
+            <img src="images/工具.png" alt="" class="pic">
+            <span class="user">centa</span> | <span class="logout">退出</span>
+        </div>
+    </header>
+    <!-- 主体 -->
+    <main>
+        <aside>
+            <ul>
+                <li>
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>楼层管理</p>
+                </li>
+                <li class="active">
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>学校管理</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>清洗工具</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>操作日志</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-hezi201"></i>
+                    <p>回收站</p>
+                </li>
+
+            </ul>
+        </aside>
+        <div class="container">
+            <div class="top">
+                <div class="top_left">
+                    <button>首页</button>
+                    <div class="btn"><img src="images/刷新.png" /> 通盘房源 <img src="images/关闭.png" /></div>
+                    <button>房源详情</button>
+                </div>
+                <i class="iconfont icon-xiala"></i>
+            </div>
+            <div class="content">
+                <div class="c-center">
+                    <div class="c-left">
+                        <button class="add" id="add">新增</button>
+                        <button class="edit" id="edit">编辑</button>
+                        <button class="del">删除</button>
+                    </div>
+                    <div class="c-right">
+                        <select>
+                            <option value="1">学校 </option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                        <input type="text" name="" id="" placeholder="请输入学校">
+                        <button class="search">搜索</button>
+                    </div>
+                </div>
+                <div class="schools">
+                    <input type="checkbox" id="yey">
+                    <label for="yey">
+                        幼儿园
+                    </label>
+                    <input type="checkbox" id="sx">
+                    <label for="sx">
+                        小学
+                    </label>
+                    <input type="checkbox" id="mx">
+                    <label for="mx">
+                        中学
+                    </label>
+
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox"></th>
+                            <th>学校</th>
+                            <th>经度</th>
+                            <th>纬度</th>
+                            <th>学校等级</th>
+                            <th>学校类型</th>
+                            <th>行政区</th>
+                            <th>板块</th>
+                            <th>招生简章</th>
+                            <th>更新时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">上南实验小学</a></td>
+                            <td>12.4999</td>
+                            <td>31.17696</td>
+                            <td>普通</td>
+                            <td>小学</td>
+                            <td>浦东新区</td>
+                            <td>世博滨江</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2022/2/11 16:10：27</td>
+
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">新闸路幼儿园</a></td>
+                            <td>12.4697</td>
+                            <td>31.24371</td>
+                            <td>-</td>
+                            <td>幼儿园</td>
+                            <td>上海市静安区</td>
+                            <td>新闸路板块</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2022/1/26 17:19：45</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">yoyo测试学校</a></td>
+                            <td>12.4208</td>
+                            <td>31.22192</td>
+                            <td>市重点</td>
+                            <td>幼儿园</td>
+                            <td>yoyo测试*行政区名称</td>
+                            <td>yoyo测试</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2022/1/21 11:20：35</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">测试学校A1</a></td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>市重点</td>
+                            <td>小学</td>
+                            <td>测试行政区A1</td>
+                            <td>虹口测试板块1</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2022/1/20 17:55:39</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">学校名称Sun</a></td>
+                            <td>8</td>
+                            <td>8</td>
+                            <td>市重点</td>
+                            <td>小学</td>
+                            <td>行政区名称Sun</td>
+                            <td>板块Sun</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2022/1/18 10:51:14</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">大桥道小学</a></td>
+                            <td>117.2536</td>
+                            <td>39.11941</td>
+                            <td>普通</td>
+                            <td>小学</td>
+                            <td>河东区</td>
+                            <td>大直沽</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2022/1/12 08:52:03</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">塘沽盐场小学</a></td>
+                            <td>117.6667</td>
+                            <td>39.00632</td>
+                            <td>普通</td>
+                            <td>小学</td>
+                            <td>滨海新区</td>
+                            <td>塘沽街</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2021/11/24 14:48:31</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">测试学校11111</a></td>
+                            <td>121</td>
+                            <td>11</td>
+                            <td>市重点</td>
+                            <td>幼儿园</td>
+                            <td>宝坻区</td>
+                            <td>宝坻</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2021/10/26 15:46:11</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">银杏中学</a></td>
+                            <td>116.6762</td>
+                            <td>40.04365</td>
+                            <td>普通</td>
+                            <td>中学</td>
+                            <td>和平区</td>
+                            <td>南市</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2021/8/20 15:27:38</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="test"></td>
+                            <td><a href="#" class="school">实验中学</a></td>
+                            <td>116.4813</td>
+                            <td>39.94769</td>
+                            <td>市重点</td>
+                            <td>小学</td>
+                            <td>滨海新区</td>
+                            <td>大港街</td>
+                            <td><a href="SchoolMadd.html">查看</a></td>
+                            <td>2021/7/9 10:10:53</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul class="list">
+                    <li>上一页</li>
+                    <li class="active">1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                    <li class="dot">...</li>
+                    <li>末页</li>
+                    <li>下一页</li>
+                    <li>
+                        <select>
+                            <option value="1">10条/页 </option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <div class="bg">
+        <div class="mask">
+            <div class="m-top">
+                <span>新增学校</span>
+                <i class="iconfont icon-cuo" id="wrong"></i>
+            </div>
+            <div class="mask-bot">
+                <form>
+                    <div class="item">
+                        <div class="i-left">
+                            <label>
+                                <span>*</span>
+                                学校名称
+                            </label>
+                            <input type="text" placeholder="请输入学校名称">
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                学校等级
+                            </label>
+                            <select>
+                                <option value="0">请选择学校等级</option>
+                                <option value="1">市重点</option>
+                                <option value="2">区重点</option>
+                                <option value="3">普通</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="i-left">
+                            <label>
+                                <span>*</span>
+                                行政区
+                            </label>
+                            <select>
+                                <option value="0">请选择行政区</option>
+                                <option value="1">浦东新区</option>
+                                <option value="2">上海市静安区</option>
+                                <option value="3">行政区名称Sun</option>
+                                <option value="4">上海浦东行政区</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                <span>*</span>
+                                板块
+                            </label>
+                            <select>
+                                <option value="0">请选择板块</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="i-left">
+                            <label>
+                                <span>*</span>
+                                学校类型
+                            </label>
+                            <select>
+                                <option value="0">请选择学校类型</option>
+                                <option value="1">幼儿园</option>
+                                <option value="2">小学</option>
+                                <option value="3">中学</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                <span>*</span>
+                                公/私
+                            </label>
+                            <select>
+                                <option value="0">请选择公立/私立</option>
+                                <option value="1">公立</option>
+                                <option value="2">私立</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="i-left">
+
+                            <label>
+                                <span>*</span>
+                                经度
+                            </label>
+                            <input type="text" placeholder="请输入经度">
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                <span>*</span>
+                                纬度
+                            </label>
+                            <select>
+                                <option value="0">请输入纬度</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="i-left">
+
+                            <label>
+
+                                学校简介
+                            </label>
+                            <input type="text" placeholder="请输入学校简称">
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                学校电话
+                            </label>
+                            <select>
+                                <option value="0">请输入电话</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item items">
+                        <div class="i-left">
+
+                            <label>
+                                学校地址
+
+                            </label>
+                            <input type="text" placeholder="请输入学校地址">
+                        </div>
+                    </div>
+
+                    <div class="item items tearea" style="margin-bottom: 45px;">
+                        <div class="i-left">
+
+                            <label>
+
+                                学校特色
+                            </label>
+                            <textarea>请输入学校特色</textarea>
+                        </div>
+                    </div>
+                    <div class="item items tearea" style="margin-bottom: 45px;">
+                        <div class="i-left">
+
+                            <label>
+
+                                学校简介
+                            </label>
+                            <textarea>请输入学校简介</textarea>
+                        </div>
+                    </div>
+                    <div class="item items tearea" style="margin-bottom: 45px;">
+                        <div class="i-left">
+
+                            <label>
+
+                                学校政策
+                            </label>
+                            <textarea>请输入学校政策</textarea>
+                        </div>
+                    </div>
+                    <div class="item items tearea" style="margin-bottom: 45px;">
+                        <div class="i-left">
+
+                            <label>
+
+                                特殊政策
+                            </label>
+                            <textarea>请输入特殊政策</textarea>
+                        </div>
+                    </div>
+
+                </form>
+                <input type="file" id="img">
+                <label for="img" class="pic">选择图片</label>
+                <div class="m-bot">
+                    <button id="cancel">取消</button>
+                    <button>提交</button>
+                </div>
+            </div>
+        </div>
+        <div class="m-edit">
+            <div class="m-top">
+                <span>新增学校</span>
+                <i class="iconfont icon-cuo" id="error"></i>
+            </div>
+            <div class="mask-bot">
+                <form>
+                    <div class="item">
+                        <div class="i-left">
+                            <label>
+                                <span>*</span>
+                                学校名称
+                            </label>
+                            <input type="text" placeholder="请输入学校名称">
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                学校等级
+                            </label>
+                            <select>
+                                <option value="0">请选择学校等级</option>
+                                <option value="1">市重点</option>
+                                <option value="2">区重点</option>
+                                <option value="3">普通</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="i-left">
+                            <label>
+                                <span>*</span>
+                                行政区
+                            </label>
+                            <select>
+                                <option value="0">请选择行政区</option>
+                                <option value="1">浦东新区</option>
+                                <option value="2">上海市静安区</option>
+                                <option value="3">行政区名称Sun</option>
+                                <option value="4">上海浦东行政区</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                <span>*</span>
+                                板块
+                            </label>
+                            <select>
+                                <option value="0">请选择板块</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="i-left">
+                            <label>
+                                <span>*</span>
+                                学校类型
+                            </label>
+                            <select>
+                                <option value="0">请选择学校类型</option>
+                                <option value="1">幼儿园</option>
+                                <option value="2">小学</option>
+                                <option value="3">中学</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                <span>*</span>
+                                公/私
+                            </label>
+                            <select>
+                                <option value="0">请选择公立/私立</option>
+                                <option value="1">公立</option>
+                                <option value="2">私立</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="i-left">
+
+                            <label>
+                                <span>*</span>
+                                经度
+                            </label>
+                            <input type="text" placeholder="请输入经度">
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                <span>*</span>
+                                纬度
+                            </label>
+                            <select>
+                                <option value="0">请输入纬度</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="i-left">
+                            <label>
+                                学校简介
+                            </label>
+                            <input type="text" placeholder="请输入学校简称">
+                        </div>
+                        <div class="i-right">
+                            <label>
+                                学校电话
+                            </label>
+                            <select>
+                                <option value="0">请输入电话</option>
+                            </select>
+                            <i class="iconfont icon-xiala"></i>
+                        </div>
+                    </div>
+                    <div class="item items">
+                        <div class="i-left">
+
+                            <label>
+                                学校地址
+
+                            </label>
+                            <input type="text" placeholder="请输入学校地址">
+                        </div>
+                    </div>
+
+                    <div class="item items tearea" style="margin-bottom: 45px;">
+                        <div class="i-left">
+
+                            <label>
+
+                                学校特色
+                            </label>
+                            <textarea>请输入学校特色</textarea>
+                        </div>
+                    </div>
+                    <div class="item items tearea" style="margin-bottom: 45px;">
+                        <div class="i-left">
+
+                            <label>
+
+                                学校简介
+                            </label>
+                            <textarea>请输入学校简介</textarea>
+                        </div>
+                    </div>
+                    <div class="item items tearea" style="margin-bottom: 45px;">
+                        <div class="i-left">
+
+                            <label>
+
+                                学校政策
+                            </label>
+                            <textarea>请输入学校政策</textarea>
+                        </div>
+                    </div>
+                    <div class="item items tearea" style="margin-bottom: 45px;">
+                        <div class="i-left">
+
+                            <label>
+
+                                特殊政策
+                            </label>
+                            <textarea>请输入特殊政策</textarea>
+                        </div>
+                    </div>
+
+                </form>
+                <input type="file" id="img">
+                <label for="img" class="pic">选择图片</label>
+                <div class="m-bot">
+                    <button id="qx">取消</button>
+                    <button>提交</button>
+                </div>
+            </div>
+        </div>
+        <div class="remove">
+            <div class="r-top">
+                <span>信息</span>
+                <i class="iconfont icon-cuo error"></i>
+            </div>
+            <div class="r-content">
+                确认要删除此条数据吗？
+            </div>
+            <div class="r-bot">
+                <button class="sure">确认</button>
+                <button class="qx">取消</button>
+            </div>
+        </div>
+        <div id="school">
+            <div class="s-top">
+                <span>查看学校详情</span>
+                <i class="iconfont icon-cuo" id="s-wrong"></i>
+            </div>
+            <div class="s-bot">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="4">学校详情</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="width: 80px;">学校名称：</td>
+                            <td>上南实验小学</td>
+                            <td style="width: 80px;">学校等级：</td>
+                            <td>普通</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">行 政 区：</td>
+                            <td>浦东新区</td>
+                            <td style="width: 80px;"> 板 块：</td>
+                            <td>世博滨江</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">学校类型：</td>
+                            <td>小学</td>
+                            <td style="width: 80px;"> 公 / 私：</td>
+                            <td>公办</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">经 度：</td>
+                            <td>121.4999</td>
+                            <td style="width: 80px;"> 纬 度：</td>
+                            <td>31.17696</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">学校简称</td>
+                            <td>上南路小学</td>
+                            <td style="width: 80px;"> 联系电话：</td>
+                            <td>暂无电话</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">学校地址</td>
+                            <td colspan="3">上海市浦东新区上钢一村91号</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">学校特色：</td>
+                            <td colspan="3">上南实验小学，原名上南路小学。学校坐落于浦江东岸，毗邻世博会主会场，地处上钢社区之中，占地面积6809平方米。</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">学校简介：</td>
+                            <td colspan="3">
+                                2014年9月学校作为优质教育资源引入三林大居，在三林懿德社区开办一所占地面积25688.6平方米的三林校区。近十年来，学校以市级课题《小学“阳光少年”的培养》引领学校整......
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">对口楼盘：</td>
+                            <td colspan="3">
+                                点击查看对口楼盘</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">学校政策：</td>
+                            <td colspan="3">暂无政策</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 80px;">特殊政策：</td>
+                            <td colspan="3">暂无特殊政策</td>
+                        </tr>
+                        <tr style="height: 98px;">
+                            <td style="width: 80px;">学校照片</td>
+                            <td colspan="3"></td>
+                        </tr>
+    
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4"><button id="btn">确 &nbsp; 定</button></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="js/SManagement.js"></script>
+
+</html>

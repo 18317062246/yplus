@@ -1,0 +1,45 @@
+新增【跳过以下楼层】、【跳过以下房号】
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_House]
+
+@ExcludeRoomNumber [int]=-99,
+@ExcludeFloorNumber [int]=-99,
+  --不包含排除的房间号/楼层 插入临时表
+				IF(CHARINDEX(CONVERT(VARCHAR(10),@ExcludeRoomNumber), CONVERT(VARCHAR(10),@IntR_From))<=0
+				AND CHARINDEX(CONVERT(VARCHAR(10),@ExcludeFloorNumber), CONVERT(VARCHAR(10),@IntF_From))<=0)
+					BEGIN
+						INSERT INTO #RoomNo
+						SELECT @BuildingID,
+						RIGHT('00'+CONVERT(VARCHAR(10),@IntF_From),2)
+						+CASE WHEN ISNUMERIC(@BatchInsert_RoomNoFrom)=1
+						THEN  RIGHT('00'+CONVERT(VARCHAR(10),@IntR_From),2)
+						ELSE CHAR(@IntR_From) END
+						,@IntF_From
+						,CASE WHEN ISNUMERIC(@BatchInsert_RoomNoFrom)=1
+						THEN  RIGHT('00'+CONVERT(VARCHAR(10),@IntR_From),2)
+						ELSE CHAR(@IntR_From) END AS RoomSequence
+
+					END
+
+update  [dbo].[CFG_EnumItem] set Sequence=5 where enumid=6 and ItemName='中小学';
+update  [dbo].[CFG_EnumItem] set Sequence=6 where enumid=6 and ItemName='高中';
+update  [dbo].[CFG_EnumItem] set Sequence=7 where enumid=6 and ItemName='大学';
+
+编辑楼盘【房源类型】从“一手盘”转为“二手盘”时，去掉该楼盘下房间全部一手房源标记
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
+
+	--编辑楼盘【房源类型】从“一手盘”转为“二手盘”时，去掉该楼盘下房间全部一手房源标记 20230605
+			DECLARE  @DistrictTypeName VARCHAR(50)
+			SET @DistrictTypeName=( select top 1 ItemName from  [dbo].[CFG_EnumItem] where  itemId=@DistrictType)
+			IF(@DistrictTypeName='一手盘')
+			BEGIN
+			  UPDATE  [dbo].[EST_House] SET IsNewHouse=1,UpdateTime=getdate() WHERE [EstateID]=@UpdateEstateID AND (IsNewHouse=0 or IsNewHouse is null)
+			END
+			IF(@DistrictTypeName='二手盘')
+			BEGIN
+			  UPDATE  [dbo].[EST_House] SET IsNewHouse=0,UpdateTime=getdate()  WHERE [EstateID]=@UpdateEstateID AND (IsNewHouse=1 or IsNewHouse is null)
+			END
+
+添加配置文件
+
+hdc.server.enumitem.propertyusage=4
+hdc.server.enumitem.businesstype=36

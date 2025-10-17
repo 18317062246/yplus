@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>yplus-hdc-dubboapiservice</artifactId>
+	<dependencies>
+		<dependency>
+			<groupId>com.github.pagehelper</groupId>
+			<artifactId>pagehelper</artifactId>
+			<version>5.0.0</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>1.18.24</version>
+		</dependency>
+		<dependency>
+			<groupId>com.esotericsoftware</groupId>
+			<artifactId>kryo</artifactId>
+			<scope>compile</scope>
+			<optional>true</optional>
+			<version>4.0.2</version>
+		</dependency>
+    </dependencies>
+	<groupId>com.centaline.yplus</groupId>
+	<version>1.0.0-SNAPSHOT</version>
+	<name>yplus-hdc-dubboapiservice</name>
+	<packaging>jar</packaging>
+<!--	镜像上传 上海 http://nexus.centaline.com.cn 深圳 http://nexus.centaline.com.cn-->
+<!--	测试环境版本 1.0.0-SNAPSHOT 生产环境 1.0.0-SNAPSHOT-->
+<!--	<repositories>-->
+<!--		<repository>-->
+<!--			<id>nexus</id>-->
+<!--			<url>http://nexus.centaline.com.cn/repository/maven-public/</url>-->
+<!--			<releases>-->
+<!--				<enabled>true</enabled>-->
+<!--			</releases>-->
+<!--			<snapshots>-->
+<!--				<enabled>true</enabled>-->
+<!--				<updatePolicy>interval:1</updatePolicy>-->
+<!--			</snapshots>-->
+<!--		</repository>-->
+<!--	</repositories>-->
+<!--	<pluginRepositories>-->
+<!--		<pluginRepository>-->
+<!--			<id>nexus</id>-->
+<!--			<url>http://nexus.centaline.com.cn/repository/maven-public/</url>-->
+<!--			<releases>-->
+<!--				<enabled>true</enabled>-->
+<!--			</releases>-->
+<!--			<snapshots>-->
+<!--				<enabled>true</enabled>-->
+<!--			</snapshots>-->
+<!--		</pluginRepository>-->
+<!--	</pluginRepositories>-->
+<!--	<distributionManagement>-->
+<!--		<repository>-->
+<!--			<id>centaline.release</id>-->
+<!--			<name>Centaline Nexus Releases Repository</name>-->
+<!--			<url>http://nexus.centaline.com.cn/repository/maven-releases/</url>-->
+<!--		</repository>-->
+<!--		<snapshotRepository>-->
+<!--			<id>centaline.snapshots</id>-->
+<!--			<name>Centaline Nexus Releases Repository</name>-->
+<!--			<url>http://nexus.centaline.com.cn/repository/maven-snapshots/</url>-->
+<!--		</snapshotRepository>-->
+<!--	</distributionManagement>-->
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<version>2.8.2</version>
+			</plugin>
+		</plugins>
+	</build>
+</project>

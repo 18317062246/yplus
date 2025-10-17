@@ -1,0 +1,1780 @@
+@font-face {
+    font-family: 'iconfont';
+    /* project id 260711 */
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
+}
+body {
+    height: 2000px;
+}
+
+.addBuildingUpdateFloorDiv{
+    width: 311px;
+    margin:20px auto;
+}
+.addBuildingUpdateFloorSubmit{
+    width: 92px;
+    margin:40px auto;
+}
+
+.propertyUsageNameDiv{
+    margin-right: 5px;
+}
+
+.tableContent {
+
+    height: 30px;
+    background-color: #fff;
+    display: flex;
+}
+
+.main-bottom-btns-two {
+    display: flex;
+    margin:auto;
+}
+
+.addRoom {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    border-radius: 6px;
+    line-height: 26px;
+    text-align: center;
+    color: #EE6B6B;
+}
+
+.trRoom .layui-table{
+    margin: 5px auto;
+    width: auto;
+}
+
+.width299{
+    width: 299px !important;
+}
+
+.xzlc .layui-form-select {
+    width: 299px !important;
+}
+
+.plbjlc .layui-form-select {
+    width: 299px !important;
+}
+
+.iconfont {
+    font-family: "iconfont" !important;
+    font-size: 30px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-stroke-width: 0.2px;
+    -moz-osx-font-smoothing: grayscale;
+    margin-right: 10px;
+    position: relative;
+}
+body {
+    background-color: #ECEFF2;
+}
+.header {
+    display: flex;
+    flex-direction: row;
+    /* width: 1500px;
+    /* height: 40px; */
+    width: calc(110% - 89px);
+    height: 40px;
+    background-color: #fff;
+
+}
+.maxPic {
+    margin-left: 20px;
+}
+.maxPic img {
+    width: 70px;
+    height: 24px;
+    margin-top: 4px;
+}
+.messagePic {
+    position: relative;
+}
+.messagePic img{
+    width: 26px;
+    height: 26px;
+    margin-left: 1050px;
+    margin-top: 4px;
+
+}
+.bubble {
+    width: 32px;
+    height: 18px;
+    background-color: #FFB158;
+    border-radius: 8px;
+    margin-left: 940px;
+    position: absolute;
+    top: -1%;
+    left: 11%;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+.toolPic img{
+    width: 26px;
+    height: 26px;
+    margin-left: 30px;
+    margin-top: 4px;
+}
+.pic {
+    width: 26px;
+    height: 26px;
+    background-color: #999;
+    border-radius: 30px;
+    margin-left: 40px;
+    margin-top: 4px;
+}
+.CentaFont {
+    margin-left: 10px;
+    font-weight: bold;
+    margin-left: 10px;
+    margin-top: 8px;
+}
+.shu {
+    margin-left: 10px;
+    margin-top: 8px;
+}
+.quitBtn {
+    margin-left: 10px;
+    margin-top: 8px;
+    border: none;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* left side */
+.layui-nav{
+    display: inline-block;
+    width: 30px;
+    height: 100%;
+    background-color: #fff !important;
+    color: #000;
+    overflow: hidden;
+}
+.layui-nav  {
+    height: 1500px !important;
+}
+.c-left ul{
+    width: 81px !important;
+    height: 855px ;
+}
+.c-left .layui-nav li{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: -30px;
+}
+.c-left .layui-nav li a {
+    font-size: 13px;
+}
+.c-left .layui-nav li img{
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    text-align: center;
+    margin-bottom: -30px;
+}
+.layui-nav li{
+    margin-top: 10px;
+    margin-left: 20px;
+}
+.layui-nav-item a {
+    color: #000 !important;
+}
+.c-center {
+    /* float: left; */
+    display: flex;
+}
+.main {
+    float: right;
+    width: calc(100% - 81px);
+    height: 900px;
+    /* overflow: hidden; */
+}
+/* .font-one {
+    color: #EE6B6B;
+    font-size: 16px;
+    font-weight: bold;巍峨
+    margin-left: 10px;
+    margin-top: 10px;
+} */
+.main-top {
+    /* width: 1410px; */
+    height: 93px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.main-top-single {
+    /* width: 1410px; */
+    height: 93px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.main-title {
+    display: flex;
+    flex-direction: row;
+
+}
+.layui-tab {
+    /* width: 1420px; */
+    background-color: #fff;
+}
+.layui-tab .layui-tab-title{
+    display: inline-block;
+    overflow: hidden;
+
+}
+.layui-tab .layui-tab-title li {
+    width: 64px;
+    height: 30px;
+    line-height: 32px;
+    margin-left: 3px;
+    margin-top: 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    background-color: #fff;
+    color: #999999;
+}
+
+.font-one {
+    margin-top: 15px;
+    margin-left: 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+.font-one-single {
+    margin-top: 15px;
+    margin-left: 15px;
+    font-size: 16px !important;
+    font-weight: bold !important;
+}
+.font-two {
+    margin-top: 18px;
+    margin-left: 13px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.lockBox {
+    width: 22px;
+    height: 22px;
+    background-color: #FCBA70;
+    border-radius: 3px;
+    margin-left: 10px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+.lock img{
+    width: 14px;
+    height: 14px;
+    display: block;
+    margin-left: 3px;
+    margin-top: 3px;
+}
+.YouXuan {
+    width: 44px;
+    height: 22px;
+    background-color: #FCBA70;
+    margin-top: 16px;
+    margin-left: 13px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #fff;
+    text-align: center;
+    line-height: 22px;
+}
+.title {
+    margin-left: 16px;
+    margin-top: 10px;
+}
+.loupanNo {
+    margin-left: 29px;
+}
+.one-font {
+    font-size: 12px;
+    color: #999999;
+    margin-top: 13px;
+}
+
+/* 内容框卡片部分 */
+.main-middle {
+    /* width: 1410px; */
+/*    height: 100%;*/
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 20px;
+}
+.BuildingP {
+    width: 32px;
+    height: 21px;
+    margin-left: 13px;
+    font-family: MicrosoftYaHei-Bold;
+    font-weight: Bold;
+    font-size: 16px;
+    color: #EE6B6B;
+    text-shadow: 0 2px 2px rgba(121,0,4,0.10);
+}
+.main-bottom-btns {
+    display: flex;
+    margin-left: 13px;
+    padding-top: 15px;
+
+}
+.main-bottom-btns div{
+    cursor: pointer;
+}
+.arrow{
+    height: 28px;
+    line-height: 28px;
+    font-size: 20px !important;
+    color: #E0E0E0 !important;
+    margin-left: 5px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.layui-layer-mergeRoomHtml .layui-form-checkbox{
+    margin-left: 0px !important;
+}
+
+.batchAddFloorForm{
+    margin: 20px auto;width: 334px;
+}
+
+.batchAddFloor-Floor{
+    width:140px !important
+}
+
+.batchAddFloorMargin{
+    margin-left: 18px;
+    margin-top: 5px;
+}
+
+
+
+#main-bottom-btns-del {
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+#searchRoom {
+    margin-left: 5px;
+    width: 88px;
+    height: 28px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 6px;
+    color: #fff;
+    text-align: center;
+    line-height: 28px;
+    cursor: pointer;
+}
+
+#searchCarport {
+    margin-left: 5px;
+    width: 88px;
+    height: 28px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 6px;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    line-height: 28px;
+    cursor: pointer;
+}
+
+.mergeRoomInput {
+    width: 218px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+}
+
+#tableContentInput {
+    width: 200px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+}
+
+.batchEditRoomTableBodyText {
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+}
+
+#batchEditRoomTable{
+    table-layout: fixed;
+}
+
+.batchEditRoomDiv{
+    margin: 30px;
+    min-height: 330px;
+}
+
+.layui-layer-batchEditRoom .layui-layer-content {
+    overflow: auto !important;
+    overflow-x: hidden !important;
+}
+
+#batchEditRoomTable .roomNo {
+    width: 60px;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+#batchEditRoomTable .roomNo input{
+    width: 60px;
+    text-align: center;
+    padding-left:5px;
+    padding-right:5px;
+}
+
+#batchEditRoomTable .houseRightName input{
+    width: 150px;
+    text-align: center;
+    padding-left:5px;
+    padding-right:5px;
+}
+
+#batchEditRoomTable .houseRightName {
+    width: 150px;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+#tableContentInputCarport {
+    width: 200px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+}
+
+
+#delEstateBuilding {
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#transferEstateBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#batchLockBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#batchUnLockBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+#mergeEstateBuilding{
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+.layui-layer-mergeBuildingHtml .layui-layer-content{
+    overflow: auto !important;
+}
+
+.layui-layer-mergeBuildingHtml th{
+    width: 200px;
+}
+
+.layui-layer-mergeBuildingHtml td{
+    height: 40px;
+}
+
+
+
+#main-bottom-btns-edit {
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+.main-bottom-btns-edit {
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+.exportRoom {
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+
+.main-bottom-btns-add {
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    font-family: MicrosoftYaHei;
+    line-height: 26px;
+    font-size: 12px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    text-align: center;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 5px;
+}
+.tableList {
+    margin-top: 20px;
+    margin-left: 15px;
+    margin-right: 15px;
+    overflow-x: auto;
+}
+
+
+
+.layui-table img {
+    width: 12px;
+    height: 6px;
+    margin-left: 3px;
+    cursor: pointer;
+}
+.editFloor {
+    color: #5175A6;
+    cursor: pointer;
+}
+.laypage {
+    margin-top: 30px;
+}
+
+.laypageRoom {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.laypageCarport {
+    margin-top: 10px;
+    text-align: center;
+}
+
+
+
+
+
+.addBuildingHtml {
+    display: none;
+
+}
+.popHeader {
+    display: flex;
+    margin-top: -20px;
+}
+.contentTop-one {
+    display: flex;
+    margin-left: -20px;
+    margin-top: 6px;
+    color: #333;
+}
+.addCarportContentTop {
+    display: flex;
+    margin-left: 9px;
+    margin-top: -30px;
+}
+.roomBtns {
+    display: flex;
+    margin: 30px auto;
+    width: 208px;
+}
+
+
+
+.addCarportTwoBtn{
+    margin-left: 200px;
+    display: flex;
+    margin-top: 15px;
+}
+
+.addCarport {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    border-radius: 6px;
+    line-height: 26px;
+    text-align: center;
+    color: #EE6B6B;
+    margin-left: 10px;
+}
+.addSomeBuild {
+    cursor: pointer;
+    width: 104px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    color: #333;
+    font-size: 12px;
+    text-align: center;
+    line-height: 26px;
+    margin-left: 14px;
+    margin-right: 600px;
+    font-weight: bold;
+}
+.addPic {
+    width: 26px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    border-radius: 5px;
+    color: #EE6B6B;
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.contentTop {
+    width: auto;
+    height: 238px;
+    background: #F3F3F3;
+    border-radius: 6px;
+    margin: 10px 10px 14px 14px;
+}
+
+.batchAddBuildingContentTop {
+    width: 721px;
+    height: 290px;
+    background: #F3F3F3;
+    border-radius: 6px;
+    margin: 30px 10px 14px 14px;
+}
+.contentBottom {
+    width: 750px;
+    height: 238px;
+    background: #F3F3F3;
+    border-radius: 6px;
+    margin: 10px 10px 10px 14px;
+}
+.contentTop {
+    display: flex;
+    flex-direction: column;
+}
+.jianhao {
+    width: 26px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    border-radius: 6px;
+    color: #EE6B6B;
+    font-weight: bold;
+    text-align: center;
+    line-height: 26px;
+    margin-top: 6px;
+    cursor: pointer;
+}
+.borderNone {
+    border: none !important;
+    background: none !important;
+    font-size: 10px !important;
+    margin-left: 10px !important;
+    margin-top: 3px;
+}
+.contentTop-one label{
+    font-size: 14px !important;
+}
+.layui-form-radio i {
+    font-size: 16px !important;
+}
+.contentTop-two {
+    margin-top: 5px;
+    margin-left: 15px;
+}
+.contentTop-three {
+    margin-top: 5px;
+    margin-left: 15px;
+}
+.contentTop-four{
+    margin-top: 5px;
+    margin-left: 15px;
+}
+
+.contentTop-three2 {
+    margin-left: 8px !important;
+    margin-top: 5px;
+}
+
+.addRoomContentTop {
+    margin-left: 25px !important;
+    margin-top: 15px;
+}
+.contentTop-two input {
+    width: 166px ;
+    height: 28px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    font-size: 10px;
+}
+.contentTop-two p {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 5px;
+}
+.contentTop-three input {
+    width: 166px ;
+    height: 28px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    font-size: 10px;
+}
+
+
+.divRoomNoRule .layui-form-select{
+    margin-left: 18px;
+    margin-top: 3px;
+    width: 338px !important;
+}
+
+.divAddBuildingRoomNoRule .layui-form-select{
+    width: 338px !important;
+}
+
+.contentTop-three p {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 5px;
+}
+.contentTop-four .address {
+    width: 334px !important;
+    height: 26px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    font-size: 10px;
+}
+.contentTop-four .layui-form-select input{
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+}
+.contentTop-four p {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 5px;
+}
+#inputWidthSize{
+    width: 80px !important;
+    height: 26px !important;
+}
+.opacity {
+    opacity: 0;
+}
+
+.batchAddBuildingTwoBtn{
+    display: flex;
+    margin: 20px auto;
+    width: 223px;
+}
+
+.twoBtn {
+    display: flex;
+    margin-left: 300px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+.editBuildingTwoBtn {
+    display: flex;
+    margin-top: 40px;
+    margin-left: 80px;
+}
+
+
+.batchEditHtml {
+    display: none;
+}
+.CheckBox {
+    display: flex;
+}
+.CheckBox2 {
+    display: flex;
+    overflow: hidden;
+}
+.CheckBox {
+    margin-left: 10px;
+}
+.CheckBox-one input {
+    width: 16px !important;
+    height: 16px !important;
+    margin-left: -10px !important;
+}
+.CheckBox-one label {
+    border: none !important;
+    background: none !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-right: -13px !important;
+}
+.CheckBox-two label {
+    border: none !important;
+    background: none !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-right: -10px !important;
+}
+.inputBox {
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+}
+.inputBox2 {
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+}
+
+.inputBox-one {
+    display: flex;
+    /*flex-direction: column;*/
+    margin-top: 5px;
+}
+
+.layui-layer-addBuildingHtml .layui-layer-content {
+    overflow: auto !important;
+    overflow-x: hidden !important;
+}
+
+.layui-layer-xgfj .layui-layer-content {
+    overflow: auto !important;
+    overflow-x: hidden !important;
+}
+
+.layui-layer-xzfj .layui-layer-content {
+    overflow: auto !important;
+    overflow-x: hidden !important;
+}
+
+.inputBox-one2 {
+    display: flex;
+}
+.CheckBox {
+    display: flex;
+    overflow: hidden;
+}
+.CheckBox-one {
+    display: flex;
+
+}
+#inpueCheckBoxSize-two {
+    display: inline-block;
+    width: 10px !important;
+    height: 10px !important;
+    margin-top: 13px !important;
+    margin-left: 29px !important;
+    margin-right: -23px !important;
+}
+.CheckBox-two {
+    display: flex;
+
+}
+.CheckBox-three {
+    display: flex;
+
+}
+.CheckBox-four {
+    display: flex;
+
+}
+.inputBox-two {
+    display: flex;
+    margin-top: 5px;
+}
+
+.inputBox-three {
+    display: flex;
+    margin-top: 5px;
+}
+
+.inputBox-four{
+    display: flex;
+    margin-top: 21px;
+}
+
+.skipDiv{
+    margin-top: 6px;
+    margin-left: 10px;
+    margin-bottom: -1px;
+}
+
+#RoomStyle {
+    display: flex;
+}
+#roomInputStyle{
+    width: 82px !important;
+    height: 26px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    background-color: #fff !important;
+}
+
+.marginTop10{
+    margin-top: 10px !important;
+}
+
+.RoomStyle-p{
+    padding-top: 5px;
+    margin-left: 5px !important;
+}
+
+.roomstyle-title{
+    width: 45px;
+    margin-left: 20px ;
+}
+
+.addCarportForm{
+    width: 595px;margin: auto;margin-top: 35px;
+}
+
+.addCarportInputWidth3{
+    width:177px
+}
+
+.addCarportInputWidth2{
+    width:135px
+}
+
+.addCarportInputWidth1{
+    width:65px
+}
+
+.roomInputStyle{
+    width: 60px !important;
+    height: 26px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    background-color: #fff !important;
+}
+.inputBox p {
+    display: inline;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-left: 20px ;
+    margin-top: 4px ;
+}
+.CheckBox input {
+    width: 26px !important;
+    height: 26px !important;
+}
+/* .noCheck {
+    width: 26px !important;
+    height: 26px !important;
+} */
+/*.inputBox {
+    overflow: hidden;
+}*/
+.inputBox2 {
+    overflow: hidden;
+}
+
+.xzfj .layui-form-select{
+    margin-left: 17px;
+    margin-top: 3px;
+    width: 166px !important;
+}
+
+
+
+.fhgz .layui-form-select{
+    width: 300px !important;
+}
+.electricityStyle {
+    margin-left: 13px !important;
+}
+.selectStyle {
+    border: none !important;
+    background: none !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-left: -16px !important;
+    margin-top: -10px !important;
+}
+.layui-form-select .layui-edge {
+    /* position: absolute !important;
+    right: 76px !important;
+    top: 72% !important; */
+/*    margin-right: 69px !important;
+    margin-top: 11px !important;*/
+    /* display: block !important;
+    float: right !important;
+    margin-right: 4px !important;
+    margin-top: 4px !important; */
+
+}
+.inputBoxTwo {
+    display: flex;
+}
+.square {
+    display: inline;
+    border-radius: 0 6px 6px 0;
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    margin-top: 2.2px;
+    position: absolute;
+    top: 36%;
+    left: 93%;
+}
+
+.square3{
+    border-radius: 0 6px 6px 0;
+    width: 30px;
+    height: 26px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    margin-top: 4px;
+    position: absolute;
+    top: 35%;
+    left: 47px;
+}
+
+.square2{
+    /* display: inline; */
+    border-radius: 0 6px 6px 0;
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    margin-top: 4px;
+    position: absolute;
+    top: 37%;
+    left: 97%;
+}
+
+.square4{
+    /* display: inline; */
+    border-radius: 0 6px 6px 0;
+    width: 30px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    margin-top: 4px;
+    position: absolute;
+    top: 17px;
+    left: 61px
+}
+#inputStyleTwo {
+    width: 338px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
+
+.inputStyleTwo {
+    width: 338px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
+/*#roomNoRule {
+    width: 338px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}*/
+
+#propertyUsage {
+    width: 338px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
+.inputStyle {
+    width: 300px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+}
+
+
+#inputStyle {
+    width: 300px !important;
+    height: 26px !important;
+    background: #FFFFFF;
+    margin-top: 2px;
+    border: 1px solid #E0E0E0;
+}
+.inputBox input:not(.layui-unselect) {
+    /*width: 254px !important;*/
+    height: 26px !important;
+    background: #ffffff !important;
+    border: 1px solid #E0E0E0 !important;
+    margin-left: 18px !important;
+    margin-top: 5px;
+}
+
+.floorListForm{
+    margin-top: 35px;
+}
+
+.editFloorForm{
+    margin: 20px auto;
+    width: 298px;
+}
+
+.addFloorForm{
+    margin: 20px auto;
+    width: 298px;
+}
+
+.batchEditFloorForm{
+    margin: 20px auto;
+    width: 298px;
+}
+
+.inputLarge2{
+    width:339px !important;
+}
+
+.batchEditCarportBuildingForm{
+    margin-top: 35px;    margin-left: 50px;
+}
+
+.inputMiddle{
+    width:166px !important;
+}
+
+.inputSmall{
+    width:50px !important;
+}
+
+.inputSmall2{
+    width:122px !important;
+}
+
+.inputSmall3{
+    width:45px !important;
+}
+
+.inputSmallMiddle{
+    width:160px !important;
+}
+
+.inputLarge{
+    width: 254px !important;
+    height: 26px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    margin-left: 18px !important;
+    margin-top: 5px;
+}
+
+.square3Left{
+    left: 35px !important;
+}
+
+
+.square4Left{
+    left: 22px !important;
+}
+
+.batchEditForm{
+    margin: 35px;
+}
+
+.batchEditBuildingElevatorRoomNumber{
+    margin-left: 14px !important;
+}
+
+.TwoBtn {
+    display: flex;
+    margin-left: 60px;
+    margin-top: 15px;
+}
+.TwoBtn2 {
+    display: flex;
+    margin-left: 150px;
+    margin-top: 15px;
+}
+
+.batchEditBuildingTwoBtn{
+    margin: 45px auto;
+    width: 206px;
+    display: flex;
+}
+/*.TwoBtn div {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+}*/
+
+
+.saveAdd{
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
+
+
+#submitAddBuilding{
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
+#save {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
+#batchEditBuildingFloorDetail {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #fff;
+}
+
+
+
+.addEstateTwoBtn{
+    display: flex;
+    margin-left: 60px;
+    margin-top: 32px;
+}
+
+.tableEditTwoBtn{
+    display: flex;
+    margin: 30px auto;
+    width: 209px;
+}
+
+
+
+.inputBox span{
+    font-size: 11px;
+    color: red;
+}
+.spanToSpan {
+    margin-left: -28px;
+}
+.editFloorHtml {
+    display: none;
+}
+.editBtns {
+    display: flex;
+    margin-top: -20px !important;
+    margin-left: 15px;
+}
+
+
+.batchAddFloor {
+    width: 80px;
+    height: 26px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 26px;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+.batchEdit {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.batchEditFloor {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.addFloor {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+.batchDel {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.batchDeleteFloor{
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.editFloorHtml table {
+    width: 760px;
+    height: 228px;
+    margin-top: 20px !important;
+}
+#inpueCheckBoxSize {
+    display: inline-block;
+    width: 10px !important;
+    height: 10px !important;
+    margin-left: 16px !important;
+}
+.nowarp {
+    display: flex;
+    width: 53px !important;
+    margin: 0 auto;
+}
+.nowarp div {
+    margin-right: 20px;
+    color: #5175A6;
+}
+.popEditBtns {
+    display: flex;
+    width: 114px;
+    margin: 20px auto;
+
+
+}
+.tableEdit {
+    line-height: 26px;
+    cursor: pointer;
+}
+
+.popSave {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff;
+    line-height: 40px;
+    text-align: center;
+}
+.sumFloor {
+    font-size: 12px;
+    color: #5175A6;
+    cursor: pointer;
+}
+.tableEditHtml {
+    display: none;
+}
+
+#inputSize {
+    width: 160px !important;
+    height: 26px !important;
+    border-radius: 6px !important;
+    border: 1px solid #E0E0E0 !important;
+}
+.inputSize {
+    width: 160px !important;
+    height: 26px !important;
+    border-radius: 6px !important;
+    border: 1px solid #E0E0E0 !important;
+}
+
+.buildingAdress {
+ margin-top: 5px;
+}
+#inputSize-two {
+    width: 360px !important;
+    height: 26px !important;
+}
+.addEstateHtml {
+    display: none;
+}
+.batchEditTwoHtml {
+    display: none;
+}
+
+.main-bottom-btns-two div{
+    margin-right: 16px !important;
+    cursor: pointer;
+}
+
+.input-single{
+    width: 254px !important;
+    height: 28px !important;
+}
+
+.bjlc .layui-form-select{
+    width: 298px !important;
+}
+
+.bjdz  .layui-form-select{
+    width: 160px !important;
+    margin-left: 18px;
+    margin-top: 4px;
+}
+
+.layui-form-select{
+    width: 254px !important;
+}
+
+.divAddBuildingStairType .layui-form-select{
+    width: 165px !important;
+}
+
+.batchAddBuildingStairType .layui-form-select{
+    width: 165px !important;
+}
+
+.batchAddBuildingNamePostfix .layui-form-select{
+    width: 165px !important;
+}
+
+.batchAddBuildingRoomNoRule .layui-form-select,.batchAddBuildingRoomNoRule .layui-form-select input{
+    width: 336px !important;
+}
+
+
+.p-single{
+    margin-top: 10px;
+}
+
+.layui-layer-editFloor .layui-layer-content {
+    overflow: auto !important;
+}
+
+
+
+table td,th{
+    white-space: nowrap
+}
+
+
+.addRoomDiv{
+    display: flex;
+    margin-left: 23px;
+    margin-top: 5px;
+}
+
+.select2-dropdown{
+    z-index: 2147483647 !important;
+}
+
+.BatchEditBuildingDivOne{
+    width: 387px;
+    margin: 0 auto;
+    display: flex;
+}
+
+.bodyDiv{
+    width: 100% ;
+}
+
+.secondTable{
+    min-width: auto;
+}
+
+.changeColor{
+    background-color: #fef0f0 !important;
+}
+
+#houseRightNameHtml{
+    height: 26px;
+}
+
+.houseRightNameTmplContent{
+    height: 26px;
+    margin-top: 26px
+}
+
+.p-2-1{
+
+    width: 144px;
+}
+
+.p-2-2{
+
+    margin-left: 15px
+}
+
+
+
+.addfloor-p-2-2{
+
+    margin-left: 87px;
+}
+
+.input-2-1{
+
+    width: 139px !important;
+    height: 28px !important;
+}
+
+.input-2-2{
+    margin-left: 20px;
+    width: 139px !important;
+    height: 28px !important;
+}
+
+.div-2-2{
+
+    margin-left: 20px;
+    width: 139px !important;
+    height: 28px !important;
+}
+
+.div-1{
+    width: 298px;
+}
+
+.marginbottom-one{
+    margin-bottom: 5px;
+}
+
+.margintop-two{
+    margin-top: 10px;
+}
+
+.inlineblock-parent{
+    display: flex;
+}
+
+.square-edit {
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 24px;
+    font-size: 13px;
+    position: absolute;
+    left: 100%;
+}
+
+.square-batchaddfloor{
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 24px;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.divAddress .layui-form-select{
+    width: 335px !important;
+}
+
+.buildingAdress .layui-form-select{
+    width: 338px !important;
+
+    margin-left: 18px !important;
+    margin-top: 6px;
+}
+
+.cbx-addBuilding-jzkz{
+    margin-left: 59px;
+    margin-top: 23px;
+}
+
+.cbx-addBuilding-jzks{
+    margin-left: -10px;
+    margin-top: 23px;
+}
+
+.cbx-editBuilding-jzkz{
+    margin-left: 65px;
+    margin-top: 23px;
+}
+
+.cbx-editBuilding-jzks{
+    margin-left: -10px;
+    margin-top: 23px;
+}

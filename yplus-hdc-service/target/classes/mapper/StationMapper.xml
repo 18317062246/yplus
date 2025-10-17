@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.StationMapper">
+    <sql id="stationColumnS">
+       S.[StationID]
+       ,S.[LineID]
+       ,S.[LineName]
+       ,S.[StationName]
+       ,S.[DistrictID]
+       ,S.[DistrictName]
+       ,S.[GscopeID]
+       ,S.[GscopeName]
+       ,S.[Sequence]
+       ,S.[Longitudes]
+       ,S.[Latitudes]
+       ,S.[CreateTime]
+       ,S.[UpdateTime]
+	</sql>
+    <sql id="spParams">
+        <if test="stationName!=null">
+          @StationName = #{stationName},
+        </if>
+        <if test="districtID!=null and districtID>0">
+          @DistrictID = #{districtID},
+        </if>
+        <if test="gscopeID!=null  and gscopeID>0">
+          @GscopeID = #{gscopeID},
+        </if>
+        <if test="sequence!=null">
+          @Sequence = #{sequence},
+        </if>
+        <if test="longitudes!=null and longitudes>0">
+          @Longitudes = #{longitudes},
+        </if>
+        <if test="latitudes!=null and latitudes>0">
+          @Latitudes = #{latitudes},
+        </if>
+        @LineID = #{lineID}
+    </sql>
+    <sql id="searchByStationWhere">
+        <if test="lineId!=null and lineId>0 ">
+            AND  S.LineId = #{lineId}
+        </if>
+    </sql>
+    <sql id="selectFromStation">
+      SELECT
+        <include refid="stationColumnS"></include>
+      FROM [dbo].[V_HDC_TFC_Station] S
+
+    </sql>
+
+    <insert id="insert" parameterType="com.centaline.hdc.entity.po.baseInfo.StationPo">
+        EXEC	[dbo].[SP_HDC_EDIT_TFC_Station]
+        @OperationType = 'ADD',
+        <include refid="spParams" />
+    </insert>
+
+    <update id="updateById" parameterType="com.centaline.hdc.entity.po.baseInfo.StationPo">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{stationID})
+        EXEC [dbo].[SP_HDC_EDIT_TFC_Station]
+        @OperationType = 'UPDATE',
+        @StationIDs = @IDs,
+        <include refid="spParams" />
+    </update>
+    <select id="checkStationNameRequest" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM [dbo].[V_HDC_TFC_Station] S WHERE S.StationName = #{stationName} AND S.IsDelete = 0 AND S.LineId = #{lineId}
+            <if test="stationId != null and stationId > 0">
+                and S.StationId != #{stationId}
+            </if>
+    </select>
+    <select id="getById" parameterType="java.lang.Integer" resultType="com.centaline.hdc.entity.po.baseInfo.StationPo">
+        <include refid="selectFromStation"/>
+      WHERE S.StationID = #{id} AND S.IsDelete = 0
+    </select>
+    <select id="searchStation" parameterType="com.centaline.hdc.entity.po.criteria.StationCriteria" resultType="com.centaline.hdc.entity.po.baseInfo.StationPo">
+        SELECT
+        <include refid="stationColumnS" />
+        FROM [dbo].[V_HDC_TFC_Station] S
+        where
+        IsDelete = 0
+        <include refid="searchByStationWhere" />
+        ORDER BY ${orderBySQL}
+    </select>
+
+
+    <delete id="batchDeleteStation" parameterType="List">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <foreach collection="list" item="Ids" index="index">
+            INSERT INTO @IDs VALUES(${Ids})
+        </foreach>
+      EXEC [dbo].[SP_HDC_EDIT_TFC_Station]
+		      @OperationType = 'DELETE',
+          @StationIDs = @IDs
+    </delete>
+     <!-- 根据多个id 批量获取数据  不判断删除标志 -->
+    <select id="getByIds" parameterType="List" resultType="com.centaline.hdc.entity.po.baseInfo.StationPo">
+        <include refid="selectFromStation"/>
+        WHERE S.StationID in
+        <foreach collection="idList" item="id" index="index" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+
+    </select>
+</mapper>

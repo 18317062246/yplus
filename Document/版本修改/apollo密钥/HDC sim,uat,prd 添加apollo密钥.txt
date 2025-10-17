@@ -1,0 +1,19 @@
+前提条件 服务端机器已做时间同步
+
+HDC 服务
+SIM
+    docker-compose.yml 新增
+        APOLLO_SECRET: 53550ab0f6ec4b22bd0d9fdf78a42dc4
+UAT
+        APOLLO_SECRET: 6f0ca5b30c8448c2996d8ca2446a8926
+PRD
+        APOLLO_SECRET: 873fc1b6084a4a7c9462d15a4414353c
+
+HDC Web
+SIM
+    docker-compose.yml 新增
+        APOLLO_SECRET: 0de6eb4d662c4844be3f6c5ae8a8694d
+UAT
+        APOLLO_SECRET: ea9d396f5a00489fa30cc06f5465fcf6
+PRD
+        APOLLO_SECRET: c746d8c26f4e4579bd4732f4e91e788a

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.CleanMapper">
+    <sql id="cleanColumnC">
+        C.[EstateID]
+        ,C.[EstateCode]
+        ,C.[EstateName]
+        ,C.[DistrictName]
+        ,C.[ZoneName]
+        ,C.[BuildingNum]
+        ,C.[RoomNum]
+        ,C.[ImportTime]
+        ,C.[IsDifferent]
+	</sql>
+    <select id="searchClean" parameterType="java.lang.String" resultType="com.centaline.hdc.entity.po.clean.CleanPo">
+      select
+        <include refid="cleanColumnC" />
+      FROM [dbo].[V_HDC_EST_Clean] C
+        where EstateName like concat('%',#{name},'%')
+    </select>
+    
+    <select id="getCleanEstateByEstateID" parameterType="java.lang.Integer" resultType="com.centaline.hdc.entity.po.clean.CleanPo">
+        SELECT
+        <include refid="cleanColumnC" />
+        FROM [dbo].[V_HDC_EST_Clean] C WHERE EstateID = #{id}
+    </select>
+    <select id="cleanDataDifferent"  resultType="com.centaline.hdc.entity.po.clean.CleanDataDifferentPo">
+        EXEC SP_HDC_GET_Est_Clean_Compare
+        @EstateCode = #{estateCode}
+        ,@Filter = #{differentType}
+        ,@CompareType = #{contrastType}
+        <if test="indexPage != null">
+            ,@StartNum = #{indexPage}
+        </if>
+        <if test="pageSize != null and pageSize > 0">
+            ,@EndNum = #{pageSize}
+        </if>
+    </select>
+    <select id="batchDeleteByEstateCode">
+        DELETE FROM EST_Clean WHERE EstateCode IN
+        <foreach collection="list" item="id" index="index" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+    <select id="importCleanData">
+        DECLARE @list [dbo].[TYPE_TABLE_EstateClean]
+        <foreach collection="list" item="obj" index="index" separator=";">
+            INSERT INTO  @list (EstateCode, BuildingName, RoomNo, Floor, FloorAll) VALUES(#{obj.estateCode},#{obj.buildingName},#{obj.roomNo},#{obj.floor},#{obj.floorAll})
+        </foreach>
+      EXEC [dbo].[SP_HDC_EDIT_EST_Clean]
+          @EstateCleanRecords = @list
+    </select>
+</mapper>

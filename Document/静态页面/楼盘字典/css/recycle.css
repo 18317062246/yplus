@@ -1,0 +1,233 @@
+.container .content {
+  padding: 10px;
+}
+.container .content h2 {
+  height: 21px;
+  font-weight: Bold;
+  font-size: 16px;
+  color: #EE6B6B;
+  text-shadow: 0 2px 2px rgba(121, 0, 4, 0.1);
+}
+.container .content .con-top {
+  margin-top: 5dpx;
+  display: flex;
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  padding: 15px 10px;
+  background-color: #ffffff;
+  border-radius: 6px;
+}
+.container .content .con-top form .f-top {
+  display: flex;
+}
+.container .content .con-top form .f-top div {
+  margin-right: 10px;
+  position: relative;
+}
+.container .content .con-top form .f-top div select {
+  width: 227px;
+  height: 30px;
+  padding-left: 5px;
+  border: 1px solid #C9C9C9;
+}
+.container .content .con-top form .f-top div i {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.container .content .con-top form .f-top div input {
+  width: 250px;
+  height: 26px;
+  padding-left: 5px;
+}
+.container .content .con-top form .f-top div span {
+  margin-right: 10px;
+}
+.container .content .con-top form .f-top .all select {
+  width: 120px;
+}
+.container .content .con-top form .f-bot {
+  display: flex;
+  margin-top: 10px;
+}
+.container .content .con-top form .f-bot div {
+  margin-right: 10px;
+}
+.container .content .con-top form .f-bot div input {
+  height: 26px;
+  padding-left: 5px;
+}
+.container .content .con-top form .f-bot div button {
+  display: inline-block;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 11px;
+  color: #fff;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 14px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  margin-top: 0px;
+  margin-left: 0px;
+}
+.container .content .con-top form .f-bot div .search {
+  background-color: #EE6B6B;
+}
+.container .content .con-top form .f-bot div .reset {
+  background-color: #A9A9A9;
+}
+.container .content .c-center {
+  padding: 10px 0;
+  justify-content: space-between;
+  border-bottom: 1px solid #C9C9C9;
+}
+.container .content .c-center button {
+  display: inline-block;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 8px;
+  background-color: #EE6B6B;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.9;
+  margin-right: 10px;
+}
+.container .content table {
+  margin-top: 12px;
+  width: 100%;
+}
+.container .content table thead tr {
+  height: 40px;
+  background: rgba(238, 107, 107, 0.1);
+}
+.container .content table td {
+  text-align: center;
+}
+.container .content table th {
+  text-align: center;
+}
+.container .content table tbody tr {
+  height: 40px;
+}
+.container .content table tbody tr:nth-child(odd) {
+  background-color: #fff;
+}
+.container .content table tbody tr:nth-child(even) {
+  background-color: #f8f8f8;
+}
+.container .content table tbody tr td button {
+  height: 30px;
+  line-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  border: 1px solid #f8f8f8;
+  margin-right: 5px;
+}
+.container .content .list {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+.container .content .list li {
+  position: relative;
+  padding: 0 10px;
+  height: 30px;
+  line-height: 30px;
+  border: 1px solid #f8f8f8;
+  background-color: #fff;
+}
+.container .content .list li.active {
+  border: 1px solid #EE6B6B;
+  border-radius: 3px;
+}
+.container .content .list li select {
+  border: none;
+}
+.container .content .list li i {
+  z-index: 2;
+  position: absolute;
+  right: 1px;
+}
+.bg {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+.bg .recovery {
+  display: none;
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 155px;
+  background-color: #fff;
+}
+.bg .remove {
+  display: none;
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 155px;
+  background-color: #fff;
+}
+.bg .r-top {
+  display: flex;
+  justify-content: space-between;
+  height: 40px;
+  align-items: center;
+  background-color: #ebebeb;
+  padding: 0 20px;
+}
+.bg .r-content {
+  height: 64px;
+  line-height: 64px;
+  font-style: 16px;
+  text-align: center;
+}
+.bg .r-bot {
+  display: flex;
+  justify-content: center;
+}
+.bg .r-bot button {
+  border: none;
+  width: 72px;
+  height: 32px;
+  background: #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #fff;
+  line-height: 32px;
+}
+.bg .r-bot .sure {
+  background: #FFFFFF;
+  border: 1px solid #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #EE6B6B;
+  margin-right: 20px;
+}
+.bg .r-bot .confirm {
+  background: #FFFFFF;
+  border: 1px solid #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #EE6B6B;
+  margin-right: 20px;
+}

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.StreetMapper">
+    <sql id="streetColumnS">
+        S.[StreetID],
+        S.[CityID],
+        S.[DistrictID],
+        S.[DistrictName],
+        S.[StreetName],
+        S.[StreetNameFullPY],
+        S.[Sequence],
+        S.[MapPoints],
+        S.[CreateUserNo],
+        S.[CreateUserName],
+        S.[UpdateUserNo],
+        S.[UpdateUserName],
+        S.[CreateTime],
+        S.[UpdateTime],
+        S.[IsDelete]
+	</sql>
+    <sql id="spParams">
+        <if test="cityID!=null and cityID>0">
+        @CityID=#{cityID},
+        </if>
+        <if test="districtID!=null and districtID>0">
+        @DistrictID=#{districtID},
+        </if>
+        <if test="streetName!=null">
+        @StreetName=#{streetName},
+        </if>
+        <if test="streetNameFullPY!=null">
+        @StreetNameFullPY=#{streetNameFullPY},
+        </if>
+        <if test="sequence!=null">
+            @Sequence=#{sequence},
+        </if>
+        <if test="mapPoints!=null">
+            @MapPoints = #{mapPoints},
+        </if>
+        <if test="isDelete!=null">
+        @IsDelete=#{isDelete},
+        </if>
+        <if test="createUserNo!=null">
+        @CreateUserNo=#{createUserNo},
+        </if>
+        <if test="createUserName!=null">
+        @CreateUserName=#{createUserName},
+        </if>
+        <if test="updateUserNo!=null">
+        @UpdateUserNo=#{updateUserNo},
+        </if>
+        @UpdateUserName=#{updateUserName}
+    </sql>
+    <sql id="searchByStreetWhere">
+        WHERE IsDelete = 0
+        <if test="streetName != null and streetName != ''">
+            and StreetName like concat('%',#{streetName},'%')
+        </if>
+        <if test="streetNameFullPY != null and streetNameFullPY != ''">
+            and StreetNameFullPY like concat('%',#{streetNameFullPY},'%')
+        </if>
+        <if test="districtID != null">
+            and DistrictID =#{districtID}
+        </if>
+    </sql>
+    <sql id="selectFromStreet">
+        SELECT
+        <include refid="streetColumnS"></include>
+        FROM [dbo].[V_HDC_GEO_Street] S
+    </sql>
+
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.baseInfo.StreetPo" statementType="CALLABLE" resultType="java.lang.Integer">
+        EXEC [dbo].[SP_HDC_EDIT_Street]
+        @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+
+    <update id="updateById" parameterType="com.centaline.hdc.entity.po.baseInfo.StreetPo" >
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{streetID})
+        EXEC [dbo].[SP_HDC_EDIT_Street]
+        @OperationType = 'UPDATE',
+        @StreetIDs = @IDs,
+        <include refid="spParams" />
+    </update>
+
+    <select id="checkStreetName" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM [dbo].[V_HDC_GEO_Street] S WHERE S.StreetName = #{name} AND S.IsDelete = 0
+        <if test="id != null and id >0">
+            AND S.StreetId != #{id}
+        </if>
+        <if test="cityID != null and cityID >0">
+            AND S.CityID = #{cityID}
+        </if>
+    </select>
+    <select id="getById" parameterType="java.lang.Integer" resultType="com.centaline.hdc.entity.po.baseInfo.StreetPo">
+        <include refid="selectFromStreet"/>
+        WHERE S.StreetID = #{id}
+    </select>
+
+    <select id="searchStreet" parameterType="com.centaline.hdc.entity.po.criteria.StreetCriteria" resultType="com.centaline.hdc.entity.po.baseInfo.StreetPo">
+      select
+        <include refid="streetColumnS" />
+      FROM [dbo].[V_HDC_GEO_Street] S
+        <include refid="searchByStreetWhere"/>
+        ORDER BY ${orderBySQL}
+    </select>
+
+
+    <delete id="deleteStreetById" parameterType="java.lang.Integer">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{id})
+      EXEC [dbo].[SP_HDC_EDIT_Street]
+		      @OperationType = 'DELETE',
+          @StreetIDs = @IDs
+    </delete>
+</mapper>

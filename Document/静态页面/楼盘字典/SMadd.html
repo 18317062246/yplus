@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="css/SMadd.css">
+    <script src="https://cdn.jsdelivr.net/npm/wangeditor@latest/dist/wangEditor.min.js"></script>
+    <script src="https://map.airlook.com/v1/sdk/amapmobile?v=1.4.18&appKey=6c57c9079cfff4da4a441cf4251e76e6"></script>
+</head>
+
+<body>
+    <!-- 头部 -->
+    <header class="w">
+        <!-- 头部左边 -->
+        <div class="logo">
+            <img src="images/logo.png" alt="">
+        </div>
+        <!-- 头部右边 -->
+        <div class="right">
+            <img src="images/消息.png" alt="" class="news">
+            <div class="message">99+</div>
+            <img src="images/工具.png" alt="" class="tool">
+            <img src="images/工具.png" alt="" class="pic">
+            <span class="user">centa</span> | <span class="logout">退出</span>
+        </div>
+    </header>
+    <!-- 主体 -->
+    <main>
+        <aside>
+            <ul>
+                <li>
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>楼层管理</p>
+                </li>
+                <li class="active">
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>学校管理</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>清洗工具</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>操作日志</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-hezi201"></i>
+                    <p>回收站</p>
+                </li>
+
+            </ul>
+        </aside>
+        <div class="container">
+            <div class="content">
+                <div class="c-center">
+                    <div class="c-left">
+                        新增学校招生简章
+                    </div>
+                    <form>
+                        <div class="item">
+                            <span> <i class="icon"> * </i> 选择年份</span>
+                            <select>
+                                <option value="all">-请选择-</option>
+                                <option value="2015">2015</option>
+                                <option value="2016">2016</option>
+                                <option value="2017">2017</option>
+                                <option value="2018">2018</option>
+                                <option value="2019">2019</option>
+                                <option value="2020">2020</option>
+                                <option value="2021">2021</option>
+                                <option value="2022">2022</option>
+                                <option value="2023">2023</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                                <option value="2031">2031</option>
+                                <option value="2032">2032</option>
+                                <option value="2033">2033</option>
+                                <option value="2034">2034</option>
+                                <option value="2035">2035</option>
+
+                            </select>
+                            <i class="iconfont icon-xiala "></i>
+                        </div>
+                        <div class="item">
+                            <span> <i class="icon"> * </i> 编辑内容</span>
+                        </div>
+
+                    </form>
+                    <div id="div1"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+<script>
+    const E = window.wangEditor
+    const editor = new E('#div1')
+    editor.create()
+</script>
+
+</html>

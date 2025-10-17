@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.ErrorLogMapper">
+    <insert id="addErrorLog" parameterType="com.centaline.hdc.entity.po.baseInfo.ErrorLogPo" >
+        INSERT INTO [dbo].[LOG_ErrorLog]
+        ([OperationName]
+            ,[Request]
+            ,[Exception]
+            ,[Stacktrace]
+            ,[DateTime]
+            ,[ClientIP]
+            ,[MachineName]
+            ,[CityCode])
+        VALUES
+            (#{operationName}
+                , #{request}
+                , #{exception}
+                , #{stacktrace}
+                , getdate()
+                , #{clientIP}
+                , #{machineName}
+                , #{cityCode}
+            )
+    </insert>
+    <insert id="addInterfaceVisit" parameterType="com.centaline.hdc.entity.po.baseInfo.InterfaceVisitPo" >
+        INSERT INTO [dbo].[LOG_InterfaceVisit]
+        ([FullName]
+            ,[Request]
+            ,[Response]
+            ,[MethodName]
+            ,[Status]
+            ,[Message]
+            ,[CreateTime]
+            ,[ClientIP]
+            ,[MachineName]
+            ,[CityCode]
+            ,[CreateUserNo]
+            ,[CreateUserName]
+            )
+        VALUES
+            (#{fullName}
+                ,#{request}
+                ,#{response}
+                ,#{methodName}
+                ,#{status}
+                ,#{message}
+                , getdate()
+                ,#{clientIP}
+                ,#{machineName}
+                ,#{cityCode}
+                ,#{createUserNo}
+                ,#{createUserName}
+                )
+    </insert>
+</mapper>

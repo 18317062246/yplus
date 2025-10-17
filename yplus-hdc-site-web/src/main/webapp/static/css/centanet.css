@@ -1,0 +1,2305 @@
+@font-face {
+    font-family: 'iconfont';
+    src: url('../lib/Iconfont/iconfont.eot');
+    src: url('../lib/Iconfont/iconfont.eot?#iefix') format('embedded-opentype'), url('../lib/Iconfont/iconfont.woff') format('woff'), url('../lib/Iconfont/iconfont.ttf') format('truetype'), url('../lib/Iconfont/iconfont.svg#iconfont') format('svg');
+}
+
+.iconfont {
+    font-family: "iconfont" !important;
+    font-size: 27px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-stroke-width: 0.2px;
+    -moz-osx-font-smoothing: grayscale;
+    margin-right: 10px;
+    position: relative;
+    top: 15px;
+    left: 16px;
+}
+
+.bodyMain {
+    width: 1180px;
+    margin: auto;
+    padding: 0px;
+    background-color: #FAFAFA;
+    position: relative;
+    left: 9px
+}
+
+.logo {
+    height: 35px;
+    margin-left: -25px;
+}
+
+.roomMenu {
+    padding: 4px;
+    margin: 8px;
+    cursor: pointer;
+    color: #1F73F0;
+}
+
+.roomMenuGruop {
+    float: right;
+}
+
+.html_baseInfo {
+    display: none;
+}
+
+.layui-this {
+    background-color: #BC0000;
+}
+
+.c-top .layui-this {
+    background-color: #FAFAFA;
+}
+
+    .c-top .layui-this a {
+        color: black;
+    }
+
+.layui-nav-tree {
+    background-color: #E5E5E5;
+    height: 100%;
+}
+
+    .layui-nav-tree .layui-nav-item a {
+        color: #989898;
+        height: 84px;
+        font-size: 15px;
+    }
+
+.c-top {
+    position: fixed;
+    width: 1162px;
+    background: #FAFAFA;
+    min-width: 1000px;
+    z-index: 2;
+}
+
+.c-left {
+    height: 100%;
+    position: fixed;
+    top: 40px;
+    float: left;
+    width: 70px;
+    overflow: hidden;
+    z-index: 99;
+}
+
+.c-center {
+    background-color: #FAFAFA;
+    position: relative;
+    top: 40px;
+    width: 1180px;
+    height: 100%;
+    z-index: 0;
+    min-width: 1000px;
+}
+
+.c-right {
+    background-color: #FAFAFA;
+    float: right;
+    width: 1080px;
+    height: 95%;
+    overflow: auto;
+    text-align: center;
+}
+
+.container {
+    margin: auto;
+    width: 97%;
+    margin-top: 60px;
+    margin-right: 27px;
+}
+
+.menuButton {
+    width: 100%;
+    text-align: left;
+}
+
+.c-table td,
+.c-table th {
+    text-align: center;
+    height: 30px;
+}
+
+.c-table {
+    overflow: auto;
+}
+
+.layui-layer-title {
+    background-color: #EBEBEB !important;
+}
+
+.layui-form-label {
+    white-space: nowrap;
+}
+
+.btnGroup_opData {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.layui-form-item {
+    margin-bottom: 17px !important;
+}
+
+.AddDataHtml {
+    display: none;
+}
+
+.layui-btnCheck {
+    background-color: #C21A1A;
+    border: #C21A1A;
+    color: white;
+}
+
+
+.dz-item .layui-unselect, .dz-item .layui-input {
+    width: 120px;
+}
+
+.dz-item .layui-form-radio {
+    width: 50px;
+}
+
+.item-car {
+    display: none;
+}
+
+.fie_group {
+    text-align: left;
+    margin-bottom: 80px;
+    position: relative;
+}
+
+.btn_DelOneItem {
+    background-color: #A0A0A0;
+}
+
+.sub_dz {
+    margin-bottom: 10px;
+}
+
+.pladd {
+    position: absolute;
+    top: -23px;
+    right: -12px;
+}
+
+.sub_div {
+    width: 100%;
+    text-align: center;
+    display: block;
+}
+
+.dz-item {
+    width: 950px;
+    float: left;
+    text-align: left;
+}
+
+.menu-UserImg {
+    cursor: pointer;
+    margin-top: 3px;
+}
+
+.menu-UserMsg {
+    cursor: pointer;
+    width: 83px;
+}
+
+.menu-info {
+    white-space: nowrap;
+    color: white;
+    position: fixed;
+    top: 36px;
+    right: 10px;
+}
+
+    .menu-info span {
+        margin-left: 20px;
+    }
+
+.menu-username {
+    position: relative;
+    right: 10px;
+}
+
+.c-left .layui-nav .layui-nav-item a {
+    padding: 0px 6px;
+}
+
+@media screen and (max-width: 1160px) and (min-width:500px) {
+    .c-top .layui-nav .layui-nav-item a {
+        padding: 0px 6px;
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 1366px) and (min-width:1160px) {
+    .c-top .layui-nav .layui-nav-item a {
+        padding: 0 10px;
+    }
+}
+
+
+.c-top .layui-nav .layui-nav-item a {
+    padding: 0 9px !important;
+}
+
+
+.layui-field-box .layui-btn {
+    margin-top: 7px;
+    margin-left: 10px;
+}
+
+.searchSchool {
+    width: 320px;
+    float: right;
+}
+
+    .searchSchool input {
+        float: left;
+        margin-left: 10px;
+    }
+
+.txt-school {
+    width: 180px;
+}
+
+.selectTypt {
+    width: 120px;
+}
+
+.searchSchool .layui-form-select dl {
+    position: absolute;
+    left: 10px !important;
+    top: 40px !important;
+}
+/**/
+.selectTypt .layui-form-select .layui-edge {
+    margin-top: 13px !important;
+}
+
+.selectTypt .layui-form-selected .layui-edge {
+    margin-top: 6px !important;
+}
+
+.btn-SearchShcool {
+    background-color: #BC0000;
+    margin-left: 10px;
+    height: 28px;
+}
+
+.tb_addSchool {
+    width: 100%;
+    margin: auto;
+}
+
+    .tb_addSchool td {
+        width: 50%;
+        margin: auto;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .tb_addSchool .layui-form-item {
+        margin-bottom: 6px !important;
+    }
+
+.school-text {
+    min-height: 0px;
+    height: 58px;
+}
+
+.school-label {
+    height: 58px !important;
+    line-height: 40px !important;
+}
+
+.menu-usernum {
+    position: relative;
+    top: -34px;
+    right: -55px;
+    display: block;
+    height: 18px;
+    width: 18px;
+    background-color: aliceblue;
+    border-radius: 104px;
+    color: darkslategrey;
+    line-height: 19px;
+    padding-left: 3px;
+    box-shadow: 1px 1px 2px lightgray;
+}
+
+.dl_message li {
+    border-top: 1px solid #EFEFEF;
+    font-size: 16px;
+    padding: 6px;
+    margin-top: -1px;
+}
+
+.userCenterOp .layui-nav-more {
+    display: none;
+}
+
+.menu-UserImg,
+.menu-UserMsg {
+    height: 40px;
+}
+
+.userCenterOp a {
+    padding: 0 7px !important;
+}
+
+.dl_message {
+    position: absolute;
+    top: 40px;
+    width: 100px;
+    border: solid 1px #EFEFEF;
+    background: white;
+    box-shadow: 1px 1px 5px #e6e6e6;
+    display: none;
+}
+
+.dl_username {
+    top: 39px;
+    position: absolute;
+}
+
+.menu-UserMsg {
+    position: absolute !important;
+    right: 167px;
+}
+
+.menu-UserImg {
+    position: absolute !important;
+    right: 67px;
+    top: -1px;
+}
+
+.user_msg {
+    width: 100px;
+    position: absolute;
+    top: 3px;
+    height: 40px;
+    right: 120px;
+    cursor: pointer;
+}
+
+    .user_msg i {
+        color: white;
+        margin-left: 34px;
+    }
+
+.user_info {
+    position: absolute;
+    top: 2px;
+    right: 15px;
+    color: white;
+    height: 40px;
+    line-height: 38px;
+}
+
+.userCenterOp {
+    width: 200px;
+    height: 40px;
+    position: absolute;
+    right: 15px;
+    top: 0px;
+    cursor: pointer;
+}
+
+.user_info i {
+    color: white;
+}
+
+#page, #page1 {
+    padding-bottom: 30px;
+    text-align: center;
+}
+
+.icon-must {
+    color: red;
+    margin-right: -7px;
+    font-family: SimSun;
+    position: relative;
+    left: -12px;
+}
+
+.searchRegion {
+    width: 286px;
+    float: right;
+}
+
+    .searchRegion input {
+        float: left;
+        margin-left: 10px;
+    }
+
+.searchBuilding {
+    width: 286px;
+    float: right;
+}
+
+    .searchBuilding input {
+        float: left;
+        margin-left: 10px;
+    }
+
+.RefreshMenu {
+    color: #C21A1A;
+    margin-left: 20px;
+    position: relative;
+    top: 7px;
+    cursor: pointer;
+    left: 6px;
+    font-size: 26px;
+}
+
+.grayBorder {
+    border: 1px solid #e6e6e6 !important;
+}
+
+.getLat {
+    float: right;
+    position: absolute;
+    top: 139px;
+    right: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.getLatDis {
+    float: right;
+    position: absolute;
+    top: 183px;
+    right: 29px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.getLatStore {
+    float: right;
+    position: absolute;
+    top: 133px;
+    right: 6px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.AddData {
+    background-color: #BC0000;
+}
+
+.layui-layer-content {
+    /*overflow: hidden !important;*/
+}
+
+.searchMetro {
+    width: 285px;
+    float: right;
+}
+
+    .searchMetro input {
+        float: left;
+        margin-left: 10px;
+    }
+
+.c-baseinfo {
+    text-align: left;
+    margin-bottom: 50px;
+    width: 960px;
+    margin-left: 12px;
+    /* margin: auto;*/
+    /*margin-top: 36px;*/
+}
+
+    .c-baseinfo .layui-field-box {
+        padding: 0px 0px;
+        padding-bottom: 8px;
+    }
+
+    .c-baseinfo legend {
+        font-size: 17px;
+    }
+
+    .c-baseinfo .layui-btn {
+        height: 30px !important;
+        line-height: 30px !important;
+        background-color: transparent;
+    }
+
+    .c-baseinfo .layui-elem-field {
+        margin-top: 35px !important;
+    }
+
+.editfx {
+    color: #1F73F0;
+    text-decoration: underline;
+    border: 0px;
+    display: block;
+    padding: 3px;
+    margin: 0px;
+    float: left;
+    padding-right: 12px;
+    cursor: pointer;
+}
+
+    .editfx:hover {
+        color: #BC0000;
+    }
+
+.nowarp {
+    white-space: nowrap;
+}
+
+.base-item .layui-form-item {
+    clear: none !important;
+    width: 43%;
+    float: left;
+    margin-left: 10px;
+}
+
+.base-item .item-operate {
+    padding: 0px 0px !important;
+    background-color: #A0A0A0 !important;
+    margin-left: 10px;
+    height: 31px;
+    width: 36px;
+    margin-bottom: 27px;
+}
+
+
+.addText .item-operate {
+    padding: 0px 0px !important;
+    background-color: #A0A0A0 !important;
+    margin-left: -12px;
+    height: 30px;
+    width: 30px;
+    margin-bottom: 23px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    float: left;
+    margin-right: 12px;
+}
+
+.base-item .btnGroup_opData {
+    position: relative;
+    float: right;
+    /* bottom: 10px; */
+    top: 0px;
+    right: 8px;
+    padding-bottom: 36px;
+    margin-bottom: 4px;
+    margin-top: 23px;
+}
+
+.addText input {
+    display: block;
+    width: 140px;
+    padding-left: 10px;
+    float: left;
+    /* margin: 2px; */
+    margin-right: 8px;
+    margin-bottom: 5px;
+}
+
+.addImage {
+    height: 100px;
+    width: 100px;
+    border: dashed 2px #757575;
+    text-align: center;
+    cursor: pointer;
+    float: left;
+}
+
+.SchoolImg {
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    position: relative;
+    left: -10px;
+    /*top:-8px\9;
+    top:-7px\0;*/
+}
+
+.UpSchoolImg {
+    height: 120px;
+    width: 120px;
+    position: relative;
+    left: -120px;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.clearImg {
+    position: relative;
+    top: -114px;
+    right: -87px;
+    background: #757575;
+    height: 23px;
+    width: 23px;
+    border-radius: 100px;
+    border: solid 2px white;
+    box-shadow: 0px 0px 5px #A9A9A9;
+    line-height: 23px;
+    color: white;
+    z-index: 999999;
+    display: none;
+}
+
+.school_btn {
+    position: absolute;
+    position: relative;
+    float: right;
+    margin-bottom: -66px;
+    top: -53px;
+    bottom: 0px;
+}
+
+.btn_lpSearch,
+.btn_lpReset,
+.btn_red {
+    background-color: #C21A1A;
+    display: inline-block;
+    height: 30px;
+    line-height: 30px;
+    padding: 0 11px;
+    color: #fff;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 14px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-top: 0px;
+    margin-left: 0px;
+}
+
+.btn_red {
+    margin-left: 16px;
+}
+
+.btn_lpReset {
+    background-color: #A9A9A9;
+    margin-left: 10px;
+}
+
+.layui-form {
+    /*overflow: auto;*/
+}
+
+.c-table td,
+.c-table th {
+    white-space: nowrap;
+}
+
+.layui-layer-content .layui-form,
+.layui-elem-field .layui-form {
+    overflow: visible;
+}
+
+.MoveData {
+    float: right;
+    background-color: #bc0000;
+}
+
+.f_r_red {
+    float: right;
+    background-color: #bc0000;
+}
+
+.AddData,
+.EditData {
+    float: left;
+    margin-bottom: 10px;
+}
+
+.insertData {
+    border: solid 2px red;
+    width: 120px;
+    height: 35px;
+    float: left;
+    position: relative;
+    left: -126px;
+    top: -18px;
+    cursor: pointer;
+    filter: alpha(opacity:0);
+    opacity: 0;
+    font-size: 0px;
+    margin-bottom: 10px;
+}
+
+.icon-bulid {
+    width: 50px;
+}
+
+.title-build {
+    font-family: "Microsoft YaHei";
+    font-size: 25px;
+    margin-left: 10px;
+    position: relative;
+    top: 5px;
+}
+
+.title-small {
+    font-size: 15px;
+}
+
+.form-addLP .layui-form-checkbox {
+    height: 36px;
+    line-height: 33px;
+}
+
+.mini-titile {
+    display: block;
+    padding-bottom: 4px;
+    font-size: 12px;
+    padding-top: 11px;
+    color: gray;
+    float: left;
+    position: relative;
+    top: -3px;
+}
+
+.form-addLP .item-operate {
+    padding: 0px 0px !important;
+    background-color: #BC0000 !important;
+    margin-left: -2px;
+    height: 30px;
+    width: 36px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    float: left;
+    margin-top: 0px;
+}
+
+.form-addDz .item-operate, .tb_pladddz .item-operate, .tb_addSchool .item-operate {
+    padding: 0px 0px !important;
+    background-color: #BC0000 !important;
+    margin-left: -2px;
+    height: 30px;
+    width: 36px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    float: left;
+    margin-top: 0px;
+}
+
+.building_shcool {
+    width: 270px;
+    height: 35px;
+    margin-bottom: 10px !important;
+}
+
+.lp-add {
+    float: left;
+    width: 169px;
+}
+
+.form-addLP .layui-input,
+.layui-textarea {
+    width: 110px;
+    float: left;
+}
+
+.form-addLP .layui-form-checkbox {
+    margin-top: 6px;
+}
+
+.sub_group {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .sub_group .btn_lpSearch {
+        width: 90px;
+        margin-left: 15px;
+    }
+
+.metro_group .layui-input {
+    width: 110px;
+}
+
+
+
+
+.metro_group .item-addmetro,
+.metro_group .item-delmetro {
+    padding: 0px 0px !important;
+    background-color: #BC0000 !important;
+    margin-left: -36px;
+    height: 30px;
+    width: 36px;
+    margin: 0px;
+    float: left;
+    position: absolute;
+    bottom: 0px;
+    left: 145px;
+    top: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-left-radius: 0px;
+}
+
+.metro_group {
+    float: left;
+    margin-right: 80px;
+}
+
+.metro_box {
+    width: 100%;
+}
+
+.form-addLP .layui-field-title {
+    margin: 38px 0 9px;
+    border: none;
+    border-top: 1px solid #e2e2e2;
+}
+
+.GetXy, .a_lc {
+    /*text-decoration: underline;*/
+    color: royalblue;
+}
+
+.a_lc {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.con_table table tr th, .con_table table tr td {
+    text-align: left;
+}
+
+
+.layui-tab-title li {
+    width: 32.3%;
+}
+
+.layui-tab-bar {
+    display: none;
+}
+
+.up_item {
+    display: inline-block;
+    width: 250px;
+    height: 380px;
+    text-align: center;
+    margin: 10px;
+    border-radius: 3px;
+    border: 1px #CDCDCD solid;
+    box-shadow: 0px 0px 10px #CDCDCD;
+    position: relative;
+}
+
+.img_items,
+.up_shadow {
+    width: 100%;
+    max-height: 150px;
+    position: relative;
+    cursor: pointer;
+}
+
+    .up_shadow:hover {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+
+        .up_shadow:hover .setCover {
+            display: inline-block;
+            z-index: 10000;
+        }
+
+.up_shadow {
+    background-color: rgba(0, 0, 0, 0);
+    z-index: 9;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    cursor: pointer;
+}
+
+.showImgBox {
+    position: relative;
+}
+
+.shadebox {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+    z-index: 9;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    cursor: pointer;
+}
+
+.xiaoqu_info {
+    padding: 10px;
+}
+
+.up_textarea, .look_textarea {
+    width: 208px;
+    margin-top: 11px !important;
+    border: 1px solid #e6e6e6;
+    background-color: #fff;
+    border-radius: 2px;
+    line-height: 20px;
+    position: relative;
+    padding: 6px 10px;
+    resize: vertical;
+    height: 72px;
+    margin-bottom: 5px;
+}
+
+.clearUp {
+    position: absolute;
+    top: -11px;
+    right: -8px;
+    background: #A9A9A9;
+    height: 23px;
+    width: 23px;
+    border-radius: 100px;
+    border: solid 2px white;
+    box-shadow: 0px 0px 5px #A9A9A9;
+    line-height: 23px;
+    color: white;
+    z-index: 999999;
+    opacity: 0.9;
+    cursor: pointer;
+    display: none;
+}
+
+.setCover {
+    margin-top: 56px;
+    box-shadow: 0px 0px 10px lightslategray;
+    display: none;
+    z-index: 10000;
+}
+
+.up_cover {
+    height: 50px;
+    width: 50px;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    display: none;
+}
+
+.btn_upOp {
+    width: 372px;
+    text-align: left;
+    position: relative;
+    /* margin: auto; */
+    overflow: hidden;
+}
+
+.up_width .btn_upOp {
+    width: 166px;
+    margin: auto
+}
+
+.btn_upOp .btn_red {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.btn_goup {
+    position: absolute;
+    bottom: 7px;
+    left: 80px;
+    width: 101px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 0px;
+    opacity: 0;
+    filter: alpha(opacity=0);
+}
+
+.up_iteminput {
+    width: 153px;
+    float: left;
+}
+
+.up_itemselect {
+    width: 75px;
+    float: left;
+}
+
+.up-3 .up_itemselect, .look-3 .up_itemselect {
+    width: 106px;
+    float: left;
+    margin-left: 7px;
+    margin-top: 5px;
+}
+
+
+.LookDetails {
+    /*text-decoration: underline;*/
+    color: royalblue;
+    cursor: pointer;
+}
+.zhaoshengDetails {
+    /*text-decoration: underline;*/
+    color: royalblue;
+    cursor: pointer;
+}
+
+.ClearResultUrl {
+    /*text-decoration: underline;*/
+    color: royalblue;
+    cursor: pointer;
+}
+
+.table-detail {
+    width: 90%;
+    margin: auto;
+    margin-top: 5px;
+}
+
+    .table-detail td:nth-child(1), .table-detail th {
+        text-align: right;
+    }
+
+.closeLayer {
+    background-color: #BC0000;
+    color: white;
+    margin-top: 15px;
+    margin-left: 48%;
+}
+
+.detail_img {
+    width: 90px;
+    border: solid 1px lightgray;
+    border-radius: 4px;
+}
+
+.layui-layer-content .layui-textarea {
+    width: 100%;
+}
+
+
+.LookDetailHtml {
+    display: none;
+}
+
+.look-1 .up_item, .look-2 .up_item, .look-3 .up_item {
+    height: 280px;
+}
+
+.look-1 .look_textarea, .look-2 .look_textarea, .look-3 .look_textarea {
+    height: 48px;
+}
+
+.look_shadow {
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0,0,0,.5);
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 99999999;
+    text-align: center;
+    display: none;
+}
+
+.look_bigImg {
+    max-width: 800px;
+    max-height: 580px;
+    vertical-align: middle;
+    border-radius: 5px;
+    box-shadow: 0px 0px 29px #272727;
+}
+
+
+.look-3 .up_itemselect {
+    margin-top: 5px;
+}
+
+.lp_baseinfo tr td:nth-child(2n-1) {
+    background: #F0F0F0;
+    text-align: right;
+    width: 85px;
+}
+
+.quote-mini {
+    margin-bottom: 4px;
+    padding: 7px;
+    border-left: 5px solid #CB0000;
+    border-radius: 0 2px 2px 0;
+    background-color: #f2f2f2;
+}
+
+.dz_mini_table {
+    position: relative;
+}
+
+    .dz_mini_table td, .dz_mini_table th {
+        text-align: center;
+    }
+
+.menuButton {
+    position: relative;
+}
+
+.plunlock {
+    display: none;
+    width: 84px;
+    overflow: hidden;
+    position: absolute;
+    background-color: white;
+    padding: 3px;
+    text-align: center;
+    left: 290px;
+    top: 39px;
+    border: solid 1px #A9A9A9;
+    box-shadow: 0px 0px 8px #A9A9A9;
+    transition: 2s;
+}
+
+.menuButton span {
+    float: left;
+}
+
+.btn-unlock, .btn-lock {
+    height: 30px;
+    line-height: 30px;
+    margin-bottom: 10px;
+    position: relative;
+    left: 6px;
+}
+
+.ComData {
+    margin-bottom: 12px;
+}
+
+.pllock {
+    display: none;
+    width: 84px;
+    overflow: hidden;
+    position: absolute;
+    background-color: white;
+    padding: 3px;
+    text-align: center;
+    left: 384px;
+    top: 39px;
+    border: solid 1px #A9A9A9;
+    box-shadow: 0px 0px 8px #A9A9A9;
+    transition: width 2s;
+}
+
+.plunlock input {
+    margin: auto;
+}
+
+.lock-item {
+    margin-left: 3px;
+    margin-top: 1px;
+}
+
+.DelSchool {
+    margin-bottom: 10px;
+}
+
+.layui-tab-title {
+    margin-top: -10px;
+}
+
+.AddHtml, .EditHtml, .ComHtml, .MoveHtml {
+    display: none;
+}
+
+.UnlockRoom {
+    margin-bottom: 10px;
+}
+
+.room1, .room2, .ChangeRoom {
+    text-align: center;
+    margin: auto;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.ChangeRoom {
+    cursor: pointer;
+    height: 28px;
+    position: relative;
+    top: 4px;
+}
+
+.MoveRoom, .UnlockRoom, .LockRoom, .ComRoom {
+    color: #A0A0A0;
+}
+
+.RoomNum {
+    cursor: pointer;
+    color: royalblue;
+    /*text-decoration: underline;*/
+}
+
+.pladd_input {
+    width: 100px;
+    float: left;
+}
+
+.tb_pladddz {
+    margin-top: 10px;
+}
+
+.baseandimg li {
+    width: 130px;
+}
+
+.baseandimg .layui-this {
+    background-color: #C83131 !important;
+    color: white;
+}
+
+.imgFrame {
+    width: 100%;
+    height: 370px;
+}
+
+.c_scroll {
+    overflow: auto;
+}
+
+.editFrame {
+    width: 100%;
+    height: 400px;
+    overflow: auto;
+    border: solid 1px #D6D6D6;
+    background-color: white;
+}
+
+.upFrame {
+    width: 100%;
+    height: 1700px;
+}
+
+.up_width {
+    width: 100%;
+    text-align: center;
+    height: 50px;
+}
+
+.searchHouses {
+    float: left;
+    margin-left: 10px;
+    margin-top: 8px;
+}
+
+.insertClearData {
+    height: 40px;
+    width: 120px;
+    position: absolute;
+    top: 6px;
+    margin-left: 7px;
+    cursor: pointer;
+    font-size: 0px;
+    z-index: 99;
+    filter: alpha(opacity:0);
+    opacity: 0;
+}
+
+.clear_title {
+    font-size: 18px;
+    position: relative;
+    top: 4px;
+}
+
+.RefreshResult {
+    float: right;
+    margin-bottom: 18px;
+    cursor: pointer;
+    position: relative;
+    top: -6px;
+    font-size: 18px;
+}
+
+.clear_title span {
+    color: gray;
+    margin-right: 18px;
+}
+
+.Recover {
+    margin-bottom: 12px;
+}
+
+.houseSum {
+    float: right;
+    color: gray;
+    font-size: 18px;
+    position: relative;
+    top: -20px;
+    left: -10px;
+}
+
+.contract {
+    margin-bottom: 12px;
+}
+
+.look_red {
+    color: white;
+    background-color: #D01C1C;
+    font-size: 18px;
+    padding: 5px;
+    border-radius: 50px;
+    margin-left: 8px;
+    cursor: pointer;
+    box-shadow: 2px 2px 7px #a0a0a0;
+}
+
+.look_gray {
+    color: white;
+    background-color: #DBDBDB;
+    font-size: 15px;
+    padding: 5px;
+    border-radius: 50px;
+    margin-left: 8px;
+    cursor: pointer;
+    box-shadow: 2px 2px 7px #a0a0a0;
+}
+
+.hxType_group {
+    width: 100%;
+    height: 50px;
+    padding-top: 15px;
+}
+
+.Searchhx {
+    margin-left: 21px;
+    position: relative;
+    top: -14px;
+}
+
+.img_hxitems {
+    width: 100%;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+}
+
+.hx_Describe {
+    display: block;
+    font-size: 16px;
+    margin-top: 12px;
+    color: gray;
+}
+
+.p_top_left {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+.p_top_right {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.p_bottom_left {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+
+.p_bottom_right {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}
+
+
+
+.hx_items {
+    float: left;
+    width: 250px;
+    height: 286px;
+    text-align: center;
+    margin: 10px;
+    border-radius: 3px;
+    border: 1px #CDCDCD solid;
+    box-shadow: 0px 0px 10px #CDCDCD;
+    position: relative;
+}
+
+.hx_op {
+    width: 100%;
+    height: 50px;
+    text-align: center;
+    float: left;
+    margin-top: 10px;
+}
+
+.hxImg_item {
+    width: 400px;
+    height: 260px;
+    overflow: hidden;
+    border: solid 1px lightgray;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px lightgray;
+    margin: 5px;
+    margin-left: 16px;
+    float: left;
+}
+
+    .hxImg_item img {
+        height: 100%;
+        width: 100%;
+    }
+
+.hxHtml {
+    display: none;
+}
+
+.StoreTd td, .StoreTd th {
+    text-align: left;
+}
+
+    .StoreTd td:nth-child(6), .StoreTd th:nth-child(6), .StoreTd td:nth-child(7), .StoreTd th:nth-child(7) {
+        text-align: center;
+    }
+
+.DropList {
+    width: 242px;
+    height: 168px;
+    border: solid 1px lightgray;
+    position: absolute;
+    margin-top: 4px;
+    background-color: white;
+    box-shadow: 2px 2px 10px lightgray;
+    overflow: auto;
+    z-index: 99;
+    display: none;
+}
+
+    .DropList ul li {
+        font-family: "Microsoft YaHei";
+        font-size: 16px;
+        padding: 7px 5px 2px 12px;
+        border-bottom: solid 1px lightgray;
+        color: gray;
+        cursor: pointer;
+        line-height: 26px;
+    }
+
+
+.layui-layer-etips .layui-layer-etips-content {
+    position: relative;
+    line-height: 22px;
+    min-width: 12px;
+    padding: 5px 10px;
+    font-size: 12px;
+    _float: left;
+    border-radius: 2px;
+    box-shadow: 1px 1px 3px rgba(0,0,0,.2);
+    background-color: #000;
+    color: #fff;
+}
+
+.layui-layer-page .layui-layer-content {
+    position: relative;
+    overflow: auto;
+}
+
+.layui-nav-tree .layui-this a {
+    color: #FF8C00;
+}
+
+.ui-menu-item {
+    min-width: 150px;
+    width: auto;
+    height: 30px;
+    line-height: 24px;
+    font-size: 14px;
+    font-family: "Microsoft YaHei";
+    border-top: #EBEBEB solid 1PX;
+}
+
+.ui-widget.ui-widget-content {
+    height: auto;
+    max-height: 400px;
+    border: 1px solid #c5c5c5 !important;
+    border-radius: 4px !important;
+    margin-top: 0px;
+    box-shadow: 1px 1px 10px #CBCBCB;
+}
+
+.itemSort {
+    width: 219px;
+    height: 40px;
+    float: left;
+    margin-left: 7px;
+    margin-top: 13px;
+}
+
+.spinner {
+    width: 150px;
+    text-align: center;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    margin-left: -75px;
+    margin-top: -35px;
+    background: white;
+    border-radius: 6px;
+    padding: 10px;
+    border: solid 1px lightgray;
+    box-shadow: 2px 2px 6px #C9C9C9;
+    z-index: 9999999999;
+}
+
+.uping {
+    display: block;
+}
+
+.spinner > div {
+    width: 25px;
+    height: 25px;
+    background-color: #FF4D4D;
+    border-radius: 100%;
+    display: inline-block;
+    -webkit-animation: bouncedelay 1.4s infinite ease-in-out;
+    animation: bouncedelay 1.4s infinite ease-in-out;
+    /* Prevent first frame from flickering when animation starts */
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+}
+
+.spinner .bounce1 {
+    -webkit-animation-delay: -0.32s;
+    animation-delay: -0.32s;
+}
+
+.spinner .bounce2 {
+    -webkit-animation-delay: -0.16s;
+    animation-delay: -0.16s;
+}
+
+@-webkit-keyframes bouncedelay {
+    0%, 80%, 100% {
+        -webkit-transform: scale(0.0);
+    }
+
+    40% {
+        -webkit-transform: scale(1.0);
+    }
+}
+
+@keyframes bouncedelay {
+    0%, 80%, 100% {
+        transform: scale(0.0);
+        -webkit-transform: scale(0.0);
+    }
+
+    40% {
+        transform: scale(1.0);
+        -webkit-transform: scale(1.0);
+    }
+}
+
+.bounce3 {
+    position: relative;
+    left: 5px;
+}
+
+.c-top .layui-nav-item a {
+    margin-left: 3px;
+    margin-right: 3px;
+}
+
+.dl_username {
+    position: absolute;
+    top: 40px;
+    width: 90px;
+    border: solid 1px #EFEFEF;
+    background: white;
+    box-shadow: 1px 1px 5px #e6e6e6;
+    display: none;
+    line-height: 25px;
+}
+
+    .dl_username li {
+        border-top: 1px solid #EFEFEF;
+        font-size: 16px;
+        padding: 6px;
+        margin-top: -1px;
+    }
+
+.num_schoolts {
+    float: right;
+    /*position: relative;*/
+    top: -87px;
+    right: 4px;
+    color: gray;
+    background-color: white;
+    font-size: 13px;
+}
+
+textarea {
+    resize: none !important;
+    line-height: 20px !important;
+}
+
+.fx_num {
+    width: 77px;
+    float: left;
+}
+
+.hx_unit {
+    float: left;
+    padding: 8px;
+}
+
+.num_schooljj {
+    float: right;
+    /*position: absolute;*/
+    top: 413px;
+    right: 66px;
+    color: gray;
+    background-color: white;
+    font-size: 13px;
+}
+
+.num_schoolzc {
+    float: right;
+    /*position: absolute;*/
+    top: 413px;
+    right: 66px;
+    color: gray;
+    background-color: white;
+    font-size: 13px;
+}
+.num_schooltszc {
+    float: right;
+    /*position: absolute;*/
+    top: 413px;
+    right: 66px;
+    color: gray;
+    background-color: white;
+    font-size: 13px;
+}
+.num_schoolzc {
+    float: right;
+    /*position: absolute;*/
+    top: 413px;
+    right: 66px;
+    color: gray;
+    background-color: white;
+    font-size: 13px;
+}
+.num_schooltszc {
+    float: right;
+    /*position: absolute;*/
+    top: 413px;
+    right: 66px;
+    color: gray;
+    background-color: white;
+    font-size: 13px;
+}
+.num_schooldz {
+    float: right;
+    /*position: absolute;*/
+    top: 273px;
+    right: 67px;
+    color: gray;
+    background-color: white;
+    font-size: 13px;
+}
+
+.num_storejj {
+    float: right;
+    /*position: absolute;*/
+    bottom: 173px;
+    right: 80px;
+    color: gray;
+    background-color: white;
+}
+
+.num_storery {
+    float: right;
+    /*position: absolute;*/
+    bottom: 108px;
+    right: 75px;
+    color: gray;
+    background-color: white;
+}
+
+.num_Remark {
+    float: right;
+    position: relative;
+    right: 112px;
+    top: 57px;
+    color: gray;
+    background-color: white;
+}
+
+/*.layui-layer-tips {
+    margin-left: 160px;
+    position: absolute;
+    top: 354px;
+}*/
+
+.ShadowBg {
+    width: 100%;
+    height: 100%;
+    background: black;
+    position: fixed;
+    top: 0px;
+    opacity: .2;
+    filter: alpha(opacity:.2);
+    z-index: 9999999999;
+}
+
+
+.container .layui-tab-content {
+    width: 1090px !important;
+}
+
+.HouseTypeGroup .layui-form-label {
+    width: 86px;
+}
+
+.HouseTypeGroup .layui-input-block {
+    margin-left: 86px;
+}
+
+.RefreshSpan {
+    white-space: nowrap;
+    line-height: 12px;
+    position: relative;
+    top: 5px;
+    text-decoration: underline;
+    font-size: 16px;
+    left: -24px;
+    color: #c21a1a;
+}
+
+.html_SelectField, .html_HouseType {
+    display: none;
+}
+
+select {
+    display: inline-block;
+    width: 100%;
+    height: 30px;
+    border: #E6E6E6 solid 1px;
+    padding: 4px 0;
+}
+
+.ui-widget.ui-widget-content {
+    z-index: 99999999;
+}
+
+.btn-UpImg .webuploader-pick, .btn-UpImg label {
+    border: solid 2px black;
+    position: relative;
+    left: -130px;
+    height: 100px;
+    width: 100px;
+    opacity: 0;
+    filter: alpha(opacity=0);
+}
+
+.look-3 .up_item {
+    height: 380px !important;
+}
+
+.logTable td, .logTable th {
+    white-space: normal;
+    word-wrap: break-word;
+    min-width: 86px;
+}
+
+/*.webuploader-pick,.filePicker input{
+    height:40px !important;
+    width:122px !Important;
+}*/
+
+iframe {
+    border: 0px;
+}
+
+#lp_table td {
+    white-space: normal;
+    min-width: 10px;
+}
+
+.ui-widget {
+    overflow-y: auto;
+    height: 400px;
+    overflow-x: hidden;
+}
+
+.CloseBigImg {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+}
+
+.menuName {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.userHead {
+    font-size: 29px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-stroke-width: 0.2px;
+    -moz-osx-font-smoothing: grayscale;
+    margin-right: 10px;
+    position: relative;
+    top: 1px;
+    left: 0px;
+}
+
+.TypeTitle {
+    width: 100%;
+    display: inline-block;
+    margin-left: 10px;
+    margin-top: 13px;
+    font-size: 18px;
+    color: #FD8000;
+    position: relative;
+    margin-bottom: 11px;
+}
+
+.lpaddcon select {
+    width: 110px;
+}
+
+.lpaddcon .layui-form-select dl {
+    min-width: 110px;
+}
+
+.lpaddcon .layui-anim {
+    margin-left: 60px;
+    width: 110px;
+    min-width: 110px;
+}
+
+.lpaddcon .layui-form-select .layui-edge {
+    position: absolute;
+    right: 68px;
+    top: 16px;
+    cursor: pointer;
+    border-width: 6px;
+    border-top-color: #c2c2c2;
+    border-top-style: solid;
+    transition: all .3s;
+    -webkit-transition: all .3s;
+}
+
+.lp-must {
+    color: red;
+    margin-right: -7px;
+    font-family: SimSun;
+    position: relative;
+    left: -12px;
+}
+
+.mini-dw {
+    font-size: 11px;
+    color: gray;
+    position: relative;
+    left: 3px;
+    top: 7px;
+}
+
+.dz-dw {
+    font-size: 11px;
+    color: gray;
+    margin-left: 8px;
+    line-height: 32px;
+}
+
+.lpverify .layui-input, .layui-textarea {
+    width: 346px;
+    float: left;
+}
+
+.lpverify .layui-form-select dl {
+    width: 346px;
+}
+
+.lpverify .layui-form-select .layui-edge {
+    right: 69px;
+}
+
+.lpaddcon .metro_group .layui-form-select .layui-edge {
+    right: 25px;
+}
+
+.metro_group .layui-anim {
+    margin-left: 36px;
+}
+
+.DistrictList {
+    margin-top: -15px;
+}
+
+.CleanToolsTop {
+    margin-top: -16px;
+}
+
+.itload {
+    border: 0px;
+    display: block;
+    padding: 3px;
+    margin: 0px;
+    float: left;
+    padding-right: 12px;
+}
+
+.Enumdiv {
+    overflow: hidden;
+    border: solid 1px #e2e2e2;
+    width: 950px;
+    position: relative;
+    margin-left: 70px;
+    margin-bottom: 10px;
+    padding: 7px;
+    background: white;
+    min-height: 26px;
+}
+
+    .Enumdiv:hover {
+        background-color: #efefef;
+    }
+
+.EnumItem {
+    width: 780px;
+}
+
+.btnOpBaseInfo {
+    cursor: pointer;
+}
+
+.pageCount {
+    margin-top: 1px !important;
+}
+
+.acGroup {
+    float: right;
+    right: 9px;
+    margin-top: -14px;
+    position: absolute;
+    top: 50%;
+}
+
+.xzzd {
+    float: left;
+}
+
+.Basegroup {
+    position: relative;
+}
+
+.baseName {
+    float: left;
+    width: 70px;
+    text-align: right;
+    margin-right: 11px;
+    margin-top: -9px;
+    position: absolute;
+    top: 50%;
+    left: -17px;
+    color: #a0a0a0;
+}
+
+.btn-bgcolor-red {
+    background-color: #C21A1A;
+}
+
+.btn-bgcolor-gray {
+    background-color: #A0A0A0;
+}
+
+.opt-font-color-blue {
+    color: #1F73F0;
+}
+
+.opt-font-color-gray {
+    color: #A0A0A0;
+}
+
+.layui-table thead tr:hover {
+    background-color: #FCF4DF;
+}
+
+.locktext {
+    float: none !important;
+    position: relative;
+    top: 3px;
+}
+
+.dz-item .layui-form-select {
+    width: 180px !important;
+}
+
+.dz-item dl {
+    width: 120px !important;
+    /*overflow: hidden;*/
+    min-width: 50px;
+    margin-left: 58px;
+}
+
+.dz-opbtn {
+    float: right;
+    margin-top: -11px;
+    margin-right: -16px;
+    height: 400px;
+    width: 72px;
+    background-color: transparent;
+    color: gray;
+    line-height: 400px;
+    font-size: 40px;
+    border: solid 1px #e2e2e2;
+    cursor: pointer;
+}
+
+.buildingTypeSelt {
+    text-align: left;
+    margin-top: -6px;
+    padding-bottom: 7px;
+}
+
+.grayBorder {
+    height: 28px;
+    overflow: hidden;
+    min-height: 28px;
+}
+
+.up-1, .up-2, .up-3 {
+    overflow: hidden;
+}
+
+.upTitleType {
+    float: left;
+    font-size: 17px;
+    line-height: 34px;
+    font-weight: 500;
+}
+
+
+.btn_svOp {
+    display: block;
+    margin: 0px 0px 0px 88px !important;
+    width: 54px;
+}
+
+.rdoimgGroup {
+    position: relative;
+    left: 18px;
+    padding: 0px;
+    margin: -10px 0px -10px 0px;
+    width: 380px;
+}
+
+#estateBaseEdit {
+    margin-left: 20px
+}
+
+.restatealias input {
+    width: 135px !important;
+}
+
+.restatealias .layui-inline {
+    width: 230px !important;
+}
+
+.building-op-edit, .op-edit-room {
+    margin-top: 2px !important;
+}
+
+.item-car {
+    height: 94px;
+    position: relative;
+    top: 6px !important;
+    left: 12px !important;
+    display: none;
+    text-align: left;
+}
+
+.acGroup .btnOpBaseInfo {
+    height: 28px !important;
+    line-height: 28px !important;
+    background-color: transparent;
+}
+
+.btn_disabled {
+    background: #EBEBEB;
+    cursor: no-drop;
+}
+
+.tb_com td {
+    margin: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+    width: 30px;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.UpErrorTb th, .UpErrorTb td {
+    text-align: center
+}
+
+.imgCount {
+    display: block;
+    position: absolute;
+    top: 124px;
+    z-index: 99;
+    background: rgba(0,0,0,0.3);
+    padding: 5px;
+    color: rgb(225,225,225);
+    right: 0px;
+}
+
+.roommenu {
+    padding: 4px;
+    margin: 8px
+}
+
+.nopic {
+    margin-left: 398px;
+    height: 155px;
+    margin-top: 72px;
+}
+
+.DelRoom {
+    cursor: pointer;
+}
+
+.hxType_group label.layui-form-label {
+    line-height: 13px;
+}
+
+.table-detail td, .table-detail th {
+    padding: 4px 4px !important
+}
+
+.searchRegion dl {
+    margin-left: 10px;
+}
+
+.searchSchool dl {
+    margin-top: -10px;
+}
+
+.ctx-fixed .iconfont {
+    position: relative;
+    top: 0px;
+}
+
+td.room_td_val > .ctx-fixed {
+    position: relative;
+    top: 0px !important;
+}
+
+.op-del, .op-rec, .op-edit {
+    font-family: 'Microsoft YaHei' !important;
+    color: black !important
+}
+
+.c-right {
+    width: 1100px !important;
+}
+
+.ui-menu-item {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cp_box_item {
+    padding: 0 10px;
+    line-height: 30px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cp_box_item {
+    padding: 5px 20px 5px 20px;
+    cursor: default;
+    border-bottom: solid 1px #EFEFEF;
+}
+
+    .cp_box_item span {
+        margin: auto 10px;
+    }
+
+    .cp_box_item .chkSItemClose {
+        cursor: pointer;
+        position: absolute;
+        right: 5px;
+        line-height: 32px;
+        margin: auto;
+        color: red;
+    }
+
+.CrossPage_Box {
+    position: absolute;
+    left: -16px;
+    border: 1px solid rgb(239, 239, 239);
+    box-shadow: lightgray 1px 1px 11px;
+    max-height: 300px;
+    overflow: auto;
+    width: 131px;
+    background-color: white;
+}
+
+.CrossPage_Icon_State {
+    cursor: pointer
+}
+
+.cp_box_item:hover {
+    background-color: #EFEFEF;
+}
+
+.cbt_h_page {
+    color: #333 !important;
+}
+
+.cbt_s_page a {
+    color: #1F73F0
+}
+
+.EstatePhoto .up_group .up_item .up_shadow {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+.lprule .layui-input, .layui-textarea {
+    width: 356px;
+    float: left;
+}
+
+.lprule .layui-form-select dl {
+    width: 356px !important;
+}
+
+.lprule .layui-form-select .layui-edge {
+    right: 59px;
+    top: 16px;
+}
+
+.lprule .layui-form-select {
+    position: relative !important;
+}
+
+.lprule .layui-form-select {
+    width: 465px !important
+}
+
+.tb_pladddz .layui-form-select dl {
+    width: 120px;
+}

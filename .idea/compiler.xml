@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="yplus-hdc-dubboapiservice" />
+        <module name="yplus-hdc-service" />
+        <module name="yplus-hdc-site-web" />
+        <module name="yplus-hdc-entity" />
+        <module name="yplus-hdc-dubboservice" />
+        <module name="yplus-hdc-common" />
+        <module name="yplus-hdc-sqlserver" />
+        <module name="yplus-hdc-test" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="yplus-hdc-dubboservice" options="-parameters" />
+      <module name="yplus-hdc-entity" options="-parameters" />
+      <module name="yplus-hdc-service" options="-parameters" />
+      <module name="yplus-hdc-site-web" options="-parameters" />
+      <module name="yplus-hdc-sqlserver" options="-parameters" />
+      <module name="yplus-hdc-test" options="-parameters" />
+    </option>
+  </component>
+</project>

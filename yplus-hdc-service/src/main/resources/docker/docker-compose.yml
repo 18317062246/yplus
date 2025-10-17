@@ -1,0 +1,19 @@
+version: '2.3'
+services:
+  hdcdubboservicesync:
+    image: harbor.centaline.com.cn/house730/hdc-java-service:${IMAGE_VERSION}
+    ports:
+      - ${HOST_PORT}:${HOST_PORT}
+      - ${DUBBO_PORT}:${DUBBO_PORT}
+    environment:
+      APOLLO_META: ${APOLLO_META}
+      appId: ${APP_ID}
+      appPort: ${HOST_PORT}
+      JAVA_OPTS: -Xmx1g -Xmn512m -XX:+UseParallelGC
+      DUBBO_IP_TO_REGISTRY: ${HOST_IP}
+      DUBBO_PORT_TO_REGISTRY: ${DUBBO_PORT}
+      DUBBO_PORT_TO_BIND: ${DUBBO_PORT}
+      dubbo.protocol.port: ${DUBBO_PORT}
+    mem_limit: 2gb
+    memswap_limit: 2gb
+    cpus: 3

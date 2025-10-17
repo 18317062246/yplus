@@ -1,0 +1,82 @@
+@font-face {
+    font-family: 'iconfont';
+    /* project id 260711 */
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
+}
+
+.el-loading-mask{
+    background-color: rgba(255, 255, 255, 0.5);
+}
+.middle {
+    display: flex;
+    width: auto;
+    background-color: #FFFFFF;
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 10px;
+}
+.sampleImg {
+    width: 26%;
+}
+.sampleImg img {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+}
+.middle-font {
+    display: flex;
+    flex-direction: row;
+}
+.middle-one {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 16px;
+    margin-left: 16px;
+}
+.middle-one div {
+    padding-top: 8px;
+}
+.middle-two {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 16px;
+    margin-left: 16px;
+}
+.middle-two div {
+    padding-top: 8px;
+    padding-left: 90px;
+}
+.middle-three {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 16px;
+    margin-left: 16px;
+}
+.middle-three div {
+    padding-top: 8px;
+    padding-left: 90px;
+}
+.line {
+    border-bottom: 1px solid #E0E0E0;
+    margin-top: 20px;
+    /*margin-left: 334px;*/
+    padding-left: 20px;
+}
+.title-one {
+    display: inline-block;
+    margin-top: 9px;
+    padding-left: 16px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.title-two {
+    display: flex;
+    flex-direction: row;
+    margin: 15px;
+    padding-left: 16px;
+    font-size: 12px;
+}
+.title-two div {
+    padding-left: 215px;
+}

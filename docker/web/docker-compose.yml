@@ -1,0 +1,16 @@
+version: '2.3'
+services:
+  hdcdubbowebsync:
+    image: harbor.centaline.com.cn/house730/hdc-site-web:${IMAGE_VERSION}
+    restart: always
+    ports:
+      - ${HOST_PORT}:${HOST_PORT}
+    environment:
+      APOLLO_META: ${APOLLO_META}
+      APP_ID: ${APP_ID}
+      APOLLO_SECRET: ${APOLLO_SECRET}
+      APP_PORT: ${HOST_PORT}
+      JAVA_OPTS: -Xmx1g -Xmn512m -XX:+UseParallelGC
+    mem_limit: 2gb
+    memswap_limit: 2gb
+    cpus: 3

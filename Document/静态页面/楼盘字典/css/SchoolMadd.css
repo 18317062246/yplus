@@ -1,0 +1,66 @@
+.container {
+  padding-top: 30px;
+}
+.container .content {
+  padding: 10px;
+}
+.container .content .c-center {
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #C9C9C9;
+}
+.container .content .c-center .c-left .add {
+  display: inline-block;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 8px;
+  background-color: #EE6B6B;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.container .content table {
+  margin-top: 12px;
+  width: 100%;
+}
+.container .content table thead tr {
+  height: 40px;
+  background-color: #fcf4df;
+}
+.container .content table td {
+  padding: 0 8px;
+  text-align: center;
+}
+.container .content table td input {
+  width: 18px;
+  height: 18px;
+}
+.container .content table th {
+  padding: 0 8px;
+  text-align: center;
+}
+.container .content table th input {
+  width: 18px;
+  height: 18px;
+}
+.container .content table tbody tr {
+  height: 40px;
+}
+.container .content table tbody tr:nth-child(odd) {
+  background-color: #fff;
+}
+.container .content table tbody tr:nth-child(even) {
+  background-color: #f8f8f8;
+}
+.container .content table tbody tr td button {
+  height: 30px;
+  line-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  border: 1px solid #f8f8f8;
+  margin-right: 5px;
+}

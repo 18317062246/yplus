@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.BusinessZoneMapper">
+    <sql id="spParams">
+        @ZoneName = #{zoneName},
+        <if test="fullPY!=null">
+        @FullPY = #{fullPY},
+        </if>
+        <if test="firstPY!=null">
+        @FirstPY = #{firstPY},
+        </if>
+        <if test="cityID!=null and cityID>0">
+        @CityID = #{cityID},
+        </if>
+        <if test="businessDistrictID!=null  and businessDistrictID>0">
+        @BusinessDistrictID = #{businessDistrictID},
+        </if>
+        <if test="sequence!=null">
+            @Sequence = #{sequence},
+        </if>
+        <if test="mapPoints!=null">
+        @MapPoints = #{mapPoints},
+        </if>
+        <if test="userNo!=null">
+        @UserNo = #{userNo},
+        </if>
+        @UserName = #{userName}
+    </sql>
+    <sql id="businessZoneColumnB">
+        B.[ZoneID]
+      ,B.[ZoneName]
+      ,B.FullPY
+      ,B.FirstPY
+      ,B.[CityID]
+      ,B.[CityName]
+      ,B.[BusinessDistrictID]
+      ,B.[BusinessDistrictName]
+      ,B.[Sequence]
+      ,B.[MapPoints]
+      ,B.[DepartmentName]
+      ,B.[IsDelete]
+      ,B.[CreateTime]
+      ,B.[UpdateTime]
+    </sql>
+    <sql id="searchByCriteriaWhere">
+      WHERE IsDelete = 0
+        <if test="cityID != null and cityID >0">
+            AND CityID = #{cityID}
+        </if>
+        <if test="zoneNameMatch!=null and zoneNameMatch!=''">
+            AND (ZoneName LIKE '%' + #{zoneNameMatch} + '%' OR FullPY LIKE '%' + #{zoneNameMatch} + '%' OR FirstPY LIKE '%' + #{zoneNameMatch} + '%')
+        </if>
+        <if test="districtNameMatch!=null and districtNameMatch!=''">
+            AND DistrictName LIKE '%' + #{districtNameMatch} + '%'
+        </if>
+        <if test="departmentNameMatch!=null and departmentNameMatch!=''">
+            AND DepartmentName LIKE '%' + #{departmentNameMatch} + '%'
+        </if>
+        <if test="businessDistrictID!=null and businessDistrictID>0">
+            AND BusinessDistrictID = #{businessDistrictID}
+        </if>
+    </sql>
+    <sql id="selectFromBusinessZone">
+        SELECT
+        <include refid="businessZoneColumnB"></include>
+        FROM [dbo].[V_HDC_GEO_BusinessZone] B
+    </sql>
+    <delete id="markForDelete" >
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{id})
+        EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
+        @OperationType = 'DELETE',
+        @ZoneIDs = @IDs,
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
+
+    <select id="searchByCriteria"  parameterType="com.centaline.hdc.entity.po.criteria.BusinessZoneCriteria"
+            resultType="com.centaline.hdc.entity.po.baseInfo.BusinessZonePo">
+        <include refid="selectFromBusinessZone"/>
+        <include refid="searchByCriteriaWhere"></include>
+        ORDER BY ${orderBySQL}
+    </select>
+    <update id="updateById"  parameterType="com.centaline.hdc.entity.po.baseInfo.BusinessZonePo">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{zoneID})
+      EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
+		      @OperationType = 'UPDATE',
+          @ZoneIDs = @IDs,
+        <include refid="spParams" />
+    </update>
+    <select id="checkDelete"  parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT '楼盘' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EST_Estate] WHERE IsDelete = 0 AND ZoneID = #{zoneId}) S WHERE S.resultcount>0
+    </select>
+    <select id="getByCityAndBusinessZone"   resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM [dbo].[V_HDC_GEO_BusinessZone] B WHERE B.ZoneName = #{zoneName} AND B.IsDelete = 0 AND B.CityID = #{cityId}
+        <if test="zoneId!=null and zoneId>0 ">
+           AND B.ZoneID != #{zoneId}
+        </if>
+    </select>
+    <select id="getById" parameterType="java.lang.Integer"  resultType="com.centaline.hdc.entity.po.baseInfo.BusinessZonePo">
+        <include refid="selectFromBusinessZone"/>
+         WHERE B.ZoneID = #{value} AND B.IsDelete = 0
+    </select>
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.baseInfo.BusinessZonePo" resultType="java.lang.Integer">
+      EXEC	[dbo].[SP_HDC_EDIT_GEO_BusinessZone]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+</mapper>

@@ -1,0 +1,4 @@
+ALTER VIEW [dbo].[V_HDC_GEO_BusinessZone]
+SP_HDC_EDIT_GEO_BusinessZone
+
+ALTER VIEW [dbo].[V_HDC_EST_Estate]

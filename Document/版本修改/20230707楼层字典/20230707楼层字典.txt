@@ -1,0 +1,24 @@
+分支
+dev-20230706
+
+获取楼层字典
+
+    @DubboReference(interfaceClass = IBuildingFloorDubboService.class, registry = Constants.DUBBO_HDC)
+    private IBuildingFloorDubboService iBuildingFloorDubboService;
+	
+	DataResult<List<BuildingMappingFloor>> result= iBuildingFloorDubboService.getAllMappingFloor();
+	
+	
+	
+	addBuildingFloor/updateBuildingFloor
+		mappingFloorID 必传
+		
+		
+		
+ALTER TABLE [dbo].[EST_MappingFloor]  ADD [Sequence] int DEFAULT 0
+
+update [dbo].[EST_MappingFloor] set [Sequence]=[SearchFloor]
+
+select * from  [dbo].[EST_MappingFloor] order by [Sequence] asc
+
+alter SP_HDC_EDIT_EDU_BuildingFloor

@@ -1,0 +1,965 @@
+@font-face {
+    font-family: 'iconfont';
+    /* project id 260711 */
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
+    src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
+}
+body {
+    height: 2000px;
+}
+.layui-form-select dl{
+    top: 25px;
+}
+
+.inputWidthSmall {
+    width: 64px;
+    height: 28px;
+}
+
+.inputWidthLarge {
+    width: 426px;
+    height: 28px;
+    margin-top: 10px;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+}
+
+.square{
+    /* display: inline; */
+    /* border-radius: 0 6px 6px 0; */
+    width: 40px;
+    height: 28px;
+    background: #F3F3F3;
+    /* border: 1px solid #E0E0E0; */
+    text-align: center;
+    line-height: 28px;
+    font-size: 13px;
+    margin-right: 5px;
+}
+
+.roomSpan{
+    width: 50px;
+    display:inline-block;
+}
+#imgPicView{
+    margin: 10px;
+    width: 690px
+}
+.iconfont {
+    font-family: "iconfont" !important;
+    font-size: 30px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-stroke-width: 0.2px;
+    -moz-osx-font-smoothing: grayscale;
+    margin-right: 10px;
+    position: relative;
+}
+body {
+    background-color: #ECEFF2;
+}
+.header {
+    display: flex;
+    flex-direction: row;
+    /* width: 1500px;
+    /* height: 40px; */
+    width: calc(110% - 89px);
+    background-color: #fff;
+
+}
+.maxPic {
+    margin-left: 20px;
+}
+.maxPic img {
+    width: 70px;
+    height: 24px;
+    margin-top: 4px;
+}
+.messagePic {
+    position: relative;
+}
+.messagePic img{
+    width: 26px;
+    height: 26px;
+    margin-left: 1050px;
+    margin-top: 4px;
+
+}
+.bubble {
+    width: 32px;
+    height: 18px;
+    background-color: #FFB158;
+    border-radius: 8px;
+    margin-left: 940px;
+    position: absolute;
+    top: -1%;
+    left: 11%;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+.toolPic img{
+    width: 26px;
+    height: 26px;
+    margin-left: 30px;
+    margin-top: 4px;
+}
+.pic {
+    width: 26px;
+    height: 26px;
+    background-color: #999;
+    border-radius: 30px;
+    margin-left: 40px;
+    margin-top: 4px;
+}
+.CentaFont {
+    margin-left: 10px;
+    font-weight: bold;
+    margin-left: 10px;
+    margin-top: 8px;
+}
+.shu {
+    margin-left: 10px;
+    margin-top: 8px;
+}
+.quitBtn {
+    margin-left: 10px;
+    margin-top: 8px;
+    border: none;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* left side */
+.layui-nav{
+    display: inline-block;
+    width: 30px;
+    height: 100%;
+    background-color: #fff !important;
+    color: #000;
+    overflow: hidden;
+}
+.layui-nav  {
+    height: 1500 !important;
+}
+.c-left ul{
+    width: 81px !important;
+    height: 855px ;
+}
+.c-left .layui-nav li{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: -30px;
+}
+.c-left .layui-nav li a {
+    font-size: 13px;
+}
+.c-left .layui-nav li img{
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    text-align: center;
+    margin-bottom: -30px;
+}
+.layui-nav li{
+    margin-top: 10px;
+    margin-left: 20px;
+}
+.layui-nav-item a {
+    color: #000 !important;
+}
+.c-center {
+    /* float: left; */
+    display: flex;
+}
+.main {
+    float: right;
+    width: calc(100% - 81px);
+    height: 900px;
+    /* overflow: hidden; */
+}
+/* .font-one {
+    color: #EE6B6B;
+    font-size: 16px;
+    font-weight: bold;巍峨
+    margin-left: 10px;
+    margin-top: 10px;
+} */
+.main-top {
+    /* width: 1410px; */
+    height: 93px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-top-single {
+    /* width: 1410px; */
+    height: 93px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.main-top-one {
+    margin-left: 16px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #333;
+}
+.main-top-two {
+    text-align: right;
+    margin-right: 16px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #333;
+}
+.main-title {
+    display: flex;
+    flex-direction: row;
+    width: 1500px;
+}
+.layui-tab {
+    /* width: 1420px; */
+    background-color: #fff;
+}
+.layui-tab .layui-tab-title{
+    display: inline-block;
+    overflow: hidden;
+
+}
+.layui-tab .layui-tab-title li {
+    width: 64px;
+    height: 30px;
+    line-height: 32px;
+    margin-left: 3px;
+    margin-top: 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    background-color: #fff;
+    color: #999999;
+}
+.font-one {
+    margin-top: 15px;
+    margin-left: 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+.font-two {
+    margin-top: 18px;
+    margin-left: 13px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.lockBox {
+    width: 22px;
+    height: 22px;
+    background-color: #FCBA70;
+    border-radius: 3px;
+    margin-left: 10px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+.lock img{
+    width: 14px;
+    height: 14px;
+    display: block;
+    margin-left: 3px;
+    margin-top: 3px;
+}
+.YouXuan {
+    width: 44px;
+    height: 22px;
+    background-color: #FCBA70;
+    margin-top: 16px;
+    margin-left: 13px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #fff;
+    text-align: center;
+    line-height: 22px;
+}
+.title {
+    margin-left: 16px;
+    margin-top: 10px;
+}
+.loupanNo {
+    margin-left: 29px;
+}
+.one-font {
+    font-size: 12px;
+    color: #999999;
+    margin-top: 13px;
+}
+
+/* 内容框卡片部分 */
+.main-middle {
+    /* width: 1410px; */
+    /*height: 650px;*/
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+.BuildingP {
+    /* width: 32px; */
+    height: 21px;
+    margin-left: 13px;
+    font-family: MicrosoftYaHei-Bold;
+    font-weight: Bold;
+    font-size: 16px;
+    color: #EE6B6B;
+    text-shadow: 0 2px 2px rgba(121,0,4,0.10);
+}
+.main-bottom-btns {
+    display: flex;
+    margin-left: 13px;
+    padding-top: 15px;
+    cursor: pointer;
+}
+#main-bottom-btns-del {
+    width: 56px;
+    height: 26px;
+    margin-right: 10px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #999999;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px    ;
+}
+.layoutImgCancel {
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+}
+.main-bottom-btns-add {
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    font-family: MicrosoftYaHei;
+    line-height: 26px;
+    font-size: 12px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    text-align: center;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 5px;
+}
+.layoutPic {
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    font-family: MicrosoftYaHei;
+    line-height: 26px;
+    font-size: 12px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    text-align: center;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 5px;
+}
+#layoutPicUploadBuildingName{
+    float: left;
+    font-weight: bold;
+}
+#uploadPic {
+    margin-bottom: 10px;
+    margin-top: -5px;
+    width: 80px;
+    height: 26px;
+    margin-right: 10px;
+    font-family: MicrosoftYaHei;
+    line-height: 26px;
+    font-size: 12px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    text-align: center;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 5px;
+    cursor: pointer;
+    float: right;
+}
+
+.layui-table img {
+    width: 12px;
+    height: 6px;
+    margin-left: 3px;
+    cursor: pointer;
+}
+.tableContent {
+    width: 1180px;
+    height: 30px;
+    background-color: #fff;
+    display: flex;
+}
+.tableContent p {
+    margin-left: 16px;
+    font-weight: bold;
+    margin-top: 2px;
+}
+.main-bottom-btns-two {
+    display: flex;
+    margin-left: 250px;
+}
+.mainAddRoom {
+    width: 80px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    border-radius: 6px;
+    line-height: 26px;
+    text-align: center;
+    color: #EE6B6B;
+}
+.main-bottom-btns-two div{
+    margin-right: 16px !important;
+    cursor: pointer;
+}
+.tableEdit {
+    cursor: pointer;
+}
+.tableList-three {
+    margin-top: 15px;
+}
+.laypage {
+    margin-left: 500px;
+    margin-top: 20px;
+}
+.contentTop-one {
+    display: flex;
+    margin-left: 20px;
+    margin-top: -30px;
+}
+#RoomStyle {
+    display: flex;
+}
+.inputBox-three p {
+    margin-top: 10px;
+}
+.inputBox-three span {
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-top: 10px !important;
+    margin-left: 3px;
+}
+#roomInputStyle{
+    width: 82px !important;
+    height: 26px !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    background-color: #fff !important;
+}
+.CheckBox {
+    display: flex;
+    overflow: hidden;
+}
+.CheckBox-one {
+    display: flex;
+
+}
+.CheckBox-two {
+    display: flex;
+}
+.CheckBox-three {
+    display: flex;
+}
+.CheckBox-four {
+    display: flex;
+}
+.CheckBox-five {
+    display: flex;
+}
+.main-content-two {
+    width: calc(105% - 81px);
+    height: 180px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+.main-content-two span {
+    display: inline-block;
+    font-size: 14px;
+    color: #333333;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+.main-content-two hr {
+    margin-left: 20px;
+    margin-right: 20px;
+    color: #E0E0E0;
+}
+.main-content-two input {
+    border-radius: 6px;
+    margin-top: 6px;
+    margin-left: 3px;
+}
+.main-content-two p {
+    margin-left: 3px;
+}
+#inputCheckbox {
+    display:inline-block;
+    width: 30px !important;
+    height: 10px !important;
+    margin-top: 13px;
+}
+.layui-form-checkbox i {
+    /*display: none !important;*/
+}
+.borderNone {
+    border: none !important;
+    background: none !important;
+    font-size: 12px;
+    color: #333;
+}
+.layui-form-radio i {
+    font-size: 14px !important;
+}
+.layui-form-radio span {
+    font-size: 13px !important;
+}
+.inputBox {
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+}
+.contentTop-three {
+    margin-left: 15px !important;
+}
+.CheckBox-one {
+    margin-left: 6px !important;
+}
+.CheckBox-two {
+    margin-left: -20px !important;
+}
+.CheckBox-three {
+    margin-left: -20px !important;
+}
+.CheckBox-four {
+    margin-left: -20px !important;
+}
+.CheckBox-five {
+    margin-left: -20px !important;
+}
+/* .marginLeft {
+    margin-left: 10px !important;
+} */
+.inputBox-one {
+    display: flex;
+}
+.inputBox-two {
+    display: flex;
+}
+.inputBox-three {
+    display: flex;
+}
+.layui-form-pane .layui-form-checkbox {
+    border: 1px solid #E0E0E0;
+}
+.inputBox p {
+    display: inline;
+    font-size: 12px !important;
+    color: #333 !important;
+    margin-left: 17px !important;
+}
+.CheckBox input {
+    width: 26px !important;
+    height: 26px !important;
+}
+.roomBtns {
+    display: flex;
+    margin-top: 13px;
+    margin-left: 180px;
+}
+.roomCancel {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    color: #EE6B6B;
+    cursor: pointer;
+}
+.addRoomHtml {
+    display: none;
+}
+#roomSave {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    color: #fff;
+    margin-left: 20px;
+    cursor: pointer;
+}
+.inputBox {
+    overflow: hidden;
+}
+.CheckBox input{
+    margin-left: 16px !important;
+}
+.inputBox input {
+    width: 160px !important;
+    height: 26px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    margin-left: 17px !important;
+    margin-top: 5px;
+}
+.TwoBtn {
+    display: flex;
+    margin-left: 190px;
+    margin-top: 20px;
+}
+.TwoBtn div {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    cursor: pointer;
+}
+.crportCancel {
+    color: #EE6B6B;
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    margin-right: 15px;
+}
+.crportSave {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff !important;
+    line-height: 40px;
+    text-align: center;
+}
+.inputBox span{
+    font-size: 11px;
+    color: #EE6B6B;
+}
+.editFloorHtml {
+    display: none;
+}
+.editBtns {
+    display: flex;
+    margin-top: -20px !important;
+    margin-left: 15px;
+}
+
+.tableList {
+    margin-top: 20px;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
+.edit{
+    margin-left: 10px;
+    margin-right: 5px !important;
+}
+.addFloor {
+    width: 80px;
+    height: 26px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 26px;
+    color: #fff;
+    font-size: 12px;
+}
+.selectBox {
+    display: flex;
+}
+.selectBox .layui-form-item {
+    margin-top: -20px;
+}
+.addCrportHtml {
+    display: none;
+}
+.layoutPicHtml {
+    /*display: none;*/
+}
+.layoutSelectImg{
+    margin-left: 18px;
+}
+.selectBox input {
+    display: block;
+    width: 160px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 10px;
+  /*  margin-left: -13px;*/
+    margin-top: 5px;
+}
+.selectBoxBtns {
+    display: flex;
+
+    cursor: pointer;
+    margin-top: -14px;
+    margin-left: -1px;
+}
+#selectSearch {
+    width: 88px;
+    height: 26px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.25);
+    border-radius: 6px;
+    line-height: 26px;
+    text-align: center;
+    color: #fff;
+    margin-right: 10px;
+}
+#selectUpload {
+    width: 92px;
+    height: 26px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 26px;
+    color: #333;
+}
+.layoutImg-top {
+
+    margin-left: 20px;
+    margin-top: 10px;
+    width: 100%;
+}
+.layoutCard-one {
+    width: 146px;
+    height: 146px;
+    background-color: #EE6B6B;
+    margin-right: 10px;
+    float: left;
+}
+.layoutCard-two {
+    width: 146px;
+    height: 146px;
+    background-color: #EE6B6B;
+    margin-right: 10px;
+}
+.layoutCard-three {
+    width: 146px;
+    height: 146px;
+    background-color: #EE6B6B;
+    margin-right: 10px;
+}
+.layoutCard-four {
+    width: 146px;
+    height: 146px;
+    background-color: #EE6B6B;
+    margin-right: 10px;
+}
+.layoutCard-five {
+    width: 146px;
+    height: 146px;
+    background-color: #EE6B6B;
+    margin-right: 10px;
+}
+.layoutCardImg {
+    width: 146px;
+    height: 146px;
+}
+.layoutCardImg .imgDiv {
+    width: 146px;
+    height: 110px;
+}
+
+.layoutCardImg img {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+.layoutFont {
+    font-size: 12px;
+    color: #fff;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+.layoutImg-bottom {
+    display: flex;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.layui-layer-page .layui-layer-content {
+    overflow-x: hidden !important;
+}
+
+.layoutPicUploadDiv{
+    display: flex;
+    margin-top: 10px;
+}
+
+.selectHousemodeltypeDiv{
+    left:-26px !important;
+}
+
+.selectRoomTypePackage{
+    margin-left: -49px;
+}
+.selectRoomTypeDiv{
+    left:-37px !important;
+}
+
+.batchEditForm{
+    width: 96%; margin: auto; margin-top: 30px;
+}
+.bodyDiv{
+    width: 100% ;
+}
+
+.bindimageForm{
+    width: 100%;margin: auto;margin-top: 35px;
+}
+
+.tmplImageDiv{
+    border:2px solid white
+}
+
+.imgBig{
+    cursor: pointer;width: 25px;height: 25px;background-color: thistle;position: absolute;margin-top: -140px;margin-left: 5px;
+}
+
+.batchEditSubmitDiv{
+    text-align:center; margin:30px auto;
+}
+
+table td,th{
+    white-space: nowrap
+}
+
+.picUploadSubmitDiv{
+    text-align:center; margin:30px auto;display: flex;width: 208px;
+}
+
+.divPic {
+    clear: both;
+    height: 300px;
+    margin-top: 10px;
+    width: 426px;
+}
+
+#imgPic{
+    width: 100%;
+    height: 300px;
+}
+
+img[src=“”],
+img:not([src]) {
+    opacity: 0;
+}
+
+.layoutBtns {
+    display: flex;
+    cursor: pointer;
+    margin: 15px auto;
+    width: 208px;
+}
+.layoutPicCancel {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    color: #EE6B6B;
+    margin-right: 20px;
+}
+
+#btnlayoutPicUploadClose {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    line-height: 40px;
+    text-align: center;
+    color: #EE6B6B;
+    margin-right: 20px;
+}
+
+.layoutPicSave {
+    border: 1px solid #EE6B6B;
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff;
+    line-height: 40px;
+    text-align: center;
+}
+
+#btnlayoutPicUploadEdit {
+    border: 1px solid #EE6B6B;
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff;
+    line-height: 40px;
+    text-align: center;
+}
+
+
+.layui-form-select {
+    width: 160px !important;
+}
+
+.layoutPicUploadHtmlForm{
+    margin:35px auto;width: 431px;
+}
+
+.tableRoom{
+    width: max-content;
+    min-width: 100%;
+}

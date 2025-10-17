@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.BusinessDistrictMapper">
+    <sql id="districtColumnG">
+        G.BusinessDistrictID ,
+        G.CityID,
+        G.BusinessDistrictName,
+        G.FullPY,
+        G.FirstPY,
+        G.Longitudes,
+        G.Latitudes,
+        G.Sequence,
+        G.IsDelete,
+        G.CreateUserNo,
+        G.CreateUserName,
+        G.CreateTime,
+        G.UpdateUserNo,
+        G.UpdateUserName,
+        G.UpdateTime
+    </sql>
+    <sql id="spParams">
+        @CityID=#{cityID},
+        <if test="businessDistrictName!=null">
+        @BusinessDistrictName=#{businessDistrictName},
+        </if>
+        <if test="fullPY!=null">
+        @FullPY=#{fullPY},
+        </if>
+        <if test="firstPY!=null">
+        @FirstPY=#{firstPY},
+        </if>
+        <if test="longitudes!=null and longitudes>0">
+        @Longitudes=#{longitudes},
+        </if>
+        <if test="latitudes!=null and latitudes>0">
+        @Latitudes=#{latitudes},
+        </if>
+        <if test="sequence!=null">
+        @Sequence=#{sequence},
+        </if>
+        <if test="isDelete!=null">
+        @IsDelete=#{isDelete},
+        </if>
+        <if test="updateUserNo!=null">
+        @UserName=#{updateUserNo},
+        </if>
+        @UserNo=#{updateUserName}
+    </sql>
+    <sql id="selectFromBusinessDistrict">
+        SELECT
+        <include refid="districtColumnG"></include>
+        FROM [dbo].[GEO_BusinessDistrict] G WITH(NOLOCK)
+    </sql>
+    <sql id="searchByCriteriaWhere">
+        WHERE IsDelete = 0
+        <if test="cityID != null and cityID >0">
+            AND CityID = #{cityID}
+        </if>
+        <if test="businessDistrictName!=null and businessDistrictName!=''">
+            AND (BusinessDistrictName LIKE '%' + #{businessDistrictName} + '%')
+        </if>
+        <if test="businessDistrictID!=null and businessDistrictID>0">
+            AND BusinessDistrictID = #{businessDistrictID}
+        </if>
+    </sql>
+    <!--查找单个板块-->
+    <select id="getById"  parameterType="java.lang.Integer" resultType="com.centaline.hdc.entity.po.baseInfo.BusinessDistrictPo">
+        <include refid="selectFromBusinessDistrict"/>
+        WHERE G.BusinessDistrictID = #{value} AND G.IsDelete = 0
+    </select>
+    <delete id="markForDelete" >
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{id})
+        EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessDistrict]
+        @OperationType = 'DELETE',
+        @BusinessDistrictIDs = @IDs,
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
+    <select id="searchByCriteria"  parameterType="com.centaline.hdc.entity.po.criteria.BusinessDistrictCriteria"
+            resultType="com.centaline.hdc.entity.po.baseInfo.BusinessDistrictPo">
+        <include refid="selectFromBusinessDistrict"/>
+        <include refid="searchByCriteriaWhere"></include>
+        ORDER BY ${orderBySQL}
+    </select>
+    <update id="updateById"  parameterType="com.centaline.hdc.entity.po.baseInfo.BusinessDistrictPo">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{businessDistrictID})
+        EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessDistrict]
+        @OperationType = 'UPDATE',
+        @BusinessDistrictIDs = @IDs,
+        <include refid="spParams" />
+    </update>
+
+
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.baseInfo.BusinessDistrictPo" resultType="java.lang.Integer">
+        EXEC [dbo].[SP_HDC_EDIT_GEO_BusinessDistrict]
+        @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+    <select id="checkDelete"  parameterType="java.lang.Integer" resultType="java.lang.Integer">
+       SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EST_Estate] WHERE IsDelete = 0 AND BusinessDistrictID = #{value}
+    </select>
+    <select id="checkName"   parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM  [dbo].[GEO_BusinessDistrict] B WITH(NOLOCK) WHERE B.BusinessDistrictName = #{name} AND B.IsDelete = 0
+        <if test="id!=null and id>0 ">
+            AND B.BusinessDistrictID != #{id}
+        </if>
+    </select>
+
+    <insert id="insertBatchUpdateBusinessDistrictDistrictType">
+        INSERT INTO [dbo].[ORM_BusinessDistrict_DistrictType](BusinessDistrictID,ItemID,CreateTime,UpdateTime) VALUES
+        <if test="districtTypes!=null and districtTypes.size() >0">
+            <foreach collection="districtTypes" item="item" index="index" open="" close="" separator=",">
+                (#{businessDistrictId},#{item},GETDATE(),GETDATE())
+            </foreach>
+        </if>
+    </insert>
+
+    <delete id="deleteBatchUpdateBusinessDistrictDistrictType">
+        DELETE FROM [dbo].[ORM_BusinessDistrict_DistrictType] WHERE BusinessDistrictID = #{businessDistrictId}
+    </delete>
+
+    <select id="selectBusinessDistrictDistrictType" resultType="java.lang.Integer">
+        SELECT ItemID FROM [dbo].[ORM_BusinessDistrict_DistrictType] WITH(NOLOCK) WHERE BusinessDistrictID = #{businessDistrictId}
+    </select>
+
+    <select id="selectDistrictTypes" resultType="com.centaline.hdc.entity.po.enumItem.EnumItemPo">
+        SELECT B.itemID,B.itemName FROM
+                [dbo].[ORM_BusinessDistrict_DistrictType] A WITH(NOLOCK)
+                INNER JOIN [dbo].[CFG_EnumItem] B WITH(NOLOCK) ON A.ItemID = B.ItemID
+        WHERE A.BusinessDistrictID = #{businessDistrictId} AND B.IsDelete = 0
+    </select>
+</mapper>

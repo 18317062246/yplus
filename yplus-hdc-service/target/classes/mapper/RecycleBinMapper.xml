@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.RecycleBinMapper">
+    <sql id="recycleBinColumnR">
+        R.[HouseID]
+     ,R.[HouseCode]
+     ,R.[AplusId]
+     ,R.[EstateCode]
+     ,R.[DistrictID]
+     ,R.[DistrictName]
+     ,R.[ZoneID]
+     ,R.[ZoneName]
+     ,R.[EstateName]
+     ,R.[BuildingName]
+     ,R.[RoomNo]
+     ,R.[EstateID]
+     ,R.[BuildingID]
+     ,R.[CreateUserName]
+     ,R.[UpdateUserName]
+     ,R.[UpdateTime]
+    </sql>
+    <sql id="selectFromRecycleBin">
+        SELECT
+        <include refid="recycleBinColumnR"></include>
+        FROM [dbo].[V_HDC_EST_House] R
+    </sql>
+    <select id="searchByCriterias" parameterType="com.centaline.hdc.entity.po.criteria.RecycleBinCriteria" resultType="com.centaline.hdc.entity.po.baseInfo.RecycleBinPo">
+        EXEC [dbo].[SP_HDC_GET_EST_House]
+        <if test="businessDistrictId != null">
+            @BusinessDistrictID = #{businessDistrictId},
+        </if>
+        <if test="zoneId != null">
+            @ZoneID = #{zoneId},
+        </if>
+
+        <if test="estateNameMatch != null">
+            @EstateName = #{estateNameMatch},
+        </if>
+
+        <if test="buildingNameMatch != null">
+           @BuildingName = #{buildingNameMatch},
+        </if>
+
+        <if test="roomNoMatch != null">
+           @RoomNo = #{roomNoMatch},
+        </if>
+
+        <if test="buildingID != null">
+          @BuildingID =#{buildingID},
+        </if>
+
+        <if test="marketLevel != null">
+           @MarketLevel = #{marketLevel},
+        </if>
+
+        <if test="aplusId != null">
+            @AplusId = #{aplusId},
+        </if>
+        @StartNum = #{offset},
+        @EndNum = #{limit}
+    </select>
+    <select id="batchDeleteHouse" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <foreach collection="ids" item="id" index="index">
+            INSERT INTO @IDs VALUES(#{id})
+        </foreach>
+        EXEC [dbo].[SP_HDC_EDIT_EST_House]
+        @OperationType = 'DELETE',
+        @HouseIDs = @IDs
+    </select>
+    <select id="batchRestoreHouse" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <foreach collection="ids" item="id" index="index">
+            INSERT INTO @IDs VALUES(#{id})
+        </foreach>
+        EXEC [dbo].[SP_HDC_EDIT_EST_House]
+        @OperationType = 'RESTORE',
+        @HouseIDs = @IDs
+    </select>
+
+    <!--新增房间是否存在回收站-->
+    <select id="isHouseExitsRecycle"  resultType="com.centaline.hdc.entity.po.baseInfo.RecycleBinPo">
+        <include refid="selectFromRecycleBin" />
+      WHERE IsDelete = 0 AND IsRecycleBin = 1 AND R.BuildingID =#{buildingId}
+        <if test="roomNos!=null and roomNos.size() >0">
+            AND RoomNo IN
+            <foreach collection="roomNos" item="item" index="index" open="(" close=")" separator=",">
+             #{item}
+            </foreach>
+        </if>
+    </select>
+    <!--查找回收站 栋座id或楼盘id-->
+    <select id="searchByEstateIdListAndBuildingIdList"  resultType="com.centaline.hdc.entity.po.baseInfo.RecycleBinPo">
+        <include refid="selectFromRecycleBin" />
+      WHERE IsDelete = 0 AND IsRecycleBin = 1
+        <if test="estateIdList!=null and estateIdList.size() >0">
+            AND R.EstateID IN
+            <foreach collection="estateIdList" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="buildingIdList!=null and buildingIdList.size() >0">
+            AND R.BuildingID IN
+            <foreach collection="buildingIdList" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+</mapper>

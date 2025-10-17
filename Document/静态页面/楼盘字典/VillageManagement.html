@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="css/VillageManagement.css">
+</head>
+
+<body>
+    <!-- 头部 -->
+    <header class="w">
+        <!-- 头部左边 -->
+        <div class="logo">
+            <img src="images/logo.png" alt="">
+        </div>
+        <!-- 头部右边 -->
+        <div class="right">
+            <img src="images/消息.png" alt="" class="news">
+            <div class="message">99+</div>
+            <img src="images/工具.png" alt="" class="tool">
+            <img src="images/工具.png" alt="" class="pic">
+            <span class="user">centa</span> | <span class="logout">退出</span>
+        </div>
+    </header>
+    <!-- 主体 -->
+    <main>
+        <aside>
+            <ul>
+                <li>
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>首页</p>
+                </li>
+                <li class="active">
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>住宅</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>写字楼</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>商铺</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-hezi201"></i>
+                    <p>云客</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-xiaoshoubaobiao"></i>
+                    <p>营销</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-xiaoshoubaobiao"></i>
+                    <p>报表</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-anquanzhongxin"></i>
+                    <p>安全</p>
+                </li>
+
+            </ul>
+        </aside>
+        <div class="container">
+            <div class="top">
+                <div class="top_left">
+                    <button>首页</button>
+                    <div class="btn"><img src="images/刷新.png" /> 通盘房源 <img src="images/关闭.png" /></div>
+                    <button>房源详情</button>
+                </div>
+                <i class="iconfont icon-xiala"></i>
+            </div>
+            <div class="content">
+                <h2>小区图管理</h2>
+                <div class="con-top">
+                    <div class="item">
+                        <span>楼盘名称</span>
+                        <input type="text" class="name">
+                    </div>
+                    <div class="item">
+                        <span>审核状态</span>
+                        <select>
+                            <option value="0">城市</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                    <div class="item">
+                        <span>上传时间</span>
+                        <input type="text" class="time">
+                    </div>
+                    <div class="item">
+                        <span>上传人</span>
+                        <input type="text" class="update">
+                    </div>
+                    <div class="item">
+                        <button class="search">搜索</button>
+                        <button class="reset">重置</button>
+                    </div>
+
+                </div>
+                <div class="c-center">
+                    <button class="add" id="add">新增小区图</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>楼盘名称</th>
+                            <th>上传人</th>
+                            <th>所属部门</th>
+                            <th>上传时间</th>
+                            <th>照片数量</th>
+                            <th>审核人</th>
+                            <th>操作</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="javascript:;">万峰嘉苑</a></td>
+                            <td>春宝宝</td>
+                            <td>凉城江湾片区一店A组</td>
+                            <td>2022-03-17</td>
+                            <td>20</td>
+                            <td>夏宝宝</td>
+                            <td><a href="javascript:;">审核</a></td>
+                        </tr>
+                        <tr class="active">
+                            <td><a href="javascript:;">万峰嘉苑</a></td>
+                            <td>春宝宝</td>
+                            <td>凉城江湾片区一店A组</td>
+                            <td>2022-03-17</td>
+                            <td>20</td>
+                            <td>夏宝宝</td>
+                            <td><a href="javascript:;">审核</a></td>
+                        </tr>
+                        <tr>
+                            <td><a href="javascript:;">万峰嘉苑</a></td>
+                            <td>春宝宝</td>
+                            <td>凉城江湾片区一店A组</td>
+                            <td>2022-03-17</td>
+                            <td>20</td>
+                            <td>夏宝宝</td>
+                            <td><a href="javascript:;">审核</a></td>
+                        </tr>
+                        <tr>
+                            <td><a href="javascript:;">万峰嘉苑</a></td>
+                            <td>春宝宝</td>
+                            <td>凉城江湾片区一店A组</td>
+                            <td>2022-03-17</td>
+                            <td>20</td>
+                            <td>夏宝宝</td>
+                            <td><a href="javascript:;">审核</a></td>
+                        </tr>
+                        <tr>
+                            <td><a href="javascript:;">万峰嘉苑</a></td>
+                            <td>春宝宝</td>
+                            <td>凉城江湾片区一店A组</td>
+                            <td>2022-03-17</td>
+                            <td>20</td>
+                            <td>夏宝宝</td>
+                            <td><a href="javascript:;">审核</a></td>
+                        </tr>
+                        <tr>
+                            <td><a href="javascript:;">万峰嘉苑</a></td>
+                            <td>春宝宝</td>
+                            <td>凉城江湾片区一店A组</td>
+                            <td>2022-03-17</td>
+                            <td>20</td>
+                            <td>夏宝宝</td>
+                            <td><a href="javascript:;">审核</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul class="list">
+                    <li>上一页</li>
+                    <li class="active">1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                    <li class="dot">...</li>
+                    <li>50</li>
+                    <li>下一页</li>
+                    <li>
+                        <select>
+                            <option value="1">10条/页 </option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <!-- 遮罩层 -->
+    <div class="bg">
+        <!-- 审核 -->
+        <div class="mask">
+            <div class="m-top">
+                <span>查看照片</span>
+                <i class="iconfont icon-cuo" id="wrong"></i>
+            </div>
+            <div class="m-center">
+                <span>测试楼盘01号楼0203</span>
+                <div class="box">
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>远景图</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>大门</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>环境绿化</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>环境绿化</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>环境绿化</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>环境绿化</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>环境绿化</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>基础设施</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>基础设施</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>基础设施</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>基础设施</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>基础设施</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>俯瞰</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>俯瞰</p>
+                    </div>
+                    <div class="item">
+                        <img src="images/户型图.webp" alt="">
+                        <p>俯瞰</p>
+                    </div>
+                </div>
+            </div>
+            <div class="m-bot">
+                <button id="cancel">拒绝</button>
+                <button>通过</button>
+            </div>
+        </div>
+        <!--  新增-->
+        <div class="added">
+            <div class="a-top">
+                <span>新增小区图</span>
+                <i class="iconfont icon-cuo" id="error"></i>
+            </div>
+            <div class="name">
+                <span>楼盘名称</span>
+                <select>
+                    <option value="文字">文字</option>
+                </select>
+                <i class="iconfont icon-xiala"></i>
+            </div>
+            <div class="item">
+                <div class="i-left">
+                    <p>远景图<span>（必须且只能上传1张）</span></p>
+                    <div class="box">
+                        <i class="iconfont icon-jiahao"></i>
+                    </div>
+                </div>
+                <div class="i-right">
+                    <p>大门<span>（必须且只能上传1张）</span></p>
+                    <div class="box">
+                        <i class="iconfont icon-jiahao"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="i-center">
+                    <p>基础设施<span>（最少上传3张，最多上传5张）</span></p>
+                    <div class="i-box">
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="i-center">
+                    <p>环境绿化<span>（最少上传3张，最多上传5张）</span></p>
+                    <div class="i-box">
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="i-center">
+                    <p>环境绿化<span>（最少上传3张，最多上传5张）</span></p>
+                    <div class="i-box" id="i-box">
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                        <div class="box">
+                            <i class="iconfont icon-jiahao"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-bot">
+                <button id="qx">取消</button>
+                <button>保存</button>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="js/VillageManagement.js"></script>
+
+</html>

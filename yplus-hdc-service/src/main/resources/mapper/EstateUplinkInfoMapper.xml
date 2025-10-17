@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.EstateUplinkInfoMapper">
+    <sql id="estateUplinkInfoColumnS">
+        S.EstateID,
+        S.TotalFloors,
+        S.LowestMappingFloorID,
+        S.HighestMappingFloorID,
+        S.PropertyLevel,
+        S.BusinessFloorAll,
+        S.FloorHight,
+        S.FloorArea,
+        S.AreaNetRate,
+        S.Layout,
+        S.WallOut,
+        S.ElevatorBrand,
+        S.AirConditioning,
+        S.AirFeeDesc,
+        S.Network,
+        S.IsRegisterCompany,
+        S.WellKnownCompany,
+        S.Communication,
+        S.SecuritySystems,
+        S.AirConditioningType,
+        S.AirFeeType,
+        S.AirConditioningOpenTime
+    </sql>
+    <!--查找楼盘表附加工商写字楼信息-->
+    <sql id="selectFromEstateUplinkInfo">
+        SELECT
+        <include refid="estateUplinkInfoColumnS"></include>
+        FROM [dbo].[EST_EstateUplinkInfo] S
+    </sql>
+    <sql id="spParams">
+        <if test="totalFloors!=null">
+        @TotalFloors=#{totalFloors},
+        </if>
+        <if test="lowestMappingFloorID!=null">
+        @LowestMappingFloorID=#{lowestMappingFloorID},
+        </if>
+        <if test="highestMappingFloorID!=null">
+        @HighestMappingFloorID=#{highestMappingFloorID},
+        </if>
+        <if test="propertyLevel!=null">
+        @PropertyLevel=#{propertyLevel},
+        </if>
+        <if test="businessFloorAll!=null">
+        @BusinessFloorAll=#{businessFloorAll},
+        </if>
+        <if test="floorHight!=null">
+        @FloorHight=#{floorHight},
+        </if>
+        <if test="floorArea!=null">
+        @FloorArea=#{floorArea},
+        </if>
+        <if test="areaNetRate!=null">
+        @AreaNetRate=#{areaNetRate},
+        </if>
+        <if test="layout!=null">
+        @Layout=#{layout},
+        </if>
+        <if test="wallOut!=null">
+        @WallOut=#{wallOut},
+        </if>
+        <if test="elevatorBrand!=null">
+        @ElevatorBrand=#{elevatorBrand},
+        </if>
+        <if test="airConditioning!=null">
+        @AirConditioning=#{airConditioning},
+        </if>
+        <if test="airFeeDesc!=null">
+        @AirFeeDesc=#{airFeeDesc},
+        </if>
+        <if test="network!=null">
+        @Network=#{network},
+        </if>
+        <if test="isRegisterCompany!=null">
+        @IsRegisterCompany=#{isRegisterCompany},
+        </if>
+        <if test="wellKnownCompany!=null">
+        @WellKnownCompany=#{wellKnownCompany},
+        </if>
+        <if test="communication!=null">
+        @Communication=#{communication},
+        </if>
+        <if test="securitySystems!=null">
+        @SecuritySystems=#{securitySystems},
+        </if>
+        <if test="airConditioningType!=null">
+        @AirConditioningType=#{airConditioningType},
+        </if>
+        <if test="airFeeType!=null">
+        @AirFeeType=#{airFeeType},
+        </if>
+        <if test="airConditioningOpenTime!=null">
+        @AirConditioningOpenTime=#{airConditioningOpenTime},
+        </if>
+        @EstateID=#{estateID}
+	  </sql>
+    <!--查找楼盘表附加工商写字楼信息街道信息-->
+    <select id="getByEstateId"  parameterType="java.lang.Integer"  resultType="com.centaline.hdc.entity.po.estate.EstateUplinkInfoPo">
+        <include refid="selectFromEstateUplinkInfo"></include>
+        WHERE S.EstateID = #{value}
+    </select>
+    <select id="getCountByEstateId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM  [dbo].[EST_EstateUplinkInfo] S    WHERE S.EstateID = #{value}
+    </select>
+    <select id="initUplinkInfo" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        insert [dbo].[EST_EstateUplinkInfo](EstateID) VALUES (#{value})
+    </select>
+    <!--添加楼盘表附加工商写字楼信息-->
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.estate.EstateUplinkInfoPo" resultType="java.lang.Integer">
+      EXEC	[dbo].[SP_HDC_EDIT_EST_EstateUplinkInfo]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+
+    <!--更新楼盘表附加工商写字楼信息-->
+    <update id="updateById"  parameterType="com.centaline.hdc.entity.po.estate.EstateUplinkInfoPo">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{estateID})
+      EXEC	[dbo].[SP_HDC_EDIT_EST_EstateUplinkInfo]
+            @OperationType = 'UPDATE',
+            @IDs = @IDs,
+        <include refid="spParams" />
+    </update>
+</mapper>

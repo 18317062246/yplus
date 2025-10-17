@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+    <link rel="stylesheet" href="css/NewSchools.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- 头部 -->
+        <header class="w">
+            <!-- 头部左边 -->
+            <div class="logo">
+                <img src="images/logo.png" alt="">
+            </div>
+            <!-- 头部右边 -->
+            <div class="right">
+                <img src="images/消息.png" alt="" class="news">
+                <div class="message">99+</div>
+                <img src="images/工具.png" alt="" class="tool">
+                <img src="images/工具.png" alt="" class="pic">
+                <span class="user">centa</span> | <span class="logout">退出</span>
+            </div>
+        </header>
+        <!-- 主体 -->
+        <main>
+            <aside>
+                <ul>
+                    <li>
+                        <i class="iconfont icon-shouye1"></i>
+                        <p>楼层管理</p>
+                    </li>
+                    <li class="active">
+                        <i class="iconfont icon-zhuzhaiguanli"></i>
+                        <p>学校管理</p>
+                    </li>
+                    <li>
+                        <i class="iconfont icon-zhuzhaiguanli"></i>
+                        <p>清洗工具</p>
+                    </li>
+                    <li>
+                        <i class="iconfont icon-zhuzhaiguanli"></i>
+                        <p>操作日志</p>
+                    </li>
+                    <li>
+                        <i class="iconfont icon-hezi201"></i>
+                        <p>回收站</p>
+                    </li>
+
+                </ul>
+            </aside>
+            <div class="container">
+                <div class="top">
+                    <div class="top_left">
+                        <button>首页</button>
+                        <div class="btn"><img src="images/刷新.png" /> 通盘房源 <img src="images/关闭.png" /></div>
+                        <button>房源详情</button>
+                    </div>
+                    <i class="iconfont icon-xiala"></i>
+                </div>
+                <div class="content">
+                    <h2>学校管理</h2>
+                    <div class="content-title">
+                        <div class="top">
+                            <div class="title">基本信息</div>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="学校名称"><span class="span">（必填）</span>
+                                    <el-input v-model="form.name" placeholder="0"></el-input>
+                                </el-form-item>
+                                <el-form-item label="学校别名" style="width: 855px;">
+                                    <el-input v-model="form.name" placeholder="0/30"></el-input>
+                                    <span class="add">+</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form">
+                                <el-form-item label="官网行政区"><span class="span3">（必填）</span>
+                                    <el-select v-model="form.region" placeholder="文字" style="width: 245px;">
+                                        <el-option label="区域一" value="shanghai"></el-option>
+                                        <el-option label="区域二" value="beijing"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                                <el-form-item label="模块 "><span class="span1"> （必填）</span>
+                                    <el-select v-model="form.region" placeholder="文字">
+                                        <el-option label="区域一" value="shanghai"></el-option>
+                                        <el-option label="区域二" value="beijing"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                                <el-form-item label="公/私"><span class="span1">（必填）</span>
+                                    <el-select v-model="form.region" placeholder="文字">
+                                        <el-option label="区域一" value="shanghai"></el-option>
+                                        <el-option label="区域二" value="beijing"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                                <el-form-item label="学校等级"><span class="span">（必填）</span>
+                                    <el-select v-model="form.region" placeholder="文字">
+                                        <el-option label="区域一" value="shanghai"></el-option>
+                                        <el-option label="区域二" value="beijing"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="学校地址" style="width: 550px;"><span class="span">（必填）</span>
+                                    <el-input v-model="form.name" placeholder="0"></el-input>
+                                </el-form-item>
+                                <el-form-item label="经纬度" style="width: 550px;"><span class="span2">（必填）</span>
+                                    <el-input v-model="form.name" placeholder="0/30"></el-input>
+                                    <span class="add">获取经纬度</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="学校类型"><span class="span" style="width: 120px;">（必填）</span>
+                                    <el-select v-model="form.region" placeholder="文字" style="width: 245px;">
+                                        <el-option label="区域一" value="shanghai"></el-option>
+                                        <el-option label="区域二" value="beijing"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                                <el-form-item label="入学积分">
+                                    <el-input v-model="form.name" placeholder="0"></el-input>
+                                </el-form-item>
+                                <el-form-item label="排序积分">
+                                    <el-input v-model="form.name" placeholder="0"></el-input>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="推荐标签" style="width:1160px">
+                                    <el-input v-model="form.name" placeholder="0"></el-input>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="items">
+                            <p>特色标签<span>（九年/十二年只能二选一）</span></p>
+                            <div class="checkbox">
+                                <el-checkbox-group v-model="checkedCities">
+                                    <el-checkbox v-for="city in cities" :label="city" :key="city">{{city}}</el-checkbox>
+                                </el-checkbox-group>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="information">
+                        <div class="top">
+                            <div class="title">学校信息</div>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="学校简介">
+                                    <el-input type="textarea" v-model="form.desc"></el-input><span>0/200</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="校长介绍">
+                                    <el-input type="textarea" v-model="form.desc"></el-input><span>0/200</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="师资力量">
+                                    <el-input type="textarea" v-model="form.desc"></el-input><span>0/200</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="所获奖项">
+                                    <el-input type="textarea" v-model="form.desc"></el-input><span>0/200</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="学校特色">
+                                    <el-input type="textarea" v-model="form.desc"></el-input><span>0/200</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="交通情况">
+                                    <el-input type="textarea" v-model="form.desc"></el-input><span>0/200</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="招生电话">
+                                    <el-input type="text" v-model="form.desc"></el-input><span>0/200</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                        <div class="item">
+                            <el-form ref="form" :model="form" label-width="80px">
+                                <el-form-item label="对应小区">
+                                    <el-input type="textarea" v-model="form.desc"></el-input><span>0/200</span>
+                                </el-form-item>
+                            </el-form>
+                        </div>
+                    </div>
+                    <div class="SchoolImg">
+                        <div class="top">
+                            <div class="title">学校信息</div>
+                            <el-button class="update">上传户型图</el-button>
+                        </div>
+                        <div class="botton">
+                            <div class="item">
+                                <img src="images/1.webp" alt="">
+                                <p>户型图</p>
+                            </div>
+                            <div class="item">
+                                <img src="images/2.webp" alt="">
+                                <p>户型图</p>
+                            </div>
+                            <div class="item">
+                                <img src="images/3.webp" alt="">
+                                <p>户型图</p>
+                            </div>
+                            <div class="item">
+                                <img src="images/4.webp" alt="">
+                                <p>户型图</p>
+                            </div>
+                            <div class="item">
+                                <img src="images/5.webp" alt="">
+                                <p>户型图</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="foot">
+                    <el-button class="preserve">保存</el-button>
+                </div>
+            </div>
+           
+        </main>
+    </div>
+</body>
+<script src="https://cdn.bootcss.com/vue/2.5.20/vue.min.js"></script>
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+<script>
+    new Vue({
+        el: '#app',
+        data: function () {
+            const cityOptions = ['九年一贯', '十二年一贯', '完全初中', '大学区'];
+            return {
+                form: {
+                    name: '',
+                    region: '',
+                    date1: '',
+                    date2: '',
+                    delivery: false,
+                    type: [],
+                    resource: '',
+                    desc: ''
+                },
+                checkedCities: ['九年一贯'],
+                cities: cityOptions
+
+            };
+        },
+
+        methods: {
+            onSubmit() {
+                console.log('submit!');
+            }
+        }
+    })
+</script>
+
+</html>

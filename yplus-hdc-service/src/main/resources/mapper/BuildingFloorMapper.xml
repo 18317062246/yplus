@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.BuildingFloorMapper">
+    <sql id="floorColumnG">
+       G.[FloorID]
+      ,G.[BuildingID]
+      ,G.[FloorName]
+      ,G.[MappingFloorID]
+      ,G.[PropertyUsage]
+      ,G.[PropertyUsageStr]
+      ,G.[RoomNoRule]
+      ,G.[PropertyRightYears]
+      ,G.[ElectricityType]
+      ,G.[WaterType]
+      ,G.[PropertyManagementFeeDesc]
+      ,G.[ElevatorNumber]
+      ,G.[ElevatorRoomNumber]
+      ,G.[FloorHight]
+      ,G.[FloorArea]
+      ,G.[AirConditioningOpenTime]
+      ,G.[AirFeeDesc]
+      ,G.[FloorDESC]
+      ,G.[IsOnlyRent]
+      ,G.[NoPublic]
+      ,G.[IsDelete]
+      ,G.[CreateUserNo]
+      ,G.[CreateUserName]
+      ,G.[CreateTime]
+      ,G.[UpdateUserNo]
+      ,G.[UpdateUserName]
+      ,G.[UpdateTime]
+      ,G.[EstateBusinessType]
+      ,G.[EstateBusinessTypeStr]
+      ,G.[RoomNoRuleStr]
+      ,G.AirConditioningOpenTime
+      ,G.AirFeeDesc
+      ,G.[SearchFloor]
+      ,G.[SearchFloorName]
+      ,G.[Sequence]
+    </sql>
+    <sql id="selectFromFloor">
+        SELECT
+        <include refid="floorColumnG"></include>
+        FROM [dbo].[V_HDC_EDU_BuildingFloor] G
+    </sql>
+    <sql id="spParams">
+        @BuildingID=#{buildingID},
+        <if test="mappingFloorID!=null">
+		@MappingFloorID=#{mappingFloorID},
+        </if>
+        <if test="propertyUsage!=null">
+		@PropertyUsage=#{propertyUsage},
+        </if>
+        <if test="roomNoRule!=null">
+		@RoomNoRule=#{roomNoRule},
+        </if>
+        <if test="propertyRightYears!=null">
+		@PropertyRightYears=#{propertyRightYears},
+        </if>
+        <if test="electricityType!=null">
+		@ElectricityType=#{electricityType},
+        </if>
+        <if test="waterType!=null">
+		@WaterType=#{waterType},
+        </if>
+        <if test="propertyManagementFeeDesc!=null">
+		@PropertyManagementFeeDesc=#{propertyManagementFeeDesc},
+        </if>
+        <if test="elevatorNumber!=null">
+		@ElevatorNumber=#{elevatorNumber},
+        </if>
+        <if test="elevatorRoomNumber!=null">
+		@ElevatorRoomNumber=#{elevatorRoomNumber},
+        </if>
+        <if test="floorHight!=null">
+		@FloorHight=#{floorHight},
+        </if>
+        <if test="floorArea!=null">
+		@FloorArea=#{floorArea},
+        </if>
+        <if test="airConditioningOpenTime!=null">
+		@AirConditioningOpenTime=#{airConditioningOpenTime},
+        </if>
+        <if test="airFeeDesc!=null">
+		@AirFeeDesc=#{airFeeDesc},
+        </if>
+        <if test="airFeeType!=null">
+            @AirFeeType=#{airFeeType},
+        </if>
+        <if test="floorDESC!=null">
+		@FloorDESC=#{floorDESC},
+        </if>
+        <if test="isOnlyRent!=null">
+		@IsOnlyRent=#{isOnlyRent},
+        </if>
+        <if test="noPublic!=null">
+		@NoPublic=#{noPublic},
+        </if>
+        <if test="isDelete!=null">
+		@IsDelete=#{isDelete},
+        </if>
+        <if test="updateUserNo!=null">
+		@UserNo=#{updateUserNo},
+        </if>
+        <if test="updateUserName!=null">
+        @UserName=#{updateUserName},
+        </if>
+        @EstateBusinessType=#{estateBusinessType}
+    </sql>
+
+    <sql id="spBuildingFloorPoParams">
+        @BuildingID=#{t.buildingID},
+        <if test="t.mappingFloorID!=null">
+            @MappingFloorID=#{t.mappingFloorID},
+        </if>
+        <if test="t.propertyUsage!=null">
+            @PropertyUsage=#{t.propertyUsage},
+        </if>
+        <if test="t.roomNoRule!=null">
+            @RoomNoRule=#{t.roomNoRule},
+        </if>
+        <if test="t.propertyRightYears!=null">
+            @PropertyRightYears=#{t.propertyRightYears},
+        </if>
+        <if test="t.electricityType!=null">
+            @ElectricityType=#{t.electricityType},
+        </if>
+        <if test="t.waterType!=null">
+            @WaterType=#{t.waterType},
+        </if>
+        <if test="t.propertyManagementFeeDesc!=null">
+            @PropertyManagementFeeDesc=#{t.propertyManagementFeeDesc},
+        </if>
+        <if test="t.elevatorNumber!=null">
+            @ElevatorNumber=#{t.elevatorNumber},
+        </if>
+        <if test="t.elevatorRoomNumber!=null">
+            @ElevatorRoomNumber=#{t.elevatorRoomNumber},
+        </if>
+        <if test="t.floorHight!=null">
+            @FloorHight=#{t.floorHight},
+        </if>
+        <if test="t.floorArea!=null">
+            @FloorArea=#{t.floorArea},
+        </if>
+        <if test="t.airConditioningOpenTime!=null">
+            @AirConditioningOpenTime=#{t.airConditioningOpenTime},
+        </if>
+        <if test="t.airFeeDesc!=null">
+            @AirFeeDesc=#{t.airFeeDesc},
+        </if>
+        <if test="t.airFeeType!=null">
+            @AirFeeType=#{t.airFeeType},
+        </if>
+        <if test="t.floorDESC!=null">
+            @FloorDESC=#{t.floorDESC},
+        </if>
+        <if test="t.isOnlyRent!=null">
+            @IsOnlyRent=#{t.isOnlyRent},
+        </if>
+        <if test="t.noPublic!=null">
+            @NoPublic=#{t.noPublic},
+        </if>
+        <if test="t.isDelete!=null">
+            @IsDelete=#{t.isDelete},
+        </if>
+        <if test="t.updateUserNo!=null">
+            @UserNo=#{t.updateUserNo},
+        </if>
+        <if test="t.updateUserName!=null">
+            @UserName=#{t.updateUserName},
+        </if>
+        @EstateBusinessType=#{t.estateBusinessType}
+    </sql>
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Long">
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'ADD',
+        @FloorName=#{floorName},
+        <include refid="spParams" />
+    </select>
+    <select id="updateById" parameterType="com.centaline.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{floorID})
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'UPDATE',
+        @FloorIDs = @IDs,
+        @FloorName=#{floorName},
+        <include refid="spParams" />
+    </select>
+
+    <select id="updateBatchById" parameterType="com.centaline.hdc.entity.po.building.BuildingFloorPo" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{floorID})
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'BATCHUPDATE',
+        @FloorIDs = @IDs,
+        @FloorName=#{floorName},
+        <include refid="spParams" />
+    </select>
+
+    <select id="updateBatchByIds"  resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        insert into @IDs values
+        <foreach item="item" collection="floorIds" separator=",">
+            (#{item})
+        </foreach>
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'MULTIPLEBATCHUPDATE',
+        @FloorIDs = @IDs,
+        @FloorName=#{t.floorName},
+        <include refid="spBuildingFloorPoParams" />
+    </select>
+
+    <delete id="deleteForIds">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <if test="ids!=null  and ids.size()>0">
+            <foreach collection="ids" item="item" index="index" open="" close="" separator=";">
+                INSERT INTO @IDs VALUES(#{item})
+            </foreach>
+        </if>
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'DELETE',
+        @FloorIDs = @IDs,
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
+
+    <delete id="deleteForBuildingId">
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'DELETEFORBUILDINGID',
+        @BuildingID =  #{buildingID},
+        @UserNo = #{userNo},
+        @UserName = #{userName}
+    </delete>
+
+    <select id="getByBuildingId" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.building.BuildingFloorPo">
+        <include refid="selectFromFloor"/>
+        WHERE G.BuildingID = #{value} AND G.IsDelete = 0  ORDER BY G.[Sequence] ASC
+    </select>
+
+    <select id="getSimpleByBuildingId" parameterType="java.lang.Long" resultType="java.lang.String">
+        SELECT G.[FloorName] FROM [dbo].[V_HDC_EDU_BuildingFloor] G
+        WHERE G.BuildingID = #{value} AND G.IsDelete = 0   ORDER BY G.[Sequence] ASC
+    </select>
+
+    <select id="getMappingFloorByList"  resultType="com.centaline.hdc.entity.po.building.BuildingMappingFloor">
+        SELECT [MappingFloorID],[FloorName],[SearchFloor]
+        FROM  [dbo].[EST_MappingFloor] WHERE [FloorName] IN
+        (
+        <foreach item="item" collection="floorNames" separator=",">
+            #{item}
+        </foreach>
+        )
+        AND  [IsDelete]=0
+    </select>
+    <select id="getAllMappingFloor"  resultType="com.centaline.hdc.entity.po.building.BuildingMappingFloor">
+        SELECT [MappingFloorID],[FloorName],[SearchFloor]
+        FROM  [dbo].[EST_MappingFloor] WHERE [IsDelete]=0 ORDER BY [Sequence] asc
+    </select>
+    <select id="getByBuildingIdCount" parameterType="java.lang.Long" resultType="java.lang.Integer">
+        SELECT COUNT(1)
+        FROM [dbo].[V_HDC_EDU_BuildingFloor] G
+        WHERE G.BuildingID = #{value} AND G.IsDelete = 0
+    </select>
+
+
+    <select id="getBuildingFloorByFloorName"  resultType="com.centaline.hdc.entity.po.building.BuildingFloorPo">
+        SELECT TOP 1
+        <include refid="floorColumnG"></include>
+        FROM [dbo].[V_HDC_EDU_BuildingFloor] G
+        WHERE G.FloorName=#{floorName} AND G.IsDelete=0 AND G.BuildingID=#{buildingID}
+    </select>
+    <select id="getById" parameterType="java.lang.Integer" resultType="com.centaline.hdc.entity.po.building.BuildingFloorPo">
+        <include refid="selectFromFloor"/>
+        WHERE G.FloorID = #{value} AND G.IsDelete = 0
+    </select>
+    <select id="checkFloorName" resultType="java.lang.Integer">
+       SELECT count(1) FROM [dbo].[V_HDC_EDU_BuildingFloor] WHERE FloorName=#{floorName} AND IsDelete=0 AND BuildingID=#{buildingID}
+    </select>
+    <select id="batchAdd" parameterType="com.centaline.hdc.entity.po.building.GenerateBuildingFloorPo" resultType="java.lang.Integer">
+        EXEC [dbo].[SP_HDC_EDIT_EDU_BuildingFloor]
+        @OperationType = 'BATCHADD',
+        @StartFloor=#{startFloor},
+        @TotalFloors=#{totalFloors},
+        <include refid="spParams" />
+    </select>
+    <select id="batchAddByBuildingId" parameterType="java.lang.Long" resultType="java.lang.Integer">
+        EXEC [dbo].[SP_HDC_BATCHADD_BuildingFloor]
+        @BuildingID = #{buildingID}
+    </select>
+    <update id="updateBuildingFloorElectricityAndWaterTypeForHouseId" parameterType="com.centaline.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo">
+        UPDATE [dbo].[EST_BuildingFloor] SET ElectricityType=#{electricityType},WaterType=#{waterType} WHERE FloorID=#{floorID}
+    </update>
+    <select id="batchUpdateBuildingFloorBase" resultType="java.lang.Integer">
+        UPDATE [dbo].[EST_BuildingFloor] SET
+        <if test="t.elevatorNumber!=null and t.elevatorNumber!=0 ">
+            ElevatorNumber=#{t.elevatorNumber},
+        </if>
+        <if test="t.elevatorRoomNumber!=null and t.elevatorRoomNumber!=0 ">
+            ElevatorRoomNumber=#{t.elevatorRoomNumber},
+        </if>
+        <if test="t.propertyManagementFeeDesc!=null and t.propertyManagementFeeDesc!='' ">
+            PropertyManagementFeeDesc=#{t.propertyManagementFeeDesc},
+        </if>
+        <if test="t.floorHight!=null and t.floorHight!=0 ">
+            FloorHight=#{t.floorHight},
+        </if>
+        <if test="t.propertyRightYears!=null and t.propertyRightYears!=0 ">
+            PropertyRightYears=#{t.propertyRightYears},
+        </if>
+        <if test="t.waterType!=null and t.waterType!='' ">
+            WaterType=#{t.waterType},
+        </if>
+        <if test="t.electricityType!=null and t.electricityType!='' ">
+            ElectricityType=#{t.electricityType},
+        </if>
+        <if test="t.airConditioningOpenTime!=null and t.airConditioningOpenTime!='' ">
+            AirConditioningOpenTime=#{t.airConditioningOpenTime},
+        </if>
+        <if test="t.airFeeDesc!=null and t.airFeeDesc!='' ">
+            AirFeeDesc=#{t.airFeeDesc},
+        </if>
+        <if test="t.airFeeType!=null and t.airFeeType!=0 ">
+            AirFeeType=#{t.airFeeType},
+        </if>
+        [UpdateTime]=GETDATE(),
+        UpdateUserNo=#{t.updateUserNo},
+        UpdateUserName=#{t.updateUserName}
+        WHERE  [FloorID] IN
+        <foreach item="item" collection="floorIds" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        AND [BuildingID] = #{buildingID}
+    </select>
+</mapper>

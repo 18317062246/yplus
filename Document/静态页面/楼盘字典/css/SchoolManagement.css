@@ -1,0 +1,665 @@
+.container .content {
+  padding: 10px;
+}
+.container .content .c-center {
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #C9C9C9;
+}
+.container .content .c-center .c-left button {
+  display: inline-block;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 8px;
+  background-color: #EE6B6B;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.9;
+  font-family: 'Microsoft YaHei';
+}
+.container .content .c-center .c-right select {
+  width: 120px;
+  height: 30px;
+  border: 1px solid #e6e6e6;
+  background-color: #fff;
+  border-radius: 2px;
+  padding-left: 5px;
+}
+.container .content .c-center .c-right input {
+  height: 24px;
+}
+.container .content .c-center .c-right input::placeholder {
+  padding-left: 5px;
+}
+.container .content .c-center .c-right .search {
+  display: inline-block;
+  height: 28px;
+  line-height: 28px;
+  padding: 0 8px;
+  background-color: #EE6B6B;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.9;
+}
+.container .content .c-center .c-right i {
+  position: relative;
+  top: 3px;
+  left: -23px;
+}
+.container .content .schools {
+  margin-top: 10px;
+}
+.container .content .schools input {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.container .content .schools label {
+  padding-right: 18px;
+  line-height: 18px;
+  background: 0 0;
+  color: #666;
+  vertical-align: middle;
+}
+.container .content table {
+  margin-top: 12px;
+  width: 100%;
+}
+.container .content table thead tr {
+  height: 40px;
+  background: rgba(238, 107, 107, 0.1);
+}
+.container .content table td {
+  padding: 0 8px;
+  text-align: center;
+}
+.container .content table td input {
+  width: 18px;
+  height: 18px;
+}
+.container .content table th {
+  padding: 0 8px;
+  text-align: center;
+}
+.container .content table th input {
+  width: 18px;
+  height: 18px;
+}
+.container .content table tbody tr {
+  height: 40px;
+}
+.container .content table tbody tr:nth-child(odd) {
+  background-color: #fff;
+}
+.container .content table tbody tr:nth-child(even) {
+  background-color: #f8f8f8;
+}
+.container .content table tbody tr td button {
+  height: 30px;
+  line-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  border: 1px solid #f8f8f8;
+  margin-right: 5px;
+}
+.container .content .list {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+.container .content .list li {
+  position: relative;
+  padding: 0 10px;
+  height: 30px;
+  line-height: 30px;
+  border: 1px solid #f8f8f8;
+  background-color: #fff;
+}
+.container .content .list li.active {
+  border: 1px solid #EE6B6B;
+  border-radius: 3px;
+}
+.container .content .list li select {
+  border: none;
+}
+.container .content .list li i {
+  z-index: 2;
+  position: absolute;
+  right: 1px;
+}
+.bg {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+.bg .mask {
+  display: none;
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1000px;
+  height: 570px;
+  background-color: #fff;
+}
+.bg .mask .m-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #ebebeb;
+  height: 42px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #333;
+}
+.bg .mask .mask-bot {
+  position: relative;
+  height: 527px;
+  max-height: 527px;
+  overflow: auto;
+}
+.bg .mask .mask-bot input {
+  font-size: 0;
+  width: 0;
+  height: 0;
+  border: none;
+  outline: none;
+}
+.bg .mask .mask-bot .pic {
+  position: absolute;
+  bottom: -110px;
+  left: 35px;
+  width: 86px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 3px;
+  color: #fff;
+  background-color: #EE6B6B;
+}
+.bg .mask .mask-bot form {
+  padding: 30px 35px;
+}
+.bg .mask .mask-bot form .item {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 30px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+.bg .mask .mask-bot form .item .i-left {
+  position: relative;
+  display: flex;
+}
+.bg .mask .mask-bot form .item .i-left label {
+  width: 110px;
+}
+.bg .mask .mask-bot form .item .i-left input {
+  width: 310px;
+}
+.bg .mask .mask-bot form .item .i-left select {
+  width: 316px;
+}
+.bg .mask .mask-bot form .item .i-right {
+  position: relative;
+  display: flex;
+}
+.bg .mask .mask-bot form .item .i-right label {
+  width: 110px;
+}
+.bg .mask .mask-bot form .item .i-right input {
+  width: 310px;
+}
+.bg .mask .mask-bot form .item .i-right select {
+  width: 316px;
+}
+.bg .mask .mask-bot form .item .box {
+  position: relative;
+  display: flex;
+}
+.bg .mask .mask-bot form .item .box input {
+  width: 140px;
+}
+.bg .mask .mask-bot form .item .box span {
+  position: absolute;
+  top: 0;
+  right: -50px;
+  padding: 0px 0px !important;
+  background-color: #EE6B6B !important;
+  margin-left: -2px;
+  height: 30px;
+  line-height: 20px;
+  width: 36px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+}
+.bg .mask .mask-bot form .item .box span i {
+  font-size: 22px;
+  color: #fff;
+}
+.bg .mask .mask-bot form .item label {
+  display: inline-block;
+  width: 110px;
+  height: 28px;
+  line-height: 28px;
+  background-color: #FBFBFB;
+  border: 1px solid #e6e6e6;
+  border-radius: 2px 0 0 2px;
+  text-align: center;
+}
+.bg .mask .mask-bot form .item label span {
+  position: relative;
+  top: 5px;
+  color: red;
+  font-size: 18px;
+  vertical-align: middle;
+}
+.bg .mask .mask-bot form .item input {
+  flex: 1;
+  height: 28px;
+  border: none;
+  border: 1px solid #e6e6e6;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+  padding-left: 5px;
+}
+.bg .mask .mask-bot form .item .ipt {
+  position: absolute;
+  top: 0;
+  left: 120px;
+  display: flex;
+  align-items: center;
+}
+.bg .mask .mask-bot form .item .ipt label {
+  background-color: #fff;
+  border: none;
+  height: 26px;
+  width: 80px;
+  color: #757575;
+}
+.bg .mask .mask-bot form .item select {
+  flex: 1;
+  height: 30px;
+  border: none;
+  border: 1px solid #e6e6e6;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+  padding-left: 5px;
+}
+.bg .mask .mask-bot form .item i {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+}
+.bg .mask .mask-bot form .items .i-left input {
+  width: 812px;
+}
+.bg .mask .mask-bot form .tearea {
+  margin-top: 15px;
+}
+.bg .mask .mask-bot form .tearea .i-left label {
+  height: 58px;
+  line-height: 58px;
+}
+.bg .mask .mask-bot form .tearea .i-left textarea {
+  box-sizing: border-box;
+  height: 60px;
+  width: 818px;
+  border: 1px solid #e6e6e6;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+  padding-left: 5px;
+  padding-top: 5px;
+}
+.bg .mask .mask-bot .m-bot {
+  display: flex;
+  justify-content: center;
+}
+.bg .mask .mask-bot .m-bot button {
+  border: none;
+  width: 72px;
+  height: 32px;
+  background: #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #fff;
+  line-height: 32px;
+}
+.bg .mask .mask-bot .m-bot #cancel {
+  background: #FFFFFF;
+  border: 1px solid #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #EE6B6B;
+  margin-right: 20px;
+}
+.bg .m-edit {
+  display: none;
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1000px;
+  height: 570px;
+  background-color: #fff;
+}
+.bg .m-edit .m-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #ebebeb;
+  height: 42px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #333;
+}
+.bg .m-edit .mask-bot {
+  position: relative;
+  height: 527px;
+  max-height: 527px;
+  overflow: auto;
+}
+.bg .m-edit .mask-bot input {
+  font-size: 0;
+  width: 0;
+  height: 0;
+  border: none;
+  outline: none;
+}
+.bg .m-edit .mask-bot .pic {
+  position: absolute;
+  bottom: -110px;
+  left: 35px;
+  width: 86px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 3px;
+  color: #fff;
+  background-color: #EE6B6B;
+}
+.bg .m-edit .mask-bot form {
+  padding: 30px 35px;
+}
+.bg .m-edit .mask-bot form .item {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 30px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+.bg .m-edit .mask-bot form .item .i-left {
+  position: relative;
+  display: flex;
+}
+.bg .m-edit .mask-bot form .item .i-left label {
+  width: 110px;
+}
+.bg .m-edit .mask-bot form .item .i-left input {
+  width: 310px;
+}
+.bg .m-edit .mask-bot form .item .i-left select {
+  width: 316px;
+}
+.bg .m-edit .mask-bot form .item .i-right {
+  position: relative;
+  display: flex;
+}
+.bg .m-edit .mask-bot form .item .i-right label {
+  width: 110px;
+}
+.bg .m-edit .mask-bot form .item .i-right input {
+  width: 310px;
+}
+.bg .m-edit .mask-bot form .item .i-right select {
+  width: 316px;
+}
+.bg .m-edit .mask-bot form .item .box {
+  position: relative;
+  display: flex;
+}
+.bg .m-edit .mask-bot form .item .box input {
+  width: 140px;
+}
+.bg .m-edit .mask-bot form .item .box span {
+  position: absolute;
+  top: 0;
+  right: -50px;
+  padding: 0px 0px !important;
+  background-color: #EE6B6B !important;
+  margin-left: -2px;
+  height: 30px;
+  line-height: 20px;
+  width: 36px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+}
+.bg .m-edit .mask-bot form .item .box span i {
+  font-size: 22px;
+  color: #fff;
+}
+.bg .m-edit .mask-bot form .item label {
+  display: inline-block;
+  width: 110px;
+  height: 28px;
+  line-height: 28px;
+  background-color: #FBFBFB;
+  border: 1px solid #e6e6e6;
+  border-radius: 2px 0 0 2px;
+  text-align: center;
+}
+.bg .m-edit .mask-bot form .item label span {
+  position: relative;
+  top: 5px;
+  color: red;
+  font-size: 18px;
+  vertical-align: middle;
+}
+.bg .m-edit .mask-bot form .item input {
+  flex: 1;
+  height: 28px;
+  border: none;
+  border: 1px solid #e6e6e6;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+  padding-left: 5px;
+}
+.bg .m-edit .mask-bot form .item .ipt {
+  position: absolute;
+  top: 0;
+  left: 120px;
+  display: flex;
+  align-items: center;
+}
+.bg .m-edit .mask-bot form .item .ipt label {
+  background-color: #fff;
+  border: none;
+  height: 26px;
+  width: 80px;
+  color: #757575;
+}
+.bg .m-edit .mask-bot form .item select {
+  flex: 1;
+  height: 30px;
+  border: none;
+  border: 1px solid #e6e6e6;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+  padding-left: 5px;
+}
+.bg .m-edit .mask-bot form .item i {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+}
+.bg .m-edit .mask-bot form .items .i-left input {
+  width: 812px;
+}
+.bg .m-edit .mask-bot form .tearea {
+  margin-top: 15px;
+}
+.bg .m-edit .mask-bot form .tearea .i-left label {
+  height: 58px;
+  line-height: 58px;
+}
+.bg .m-edit .mask-bot form .tearea .i-left textarea {
+  box-sizing: border-box;
+  height: 60px;
+  width: 818px;
+  border: 1px solid #e6e6e6;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+  padding-left: 5px;
+  padding-top: 5px;
+}
+.bg .m-edit .mask-bot .m-bot {
+  display: flex;
+  justify-content: center;
+}
+.bg .m-edit .mask-bot .m-bot button {
+  border: none;
+  width: 72px;
+  height: 32px;
+  background: #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #fff;
+  line-height: 32px;
+}
+.bg .m-edit .mask-bot .m-bot #cancel {
+  background: #FFFFFF;
+  border: 1px solid #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #EE6B6B;
+  margin-right: 20px;
+}
+.bg .remove {
+  display: none;
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 155px;
+  background-color: #fff;
+}
+.bg .remove .r-top {
+  display: flex;
+  justify-content: space-between;
+  height: 40px;
+  align-items: center;
+  background-color: #ebebeb;
+  padding: 0 20px;
+}
+.bg .remove .r-content {
+  height: 64px;
+  line-height: 64px;
+  font-style: 16px;
+  text-align: center;
+}
+.bg .remove .r-bot {
+  display: flex;
+  justify-content: center;
+}
+.bg .remove .r-bot button {
+  border: none;
+  width: 72px;
+  height: 32px;
+  background: #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #fff;
+  line-height: 32px;
+}
+.bg .remove .r-bot .sure {
+  background: #FFFFFF;
+  border: 1px solid #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #EE6B6B;
+  margin-right: 20px;
+}
+.bg #school {
+  display: none;
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1000px;
+  height: 570px;
+  background-color: #fff;
+}
+.bg #school .s-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #ebebeb;
+  height: 42px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #333;
+}
+.bg #school .s-bot {
+  padding: 5px 30px;
+}
+.bg #school .s-bot table th {
+  border: 1px solid #e2e2e2;
+  text-align: center;
+  height: 28px;
+  line-height: 28px;
+  background-color: #FCF4DF;
+  font-size: 13px;
+  font-weight: bold;
+}
+.bg #school .s-bot table td {
+  border: 1px solid #e2e2e2;
+  padding: 0 5px;
+  height: 28px;
+  line-height: 28px;
+}
+.bg #school .s-bot table tfoot td {
+  border: none;
+  text-align: center;
+  padding-top: 10px;
+}
+.bg #school .s-bot table tfoot td button {
+  display: inline-block;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 8px;
+  background-color: #EE6B6B;
+  color: #fff;
+  font-size: 13px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.bg #school .s-bot table tbody tr:hover {
+  background-color: #F5F5F5;
+}

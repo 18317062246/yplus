@@ -1,0 +1,235 @@
+
+--初始化地址信息
+
+
+select
+A.EstateID,
+EA.EstateAlias1,
+EA.EstateAlias2,
+EA.EstateAlias3,
+EA.EstateAlias4,
+EA.EstateAlias5,
+EA.EstateAlias6,
+EA.EstateAlias7,
+EA.EstateAlias8,
+EA.EstateAlias9,
+EA.EstateAlias10
+into Estate_DetailAddress_Temp
+from [dbo].[EST_Estate]  A
+OUTER APPLY [dbo].[EstateAliasSplit](A.[DetailAddress],',') EA
+where len( EA.EstateAlias1 )>0
+
+
+insert into Estate_DetailAddress_Temp([EstateID],[EstateAlias1])
+
+SELECT [EstateID],[EstateAlias2] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias2])>0
+UNION
+SELECT [EstateID],[EstateAlias3] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias3])>0
+UNION
+SELECT [EstateID],[EstateAlias4] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias4])>0
+UNION
+SELECT [EstateID],[EstateAlias5] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias5])>0
+UNION
+SELECT [EstateID],[EstateAlias6] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias6])>0
+UNION
+SELECT [EstateID],[EstateAlias7] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias7])>0
+UNION
+SELECT [EstateID],[EstateAlias8] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias8])>0
+UNION
+SELECT [EstateID],[EstateAlias9] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias9])>0
+UNION
+SELECT [EstateID],[EstateAlias10] FROM Estate_DetailAddress_Temp WHERE len([EstateAlias10])>0
+
+
+
+truncate table [dbo].[EST_EstateAddress]
+
+insert into [dbo].[EST_EstateAddress]( [Address],[IsDelete],[CreateTime],[UpdateTime])
+select  [EstateAlias1],0,getdate(),getdate()  from Estate_DetailAddress_Temp where   len([EstateAlias1])>0 GROUP BY [EstateAlias1]
+
+truncate table [dbo].[ORM_EstateAddress]
+
+insert into [dbo].[ORM_EstateAddress]([EstateID],[ParentEstateID],[AddressID],[IsDelete],[CreateTime],[UpdateTime])
+SELECT  E.[EstateID],E.[ParentEstateID],AD.[AddressID],0,getdate(),getdate()  from [dbo].[EST_Estate] E
+INNER JOIN  [dbo].[Estate_DetailAddress_Temp] AT ON E.EstateID=AT.[EstateID]
+INNER JOIN [dbo].[EST_EstateAddress] AD ON AD.[Address]=AT.[EstateAlias1]
+where E.[IsDelete]=0 and len(AT.[EstateAlias1])>0
+--验证
+SELECT * FROM
+ [dbo].[Estate_DetailAddress_Temp] WHERE LEN([EstateAlias3])>0 AND EstateID IN(
+ SELECT EstateID FROM [dbo].[EST_Estate] WHERE [IsDelete]=0
+ )
+
+
+  SELECT * FROM [dbo].[EST_EstateAddress] WHERE ADDRESSID IN(
+
+
+  SELECT ADDRESSID FROM [dbo].[ORM_EstateAddress] WHERE ESTATEID=10280
+  )
+
+--修改楼盘编辑
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Estate]
+ALTER VIEW [dbo].[V_HDC_EST_Estate]
+--修改片区
+ALTER PROC [dbo].[SP_HDC_EDIT_GEO_BusinessZone]
+--查询片区
+ALTER VIEW [dbo].[V_HDC_GEO_BusinessZone]
+
+--修改街道
+ALTER PROC [dbo].[SP_HDC_EDIT_Street]
+ALTER VIEW [dbo].[V_HDC_GEO_Street]
+
+
+--初始化产权性质
+truncate table [dbo].[EST_EstatePropertyRight]
+INSERT INTO [dbo].[EST_EstatePropertyRight]([EstateID],[PropertyRight])
+SELECT [EstateID],[PropertyRight] FROM [dbo].[EST_Estate] WHERE IsDelete=0 and [PropertyRight] IS NOT NULL
+
+--新建索引
+CREATE NONCLUSTERED  INDEX INDEX_ADDRESSID ON [dbo].[ORM_EstateAddress] ([AddressID])
+
+--栋座
+ALTER VIEW [dbo].[V_HDC_EST_Building]
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Building]
+--房间
+ALTER VIEW [dbo].[V_HDC_EST_House]
+ALTER PROC [dbo].[SP_HDC_EDIT_EST_Building]
+alter table [dbo].[EST_BuildingUplinkInfo] alter column [Address] nvarchar(500) null
+
+SELECT * FROM [dbo].[GEO_MapPoints] WHERE StreetID>0
+
+--初始化街道围栏坐标
+DECLARE @MapPoints nvarchar(max)
+DECLARE @StreetID [int]
+DECLARE StreetCusror CURSOR SCROLL
+FOR SELECT MapPoints,StreetID FROM [dbo].[GEO_Street] WHERE MapPoints IS NOT NULL AND ISDELETE=0  ORDER BY StreetID
+	Open StreetCusror
+		FETCH NEXT FROM StreetCusror
+			INTO @MapPoints,@StreetID
+			WHILE(@@Fetch_Status = 0)
+                  BEGIN
+                         BEGIN
+							EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
+								  @OperationType = 'ADD',
+								  @ZoneID = 0,
+								  @GscopeID = 0,
+								  @StreetID = @StreetID,
+								  @MapPoints = @MapPoints
+                         END
+						   FETCH NEXT FROM StreetCusror
+						INTO @MapPoints,@StreetID
+                  END
+            CLOSE StreetCusror
+		    DEALLOCATE  StreetCusror
+
+
+
+
+--初始化板块坐标
+SELECT * FROM [dbo].[GEO_MapPoints] WHERE GscopeID>0
+SELECT * FROM  [dbo].[GEO_Gscope] WHERE MapPoints IS NOT NULL
+
+
+DECLARE @MapPoints nvarchar(max)
+DECLARE @GscopeID [int]
+DECLARE GscopeCusror CURSOR SCROLL
+FOR SELECT MapPoints,GscopeID FROM [dbo].[GEO_Gscope] WHERE MapPoints IS NOT NULL AND ISDELETE=0 ORDER BY GscopeID
+	Open GscopeCusror
+		FETCH NEXT FROM GscopeCusror
+			INTO @MapPoints,@GscopeID
+			WHILE(@@Fetch_Status = 0)
+                  BEGIN
+                         BEGIN
+							PRINT @GscopeID
+
+							SELECT @GscopeID,CONVERT(FLOAT,LEFT(ITEMS,CHARINDEX(',',ITEMS)-1)),
+							CONVERT(FLOAT,RIGHT(ITEMS,LEN(ITEMS)-CHARINDEX(',',ITEMS))) FROM dbo.F_Split(@MapPoints,';')
+
+							EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
+								  @OperationType = 'ADD',
+								  @ZoneID = 0,
+								  @GscopeID = @GscopeID,
+								  @StreetID = 0,
+								  @MapPoints = @MapPoints
+                         END
+						   FETCH NEXT FROM GscopeCusror
+						INTO @MapPoints,@GscopeID
+                  END
+            CLOSE GscopeCusror
+		    DEALLOCATE  GscopeCusror
+
+
+
+--初始化片区坐标
+SELECT * FROM [dbo].[GEO_MapPoints] WHERE ZoneID>0
+SELECT * FROM  [dbo].[GEO_BusinessZone] WHERE MapPoints IS NOT NULL
+
+
+DECLARE @MapPoints nvarchar(max)
+DECLARE @ZoneID [int]
+DECLARE ZoneCusror CURSOR SCROLL
+FOR SELECT MapPoints,ZoneID FROM  [dbo].[GEO_BusinessZone] WHERE MapPoints IS NOT NULL AND ISDELETE=0 ORDER BY ZoneID
+	Open ZoneCusror
+		FETCH NEXT FROM ZoneCusror
+			INTO @MapPoints,@ZoneID
+			WHILE(@@Fetch_Status = 0)
+                  BEGIN
+                         BEGIN
+							PRINT @ZoneID
+
+							SELECT @ZoneID,CONVERT(FLOAT,LEFT(ITEMS,CHARINDEX(',',ITEMS)-1)),
+							CONVERT(FLOAT,RIGHT(ITEMS,LEN(ITEMS)-CHARINDEX(',',ITEMS))) FROM dbo.F_Split(@MapPoints,';')
+
+							EXEC [dbo].[SP_HDC_EDIT_GEO_MapPoints]
+								  @OperationType = 'ADD',
+								  @ZoneID = @ZoneID,
+								  @GscopeID = 0,
+								  @StreetID = 0,
+								  @MapPoints = @MapPoints
+                         END
+						   FETCH NEXT FROM ZoneCusror
+						INTO @MapPoints,@ZoneID
+                  END
+            CLOSE ZoneCusror
+		    DEALLOCATE  ZoneCusror
+--修改片区
+ UPDATE  SOURCE   SET  SOURCE.MapPoints=B.TempMapPoints
+ FROM
+ (
+  SELECT A.ZoneID,
+ STUFF((SELECT   CONVERT(varchar(100),CAST([Longitudes] AS DECIMAL(20,13)))+','+CONVERT(varchar(100),CAST([Latitudes] AS DECIMAL(18,13)))+';'
+ from [dbo].[GEO_MapPoints] ep WITH(NOLOCK)  where   ep.zoneid=A.ZoneID
+  for xml path('')),1,0,'')  as TempMapPoints
+  from  [dbo].[GEO_BusinessZone] A
+  ) AS B
+
+  INNER JOIN [dbo].[GEO_BusinessZone]  AS SOURCE
+  ON SOURCE.ZoneID=B.ZoneID
+
+
+ UPDATE  SOURCE   SET  SOURCE.MapPoints=B.TempMapPoints
+ FROM
+ (
+  SELECT A.[GscopeID],
+ STUFF((SELECT   CONVERT(varchar(100),CAST([Longitudes] AS DECIMAL(20,13)))+','+CONVERT(varchar(100),CAST([Latitudes] AS DECIMAL(18,13)))+';'
+ from [dbo].[GEO_MapPoints] ep WITH(NOLOCK)  where   ep.[GscopeID]=A.[GscopeID]
+  for xml path('')),1,0,'')  as TempMapPoints
+  from  [dbo].[GEO_Gscope] A
+  ) AS B
+
+  INNER JOIN [dbo].[GEO_Gscope]  AS SOURCE
+  ON SOURCE.[GscopeID]=B.[GscopeID]
+
+
+ UPDATE  SOURCE   SET  SOURCE.MapPoints=B.TempMapPoints
+ FROM
+ (
+  SELECT A.[StreetID],
+ STUFF((SELECT   CONVERT(varchar(100),CAST([Longitudes] AS DECIMAL(20,13)))+','+CONVERT(varchar(100),CAST([Latitudes] AS DECIMAL(18,13)))+';'
+ from [dbo].[GEO_MapPoints] ep WITH(NOLOCK)  where   ep.[StreetID]=A.[StreetID]
+  for xml path('')),1,0,'')  as TempMapPoints
+  from [dbo].[GEO_Street] A
+  ) AS B
+
+  INNER JOIN [dbo].[GEO_Street]  AS SOURCE
+  ON SOURCE.[StreetID]=B.[StreetID]

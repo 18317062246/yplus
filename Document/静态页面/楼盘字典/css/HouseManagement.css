@@ -1,0 +1,334 @@
+main {
+  display: flex;
+}
+main aside {
+  width: 60px;
+  height: 680px;
+  background: #FFFFFF;
+  box-shadow: 1px 0 2px 0 rgba(224, 224, 224, 0.5);
+}
+main .container {
+  box-sizing: border-box;
+  margin-top: 40px;
+  width: 100%;
+}
+main .container .top {
+  height: 34px;
+  background: #FFFFFF;
+}
+main .container .content {
+  padding: 10px;
+}
+main .container .content h2 {
+  height: 21px;
+  font-weight: Bold;
+  font-size: 16px;
+  color: #EE6B6B;
+  text-shadow: 0 2px 2px rgba(121, 0, 4, 0.1);
+}
+main .container .content .con-top {
+  margin-top: 5dpx;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  padding: 15px 10px;
+  background-color: #ffffff;
+  border-radius: 6px;
+}
+main .container .content .con-top .item {
+  position: relative;
+  margin: 5px 0;
+  margin-right: 10px;
+}
+main .container .content .con-top .item span {
+  margin-right: 5px;
+}
+main .container .content .con-top .item input {
+  border-radius: 6px;
+  width: 120px;
+  height: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  padding-left: 5px;
+}
+main .container .content .con-top .item .name {
+  width: 200px;
+  height: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+}
+main .container .content .con-top .item .time {
+  width: 240px;
+  height: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 5px;
+}
+main .container .content .con-top .item .search {
+  width: 88px;
+  height: 26px;
+  background: #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.25);
+  border-radius: 6px;
+  border: none;
+  color: #fff;
+}
+main .container .content .con-top .item .reset {
+  width: 56px;
+  height: 26px;
+  background: #519DA6;
+  box-shadow: 0 2px 4px 0 rgba(82, 157, 166, 0.25);
+  border-radius: 6px;
+  border: none;
+  color: #fff;
+}
+main .container .content .con-top .item i {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+}
+main .container .content .con-top .items {
+  display: flex;
+  align-items: center;
+}
+main .container .content .con-top .items .department {
+  border-radius: 6px 0 0 6px;
+}
+main .container .content .con-top .items .person {
+  border-radius: 0 6px 6px 0;
+  margin-left: -1px;
+}
+main .container .content table {
+  width: 100%;
+}
+main .container .content table thead tr {
+  height: 40px;
+  background-color: #F5F5F5;
+}
+main .container .content table td {
+  text-align: center;
+}
+main .container .content table th {
+  text-align: center;
+}
+main .container .content table tbody tr {
+  height: 38px;
+  background: #FFFFFF;
+  box-shadow: inset 0 -1px 0 0 #E0E0E0;
+}
+main .container .content table tbody tr.active {
+  height: 38px;
+  background: rgba(238, 107, 107, 0.1);
+  box-shadow: inset 0 -1px 0 0 #E0E0E0;
+}
+main .container .content .list {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+main .container .content .list li {
+  position: relative;
+  padding: 0 10px;
+  height: 30px;
+  line-height: 30px;
+  border: 1px solid #f8f8f8;
+  background-color: #fff;
+}
+main .container .content .list li.active {
+  border: 1px solid #EE6B6B;
+  border-radius: 3px;
+}
+main .container .content .list li select {
+  border: none;
+}
+main .container .content .list li i {
+  z-index: 2;
+  position: absolute;
+  right: 1px;
+}
+.bg {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+.bg .mask {
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  width: 440px;
+  border-radius: 12px;
+}
+.bg .mask .m-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 42px;
+  font-size: 14px;
+  color: #333;
+}
+.bg .mask .m-top span {
+  font-weight: Bold;
+  font-size: 16px;
+  color: #333333;
+}
+.bg .mask .m-center {
+  padding: 0 20px;
+}
+.bg .mask .m-center span {
+  display: block;
+  font-weight: Bold;
+  font-size: 12px;
+  color: #333333;
+  margin-bottom: 20px;
+}
+.bg .mask .m-center .box img {
+  width: 400px;
+  height: 300px;
+  margin-bottom: 15px;
+}
+.bg .mask .m-center .box .item {
+  margin-bottom: 15px;
+}
+.bg .mask .m-center .box .floor {
+  width: 200px;
+}
+.bg .mask .m-center .box .floor input {
+  height: 26px;
+  width: 200px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+}
+.bg .mask .m-center .box .floor p {
+  display: flex;
+  width: 100%;
+  margin-bottom: 5px;
+}
+.bg .mask .m-center .box .floor p span {
+  width: 48px;
+  height: 16px;
+  font-size: 12px;
+  color: #EE6B6B;
+  margin: 0;
+}
+.bg .mask .m-center .box .house p {
+  display: flex;
+  width: 100%;
+  margin-bottom: 5px;
+}
+.bg .mask .m-center .box .house p span {
+  width: 48px;
+  height: 16px;
+  font-size: 12px;
+  color: #EE6B6B;
+  margin: 0;
+}
+.bg .mask .m-center .box .house .h {
+  display: flex;
+  position: relative;
+}
+.bg .mask .m-center .box .house .h input {
+  width: 200px;
+  height: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 0 6px 6px 0;
+  padding-left: 5px;
+}
+.bg .mask .m-center .box .house .h i {
+  position: absolute;
+  top: 5px;
+  left: 180px;
+}
+.bg .mask .m-center .box .house .h .number {
+  width: 100px;
+  height: 26px;
+  background: #F3F3F3;
+  border: 1px solid #E0E0E0;
+  border-radius: 5px 0 0 5px;
+  font-size: 12px;
+  color: #999999;
+}
+.bg .mask .m-center .box .house .h select {
+  width: 100px;
+  height: 28px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  padding-left: 5px;
+}
+.bg .mask .m-center .box .room p {
+  display: flex;
+  width: 100%;
+  margin-bottom: 5px;
+}
+.bg .mask .m-center .box .room p span {
+  width: 48px;
+  height: 16px;
+  font-size: 12px;
+  color: #EE6B6B;
+  margin: 0;
+}
+.bg .mask .m-center .box .room .h {
+  display: flex;
+  justify-content: space-around;
+}
+.bg .mask .m-center .box .room .h .boxs {
+  position: relative;
+  display: flex;
+}
+.bg .mask .m-center .box .room .h .boxs input {
+  width: 90px;
+  height: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+  padding-left: 5px;
+}
+.bg .mask .m-center .box .room .h .boxs span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  padding: 0 7px;
+  height: 26px;
+  line-height: 26px;
+  background: #F3F3F3;
+  border: 1px solid #E0E0E0;
+  border-radius: 0 6px 6px 0;
+}
+.bg .mask .m-bot {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+}
+.bg .mask .m-bot button {
+  width: 92px;
+  height: 40px;
+  background: #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  border: none;
+  color: #fff;
+}
+.bg .mask .m-bot #cancel {
+  width: 92px;
+  height: 40px;
+  background: #FFFFFF;
+  border: 1px solid #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #EE6B6B;
+  margin-right: 20px;
+}

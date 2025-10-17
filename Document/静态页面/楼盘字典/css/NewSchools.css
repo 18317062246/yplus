@@ -1,0 +1,206 @@
+main {
+  padding-top: 40px;
+}
+main .content {
+  padding-left: 10px;
+}
+main .content h2 {
+  height: 40px;
+  line-height: 40px;
+  font-size: 16px;
+  color: #EE6B6B;
+  font-weight: bold;
+  width: 64px;
+  text-shadow: 0 2px 2px rgba(121, 0, 4, 0.1);
+}
+main .content .content-title {
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+main .content .content-title .top {
+  border-bottom: 1px solid #E0E0E0;
+}
+main .content .content-title .top .title {
+  width: 56px;
+  height: 19px;
+  font-family: MicrosoftYaHei-Bold;
+  font-weight: Bold;
+  font-size: 14px;
+  color: #333333;
+  letter-spacing: 0;
+}
+main .content .content-title .item {
+  box-sizing: border-box;
+  display: flex;
+  height: 72px;
+}
+main .content .content-title .item .el-form {
+  display: flex;
+}
+main .content .content-title .item .el-form .el-form-item {
+  margin-right: 52px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+main .content .content-title .item .el-form .el-form-item .el-form-item__label {
+  text-align: left;
+  padding-left: 10px;
+}
+main .content .content-title .item .el-form .el-form-item .span {
+  position: absolute;
+  top: -30px;
+  left: 54px;
+  font-size: 12px;
+  color: #EE6B6B;
+}
+main .content .content-title .item .el-form .el-form-item .span1 {
+  position: absolute;
+  top: -30px;
+  left: 28px;
+  font-size: 12px;
+  color: #EE6B6B;
+}
+main .content .content-title .item .el-form .el-form-item .span2 {
+  position: absolute;
+  top: -30px;
+  left: 38px;
+  font-size: 12px;
+  color: #EE6B6B;
+}
+main .content .content-title .item .el-form .el-form-item .span3 {
+  position: absolute;
+  top: -30px;
+  left: 65px;
+  font-size: 12px;
+  color: #EE6B6B;
+}
+main .content .content-title .item .el-form .el-form-item .el-form-item__label {
+  height: 20px;
+  margin-bottom: 10px;
+}
+main .content .content-title .item .el-form .el-form-item .el-form-item__content {
+  margin-left: 10px !important;
+}
+main .content .content-title .item .el-form .el-form-item .el-form-item__content .el-input__inner {
+  height: 26px;
+}
+main .content .content-title .item .el-form .el-form-item .add {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  display: inline-block;
+  padding: 0 8px;
+  height: 24px;
+  background: #F3F3F3;
+  border: 1px solid #E0E0E0;
+  border-radius: 0 6px 6px 0;
+  text-align: center;
+  line-height: 26px;
+}
+main .content .content-title .item .el-form .el-form-item .el-select .el-input__inner {
+  width: 245px;
+}
+main .content .content-title .items {
+  margin-top: 10px;
+  padding-left: 10px;
+}
+main .content .content-title .items .checkbox {
+  margin-top: 10px;
+}
+main .content .information {
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+main .content .information .top {
+  border-bottom: 1px solid #E0E0E0;
+}
+main .content .information .top .title {
+  width: 56px;
+  height: 19px;
+  font-family: MicrosoftYaHei-Bold;
+  font-weight: Bold;
+  font-size: 14px;
+  color: #333333;
+  letter-spacing: 0;
+}
+main .content .information .item .el-form-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+main .content .information .item .el-form-item .el-form-item__content {
+  margin-left: 0 !important;
+}
+main .content .information .item .el-form-item span {
+  position: absolute;
+  top: 20px;
+  right: 10px;
+}
+main .content .SchoolImg {
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+main .content .SchoolImg .top {
+  border-bottom: 1px solid #E0E0E0;
+}
+main .content .SchoolImg .top .title {
+  width: 56px;
+  height: 19px;
+  font-family: MicrosoftYaHei-Bold;
+  font-weight: Bold;
+  font-size: 14px;
+  color: #333333;
+  letter-spacing: 0;
+}
+main .content .SchoolImg .top .update {
+  width: 92px;
+  height: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+}
+main .content .SchoolImg .botton {
+  display: flex;
+}
+main .content .SchoolImg .botton .item {
+  margin-top: 16px;
+  width: 220px;
+  height: 200px;
+  background: #FFFFFF;
+  border: 1px solid #ECEFF2;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-right: 15px;
+}
+main .content .SchoolImg .botton .item img {
+  width: 100%;
+  height: 164px;
+}
+main .content .SchoolImg .botton .item p {
+  line-height: 32px;
+  padding-left: 10px;
+}
+main .foot {
+  margin-top: 20px;
+  margin-left: 554px;
+}
+main .foot .preserve {
+  width: 92px;
+  height: 40px;
+  background: #EE6B6B;
+  box-shadow: 0 2px 4px 0 rgba(238, 107, 107, 0.2);
+  border-radius: 5px;
+  color: #fff;
+  font-size: 14px;
+}

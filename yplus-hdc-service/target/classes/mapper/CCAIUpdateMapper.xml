@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.CCAIUpdateMapper">
+    <select id="batchInsert"  parameterType="java.util.List">
+        <if test="list!=null and list.size() > 0">
+          INSERT [dbo].[LOG_CCAI_Update] (
+            [EstateID]
+            ,[BuildingID]
+            ,[HouseID]
+            ,[OldValue]
+            ,[NewValue]
+            ,[UpdateLog]
+            ,[CreateTime]
+            )
+            VALUES
+            <foreach collection="list" item="item" index="index" separator=",">
+                (
+                    #{item.estateID},
+                    #{item.buildingID},
+                    #{item.houseID},
+                    #{item.oldValue},
+                    #{item.newValue},
+                    #{item.updateLog},
+                    GETDATE()
+                )
+            </foreach>
+        </if>
+    </select>
+</mapper>

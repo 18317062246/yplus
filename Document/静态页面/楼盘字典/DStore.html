@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="css/DStore.css">
+</head>
+
+<body>
+    <!-- 头部 -->
+    <header class="w">
+        <!-- 头部左边 -->
+        <div class="logo">
+            <img src="images/logo.png" alt="">
+        </div>
+        <!-- 头部右边 -->
+        <div class="right">
+            <img src="images/消息.png" alt="" class="news">
+            <div class="message">99+</div>
+            <img src="images/工具.png" alt="" class="tool">
+            <img src="images/工具.png" alt="" class="pic">
+            <span class="user">centa</span> | <span class="logout">退出</span>
+        </div>
+    </header>
+    <!-- 主体 -->
+    <main>
+        <aside>
+            <ul>
+                <li>
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>楼层管理</p>
+                </li>
+                <li class="active">
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>字典参数</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>学校管理</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>清洗工具</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>操作日志</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-hezi201"></i>
+                    <p>回收站</p>
+                </li>
+
+            </ul>
+        </aside>
+        <div class="container">
+            <div class="top">
+                <div class="top_left">
+                    <button>首页</button>
+                    <div class="btn"><img src="images/刷新.png" /> 通盘房源 <img src="images/关闭.png" /></div>
+                    <button>房源详情</button>
+                </div>
+                <i class="iconfont icon-xiala"></i>
+            </div>
+            <div class="content">
+                <h2>字典参数-门店</h2>
+                <div class="con-top">
+                    <a href="DictionaryParameters.html">行政区</a>
+                    <a href="DGeography.html">地理片区</a>
+                    <a href="DPlate.html">板块</a>
+                    <a href="DLine.html">地理线路</a>
+                    <a href="DSite.html">地铁站点</a>
+                    <a href="#" class="active">门店</a>
+                    <a href="DInformation.html">楼盘基本信息</a>
+                    <i class="iconfont icon-shuaxin"></i>
+                    <span>刷新参数数据</span>
+                </div>
+                <div class="c-center">
+                    <button class="add" id="add">新增门店</button>
+                    <div class="c-right">
+                        <select>
+                            <option value="1">门店 </option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                        <input type="text" name="" id="" placeholder="请输入门店">
+                        <button class="search">搜索</button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>门店</th>
+                            <th>所属行政区</th>
+                            <th>板块</th>
+                            <th>地址</th>
+                            <th>电话</th>
+                            <th>更新时间</th>
+                            <th>操作</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="#">123</a></td>
+                            <td>浦东新区</td>
+                            <td>世博滨江</td>
+                            <td>123</td>
+                            <td></td>
+                            <td>2022/3/9 16:31:42</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">111</a></td>
+                            <td>浦东新区</td>
+                            <td>世博滨江</td>
+                            <td>1111</td>
+                            <td></td>
+                            <td>2022/3/9 16:25:24</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">1</a></td>
+                            <td>上海市静安区</td>
+                            <td>新闸路板块</td>
+                            <td>123</td>
+                            <td>1111111</td>
+                            <td>2022/3/9 15:56:44</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">门店名称Sun</a></td>
+                            <td>行政区名称Sun</td>
+                            <td>板块Sun</td>
+                            <td>门店地址</td>
+                            <td>66666666</td>
+                            <td>2022/3/9 15:56:07</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">yoyo测试门店</a></td>
+                            <td>yoyo测试*行政区名称</td>
+                            <td>yoyo测试</td>
+                            <td>上海市长宁区来福士广场写字楼二座</td>
+                            <td>0512-8888888</td>
+                            <td>2022/3/9 14:57:26</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">上海浦东分行-总行</a></td>
+                            <td>上海浦东行政区</td>
+                            <td>上海浦东板块</td>
+                            <td>上海市浦东新区国耀路211号鲁能国际中心C座16楼</td>
+                            <td>0215178</td>
+                            <td>2022/1/17 17:35:38</td>
+                            <td> <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">测试A1门店</a> </td>
+                            <td>测试行政区A1</td>
+                            <td>虹口测试板块1</td>
+                            <td>A1测试门店地址</td>
+                            <td>13900000000</td>
+                            <td>2022/1/14 16:56:07</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">联合大厦</a></td>
+                            <td>测试行政区</td>
+                            <td>测试板块</td>
+                            <td>1111111111111111111111111111111</td>
+                            <td>66666666</td>
+                            <td>2021/10/26 09:45:41</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">保利国际广场</a></td>
+                            <td>测试行政区</td>
+                            <td>测试板块</td>
+                            <td>保利广场警察局</td>
+                            <td>01011111111</td>
+                            <td>2021/10/26 09:29:46</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">天汇中心</a></td>
+                            <td>和平区</td>
+                            <td>南市</td>
+                            <td>和平区福安大街</td>
+                            <td>83867888</td>
+                            <td>2020/7/10 16:47:09</td>
+                            <td>
+                                <button>编辑</button>
+                                <button>删除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul class="list">
+
+                    <li>上一页</li>
+                    <li class="active">1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                    <li class="dot">...</li>
+                    <li>50</li>
+                    <li>下一页</li>
+                    <li>
+                        <select>
+                            <option value="1">10条/页 </option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <!-- 遮挡层 -->
+    <div class="bg">
+        <div class="mask">
+            <div class="m-top">
+                <span>新增门店</span>
+                <i class="iconfont icon-cuo" id="wrong"></i>
+            </div>
+            <form>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            门店名称
+                        </label>
+                        <input type="text" placeholder="请输入门店名称">
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            门店电话
+                        </label>
+                        <input type="text" placeholder="请输入电话号码">
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            行政区
+                        </label>
+                        <select>
+                            <option value="0">请选择行政区</option>
+                            <option value="1">浦东新区</option>
+                            <option value="2">上海市静安区</option>
+                            <option value="3">行政区名称Sun</option>
+                            <option value="4">上海浦东行政区</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            <span>*</span>
+                            官网板块
+                        </label>
+                        <select>
+                            <option value="0">请选择板块</option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            <span>*</span>
+                            经度
+                        </label>
+                       <input type="text" placeholder="请输入经度">
+                    </div>
+                    <div class="i-right">
+                        <label>
+                            <span>*</span>
+                            纬度
+                        </label>
+                       <input type="text" placeholder="请输入纬度">
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="box">
+                        <label>
+                            主营小区
+                        </label>
+                       <input type="text" placeholder="请输入小区名称">
+                       <span>
+                           <i class="iconfont icon-jiahao"></i>
+                       </span>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="i-left">
+                        <label>
+                            运营状态
+                        </label>
+                       <select>
+                           <option value="0">运营</option>
+                           <option value="1">休眠</option>
+                           <option value="2">运营</option>
+                       </select>
+                       <i class="iconfont icon-xiala"></i>
+                    </div>
+                </div>
+                <div class="item items">
+                    <div class="i-left">
+                        
+                        <label>
+                            <span>*</span>
+                            门店地址
+                        </label>
+                      <input type="text" placeholder="请输入门店地址">
+                    </div>
+                </div>
+                <div class="item items tearea" style="margin-bottom: 45px;">
+                    <div class="i-left">
+                        
+                        <label>
+                
+                            门店简介
+                        </label>
+                      <textarea>请输入门店简介</textarea>
+                    </div>
+                </div>
+                <div class="item items tearea">
+                    <div class="i-left">
+                        
+                        <label>
+                
+                            门店荣誉
+                        </label>
+                      <textarea>请输入门店荣誉</textarea>
+                    </div>
+                </div>
+
+            </form>
+            <div class="m-bot">
+                <button id="cancel">取消</button>
+                <button>提交</button>
+            </div>
+        </div>
+        <div class="remove">
+            <div class="r-top">
+                <span>信息</span>
+                <i class="iconfont icon-cuo error"></i>
+            </div>
+            <div class="r-content">
+                确认要删除此条数据吗？
+            </div>
+            <div class="r-bot">
+                <button class="sure">确认</button>
+                <button class="qx">取消</button>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="js/Dparameters.js"></script>
+</html>

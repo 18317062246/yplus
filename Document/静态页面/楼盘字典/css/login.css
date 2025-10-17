@@ -1,0 +1,188 @@
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0px;
+    margin: 0px;
+    font-size: 12px;
+    color: #333333;
+    background: #eceff2;
+    font-family: "Microsoft Yahei", PingFangSC-Regular;
+}
+#shangpu {
+    width: 100%;
+    height: 100%;
+}
+.login-content {
+    position: relative;
+    height: 100%;
+}
+.login {
+    background: url(./../images/login-bg.8dd629f0.png) no-repeat;
+    background-size: 100% 100%;
+    height: 100%;
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.login-ifno {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    height: 100%;
+    position: relative;
+}
+.login-ifno .info-log {
+    width: 67px;
+    height: 20px;
+    position: absolute;
+    left: 20px;
+    top: 20px;
+}
+.login-ifno .info-img {
+    width: 373.33px;
+    height: 92px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+.login-body {
+    width: 40%;
+    height: 100%;
+    position: relative;
+    background: rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: saturate(180%) blur(4px);
+    backdrop-filter: saturate(180%) blur(4px);
+}
+.login-body .login-box {
+    position: absolute;
+    top: 45%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    width: 260px;
+    left: 40px;
+}
+.login-body .login-box .el-tabs {
+    width: 260px;
+    height: 269px;
+}
+.login-body .login-box .el-tabs__header {
+    margin: 0 0 30px;
+}
+.login-body .el-tabs__header .el-tabs__nav-wrap {
+    overflow: hidden;
+    margin-bottom: -1px;
+    position: relative;
+}
+.login-body .el-tabs__header .el-tabs__nav-scroll {
+    overflow: hidden;
+}
+.login-body .el-tabs__header .tablist {
+    height: 27px;
+    white-space: nowrap;
+    position: relative;
+    -webkit-transition: -webkit-transform 0.3s;
+    transition: -webkit-transform 0.3s;
+    transition: transform 0.3s;
+    transition: transform 0.3s, -webkit-transform 0.3s;
+    display: flex;
+    z-index: 2;
+}
+.login-body .el-tabs__header .el-tabs__active-bar {
+    width: 32px !important;
+    height: 3px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background-color: #ee6b6b;
+    z-index: 1;
+}
+.login-body .el-tabs__header .tablist .el-tabs__item {
+    color: #666666;
+    font-weight: Bold;
+    font-size: 16px;
+    height: 21px;
+    line-height: 21px;
+}
+.login-body .el-tabs__header .tablist #tab-second {
+    padding: 0 10px 0 10px;
+}
+.login-body .el-tabs__content {
+    overflow: hidden;
+    position: relative;
+}
+.login-body .el-tabs__content .el-tab-pane {
+    margin: 0;
+    padding: 0;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+.login-body .el-tabs__content .el-form {
+    width: 260px;
+    height: 213px;
+}
+.login-body .el-tabs__content .el-form-item {
+    color: #acb0b9;
+    border-bottom: 1px solid #f2f2f2;
+    margin-bottom: 20px;
+}
+.login-body .el-tabs__content .el-form-item label {
+    font-weight: Bold;
+    margin-bottom: 10px;
+    color: #333333;
+    line-height: 16px;
+}
+.login-body .el-tabs__content .el-form-item .el-autocomplete {
+    width: 260px;
+    position: relative;
+    display: inline-block;
+    outline: none;
+    border: none;
+    height: 38px;
+    padding-left: 10px;
+    border-radius: 6px;
+    line-height: 26px;
+    font-size: 12px;
+    margin-top: 10px;
+}
+.login-body .el-tabs__content .el-form .el-button {
+    width: 100%;
+    background-color: #ee6b6b;
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    height: 40px;
+    vertical-align: middle;
+    font-size: 12px;
+    color: #fff;
+}
+.login-body .footer {
+    font-size: 12px;
+    position: absolute;
+    bottom: 21px;
+    left: 40px;
+    color: #333333;
+}
+.login-body .footer .tolink-tag {
+    margin-bottom: 10px;
+}
+.login-body .footer .tolink-tag a {
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+}
+.login-body .footer .tolink-tag span {
+    display: inline-block;
+    width: 1px;
+    height: 12px;
+    opacity: 0.2;
+    background: #000000;
+    margin: 0 12px;
+    position: relative;
+    top: 1px;
+}

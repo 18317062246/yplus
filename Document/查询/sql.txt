@@ -1,0 +1,10 @@
+查询有户型图的房间信息
+SELECT TOP 1000  oh.*
+  FROM [dbo].[EST_HouseTypeImg] as eht
+  inner join
+  [dbo].[ORM_House_HouseTypeImg] as orm
+  on eht.HouseTypeImgID=orm.HouseTypeImgID
+  inner join
+  [dbo].[ORM_HouseID] as oh
+  on orm.HouseID=oh.HouseID
+  where eht.IsDelete=0

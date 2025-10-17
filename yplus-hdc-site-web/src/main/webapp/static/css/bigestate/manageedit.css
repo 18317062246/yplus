@@ -1,0 +1,344 @@
+@font-face {
+	font-family: 'iconfont';
+	/* project id 260711 */
+	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot');
+	src: url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.eot?#iefix') format('embedded-opentype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.woff') format('woff'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.ttf') format('truetype'), url('//at.alicdn.com/t/font_lw9rdegd48bvgqfr.svg#iconfont') format('svg');
+}
+body {
+    height: 2000px;
+}
+.c-left .layui-nav .layui-nav-item a {
+    padding: 0px 0px !important;
+}
+
+.marginTop6{
+    margin-top: 6px;
+}
+
+.iconfont {
+	font-family: "iconfont" !important;
+	font-size: 30px;
+	font-style: normal;
+	-webkit-font-smoothing: antialiased;
+	-webkit-text-stroke-width: 0.2px;
+	-moz-osx-font-smoothing: grayscale;
+	margin-right: 10px;
+	position: relative;
+}
+body {
+    background-color: #ECEFF2;
+}
+.header {
+    display: flex;
+    flex-direction: row;
+    width: calc(105% - 81px);
+    height: 40px;
+    background-color: #fff;
+ 
+}
+.maxPic {
+    margin-left: 20px;
+}
+.maxPic img {
+    width: 70px;
+    height: 24px;
+    margin-top: 4px;
+}
+.messagePic {
+    position: relative;
+}
+.messagePic img{
+    width: 26px;
+    height: 26px;
+    margin-left: 1050px;
+    margin-top: 4px;
+}
+.bubble {
+    width: 32px;
+    height: 18px;
+    background-color: #FFB158;
+    border-radius: 8px;
+    margin-left: 940px;
+    position: absolute;
+    top: -1%;
+    left: 11%;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+.toolPic img{
+    width: 26px;
+    height: 26px;
+    margin-left: 30px;
+    margin-top: 4px;
+}
+.pic {
+    width: 26px;
+    height: 26px;
+    background-color: #999;
+    border-radius: 30px;
+    margin-left: 40px;
+    margin-top: 4px;
+}
+.CentaFont {
+    margin-left: 10px;
+    font-weight: bold;
+    margin-left: 10px;
+    margin-top: 8px;
+}
+.shu {
+    margin-left: 10px;
+    margin-top: 8px;
+}
+.quitBtn {
+    margin-left: 10px;
+    margin-top: 8px;
+    border: none;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* left side */
+.layui-nav{
+   display: inline-block;
+   width: 30px;
+   height: 100%;
+   background-color: #fff !important;
+   color: #000;
+   overflow: hidden;
+}
+.layui-nav  {
+    height: 1500px !important;
+}
+.c-left ul{
+    width: 81px !important;
+    height: 855px ;
+}
+.c-left .layui-nav li{
+   display: flex;
+   flex-direction: column;
+   margin-bottom: -30px;
+}
+.c-left .layui-nav li a {
+    font-size: 13px;
+}
+.c-left .layui-nav li img{
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    text-align: center;
+    margin-bottom: -30px;
+ }
+.layui-nav li{
+    margin-top: 10px;
+    margin-left: 20px;
+}
+.layui-nav-item a {
+    color: #000 !important;
+}
+.c-center {
+    /* float: left; */
+    display: flex;
+    position:static !important;
+    width: 100% !important;
+}
+
+.c-left {
+    height: 670px !important;
+    position:static !important;
+}
+.main {
+    float: right;
+    width: calc(100% - 81px);
+    height: 900px;
+    /* overflow: hidden; */
+}
+/* .font-one {
+    color: #EE6B6B;
+    font-size: 16px;
+    font-weight: bold;巍峨
+    margin-left: 10px;
+    margin-top: 10px;
+} */
+.main-top {
+    width: calc(100% - 81px);;
+    height: 93px;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-left: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.main-title {
+    display: flex;
+    flex-direction: row;
+    width: 1500px;
+}
+.layui-tab {
+    /* width: 1420px; */
+    background-color: #fff;
+    width: calc(105% - 81px);
+}
+.layui-tab .layui-tab-title{
+    display: inline-block;
+    overflow: hidden;
+
+}
+.layui-tab .layui-tab-title li {
+    width: 64px;
+    height: 30px;
+    line-height: 32px;
+    margin-left: 3px;
+    margin-top: 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    background-color: #fff;
+    color: #999999;
+}
+
+/* .font-one {
+    margin-top: 15px;
+    margin-left: 15px;
+    font-size: 16px;
+    font-weight: bold;
+} */
+#font-one {
+    margin-top: 15px;
+    margin-left: 15px;
+    font-size: 16px !important;
+    font-weight: bold;
+    color: #EE6B6B;
+}
+.main-content {
+    width: calc(105% - 81px);
+    height: 100%;
+    background-color: #fff;
+    border-radius: 6px;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+#landNumber{
+    width: 193px;
+}
+#completeYear{
+    width: 200px;
+}
+.sumoEstateDiv .SumoSelect{
+    width: 100%;
+}
+
+.sumoEstateDiv .select2{
+    width: 100% !important;
+}
+
+.bigEstateTitle {
+    display: inline-block;
+    font-size: 14px;
+    color: #333333;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+.main-content hr {
+    margin-left: 20px;
+    margin-right: 20px;
+    color: #E0E0E0;
+}
+.main-content-form {
+    display: flex;
+}
+.layui-form {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+
+.layui-form .layui-input {
+    height: 28px;
+
+}
+.urban {
+    width: 188px !important;
+}
+
+.completeYear-p{
+    margin-left: 26px !important;
+}
+
+.urbanRow {
+    display: flex !important;
+    margin-top: 12px;
+}
+#lableTop {
+    margin-top: 12px;
+    white-space: nowrap;
+}
+#lableTop-two {
+    margin-top: 12px;
+    margin-left: 26px;
+    white-space: nowrap;
+}
+
+.layui-form-select{
+    margin-top: 5px;
+}
+.input-one {
+    float: left;
+}
+.input-two {
+    float: right;
+}
+.layui-field-box {
+    display: flex;
+}
+.marginLeft {
+    margin-left: 50px !important;
+}
+#lableTopNo {
+    margin-top: 8px !important;
+    margin-right: 12px !important;
+}
+.saveBtn {
+    display: block;
+    width: 56px;
+    height: 28px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 3px;
+    color: #fff;
+    text-align: center;
+    line-height: 28px;
+    margin: 0 45%;
+    cursor: pointer;
+}
+
+#selectShow {
+    display: block;
+    width: 510px;
+    height: 26px;
+    margin-top: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+}
+
+.divBody{
+    width: 100%;
+}
+
+.widthLeft{
+    width: 120px;
+}
+.widthRight{
+    width: 145px;
+}
+
+
+.selectMultiMargin .select2 {
+    width: 100% !important;
+}

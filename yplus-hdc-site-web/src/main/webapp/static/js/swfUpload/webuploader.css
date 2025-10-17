@@ -1,0 +1,67 @@
+﻿.webuploader-container {
+    position: relative;
+}
+
+.webuploader-element-invisible {
+    position: absolute !important;
+    clip: rect(1px 1px 1px 1px); /* IE6, IE7 */
+    clip: rect(1px,1px,1px,1px);
+}
+
+
+_::-webkit-full-page-media, _:future, :root .webuploader-pick {
+    padding: 8px 11px;
+}
+
+    @media screen and (-webkit-min-device-pixel-ratio:0) { 
+        .webuploader-pick {
+          padding: 8px 11px;
+
+}
+}
+
+
+.webuploader-pick {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    background: #BC0000;
+    padding: 5px 7px;
+    color: #fff;
+    text-align: center;
+    border-radius: 3px;
+    overflow: hidden;
+    font-family: 'Microsoft YaHei';
+    [;padding:8px 11px;] 
+}
+
+
+.webuploader-pick-hover {
+    background: #BC0000;
+    font-family: 'Microsoft YaHei';
+}
+
+.webuploader-pick-disable {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.addImage .webuploader-pick, .addImage .webuploader-element-invisible, .btn-UpImg .uploader-list {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    color: #fff;
+    text-align: center;
+    border-radius: 3px;
+    background: none;
+    padding: 0px;
+    font-family: 'Microsoft YaHei';
+    height: 120px;
+    width: 120px;
+    overflow: visible;
+}
+
+.ImportCleanClass .menuButton .webuploader-pick {
+    background: none !important;
+    padding: 0px !important;
+}

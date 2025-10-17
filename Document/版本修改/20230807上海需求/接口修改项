@@ -1,0 +1,230 @@
+ //根据楼盘ID获取楼盘地址集合
+ -- 补充︰关联楼盘，增加关联的楼盘，在楼盘地址处自动增加上该楼盘的地址
+ DataResult<GetEstateAddressByIdsResponse> result= iEstateDubboService.getEstateAddressByIds(request);
+
+大盘相关
+   AppConfig新增配置
+    hdc.server.city.shortename=sz / sh
+    /**
+     *  上海隐藏掉 商业,写字楼 战区,片区
+     *  上海 住宅战区改名为城区,住宅片区改名为片区
+     *  上海调整栋座地址为下拉必填选项
+     *  上海城区隐藏房源类型
+     AppConfig新增
+     * */
+         /**
+         * 是否是上海
+         * */
+        public Boolean getShangHai()
+        /**
+         * 是否是深圳
+         * */
+        public Boolean getShenZhen()
+
+ addEstate      editEstate getEstate
+ 新增
+    /**
+     * 详细地址 20230807修改 上海存在多个地址
+     * 编辑时需要传入 ID,estateid,addressid,Address 从getEstate中获取
+     * 新增时关联楼盘的地址需要传入 AddressID,Address + 手动输入的传入 Address
+     **/
+    public List<EstateAddressPo> detailAddressList;
+
+请输入需要添加的地址点击提交，验证输入地址是否存在 true  提示楼盘地址已存在 不能执行添加
+     DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
+
+检索楼盘地址
+        SearchEstateAddressRequest request=new SearchEstateAddressRequest();
+        request.count=10
+        request.setEstateIds(integers);
+        request.setAddress("AA");
+        request.setParentEstateID(1);
+        DataResult<SearchEstateAddressResponse> result= iEstateDubboService.searchEstateAddress(request);
+
+楼盘管理变更-产权性质多选
+
+    /**
+     * 产权性质
+     **/
+    public List<Integer> propertyRightList;
+
+字典参数相关
+
+片区列表增加归属部门和围栏坐标
+addBusinessZone updateBusinessZone getBusinessZoneById searchBusinessZone
+新增字段  mapPoints 地图围栏坐标 departmentName 归属部门
+
+地图围栏坐标格式： 经度,纬度;经度,纬度;经度,纬度;
+板块详情返回 mapPoints 地图围栏坐标
+
+街道相关操作
+    @DubboReference(interfaceClass = IStreetDubboService.class, registry = Constants.DUBBO_HDC)
+    private IStreetDubboService iStreetDubboService;
+楼盘管理
+searchEstate
+   修改注释
+    /**
+     * 住宅片区（片区）ID
+     **/
+    public Integer zoneID;
+
+    /**
+     * 住宅战区（城区）ID
+     **/
+    public Integer businessDistrictID;
+    新增字段 查询和返回
+    /**
+     * 归属部门
+     **/
+    public String departmentName;
+
+   归属部门下拉提示
+    BusinessZoneDubboService.searchBusinessZone
+       /**
+         * 归属部门
+         **/
+        public String departmentNameMatch;
+
+楼盘框架
+1、户型图锁定下拉选项
+   SearchEstateRequest
+    /**
+     * 是否户型图锁定
+     **/
+    public Boolean isHouseTypeImgLock;
+
+    /**
+     * 是否锁定
+     **/
+    public Boolean isLock;
+
+    /**
+     * 小区图锁定
+     **/
+    public Boolean isEstateImgLock = false;
+2、物业用途多选
+
+    /**
+     * 物业用途
+     **/
+    public List<Integer> propertyUsages;
+3、楼盘名称下拉选项
+    大盘地址
+        /**
+         * 大盘详细地址
+         **/
+        public String detailAddressForBig;
+4、楼盘名称，产证名称支持拼音首字母查询
+    已支持
+6、搜索大盘，展示大盘关联楼盘结果
+
+    /**
+     * 大盘楼盘名称
+     **/
+    public String bigEstateName;
+
+7、增加类别搜索，支持一手。二手楼盘
+    /**
+     * 楼盘类别 一手：2 二手：3
+     **/
+    public Byte marketLevel;
+列表
+2.增加所属大盘
+
+    public Integer parentEstateID;
+    /**
+     * 父楼盘名称
+     **/
+    public String parentEstateName;
+    /**
+     * 父楼盘别名
+     **/
+    public String parentEstateAlias;
+7、增加楼盘产证明字段显示
+
+    /**
+     * 产证名称
+     **/
+    public String certName;
+
+
+新增/编辑楼盘框架
+2、增加经纬度，自动识别片区，板块
+      经纬度获取片区
+      businessZoneService.getBusinessZoneByLatLong(GetBusinessZoneByLatLongRequest request)
+      经纬度获取板块
+      GscopeDubboService.getGscopeByLatLong(GetGscopeByLatLongRequest request)
+
+3、详细地址：允许添加多个地址，并进行楼盘内判重，重复的不可以再次新增
+     DataResult<Boolean>  result1= iEstateDubboService.existEstateAddress("石厦北一街7号");
+4、增加豪宅盘
+
+    /**
+     * 是否豪宅盘
+     **/
+    public Boolean IsLuxurious = false;
+5、新增楼盘类型 一手楼盘 二手楼盘
+    /**
+     * 楼盘类别 一手：2 二手：3
+     **/
+    public Byte marketLevel;
+
+7、所属街道
+    查询下拉街道
+        SearchStreetRequest
+            DistrictID streetName
+    赋值(name不用赋值)
+            /**
+             * 街道ID
+             **/
+            public Integer streetID;
+
+8、显示所有大盘地址
+    public List<EstateAddressPo> detailAddressList;
+
+
+新增栋座
+6、栋座新增/批量新增页面增加 禁止开租 禁止开售
+    /**
+     * 禁止开售
+     */
+    public Boolean noPublicSale;
+    /**
+     * 禁止开租
+     */
+    public Boolean noPublicRent;
+
+7、房间新增/批量新增页面增加 禁止开租 禁止开售
+    /**
+     * 禁止开售
+     */
+    public Boolean noPublicSale;
+    /**
+     * 禁止开租
+     */
+    public Boolean noPublicRent;
+
+Apollo
+    web 新增 hdc.server.city.shortename=sz
+
+转移图库
+      TransferEstateImagesRequest request1=new TransferEstateImagesRequest();
+        request1.setSourceEstateId(9715);
+        request1.setTargetEstateId(22379);
+        List<Integer> ids=new ArrayList<>();
+        ids.add(19);
+        ids.add(296);
+        request1.setEnumItemIdList(ids);
+        request1.setTransferHouseType(true);
+        transferEstateImages(request1);
+    /**
+     * 转移楼盘图片
+     */
+    DataResult<Boolean> transferEstateImages(TransferEstateImagesRequest request);
+
+
+    /**
+     * 验证户型图是否有房间使用
+     */
+    @Override
+    public DataResult<Boolean> checkHouseTypeImageUseHouse(CheckHouseTypeImageUseHouseRequest request){

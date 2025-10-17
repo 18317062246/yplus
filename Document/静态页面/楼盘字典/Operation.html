@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="css/Operation.css">
+</head>
+
+<body>
+    <!-- 头部 -->
+    <header class="w">
+        <!-- 头部左边 -->
+        <div class="logo">
+            <img src="images/logo.png" alt="">
+        </div>
+        <!-- 头部右边 -->
+        <div class="right">
+            <img src="images/消息.png" alt="" class="news">
+            <div class="message">99+</div>
+            <img src="images/工具.png" alt="" class="tool">
+            <img src="images/工具.png" alt="" class="pic">
+            <span class="user">centa</span> | <span class="logout">退出</span>
+        </div>
+    </header>
+    <!-- 主体 -->
+    <main>
+        <aside>
+            <ul>
+                <li>
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>楼层管理</p>
+                </li>
+                <li >
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>学校管理</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>清洗工具</p>
+                </li>
+                <li class="active">
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>操作日志</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-hezi201"></i>
+                    <p>回收站</p>
+                </li>
+
+            </ul>
+        </aside>
+        <div class="container">
+            <div class="top">
+                <div class="top_left">
+                    <button>首页</button>
+                    <div class="btn"><img src="images/刷新.png" /> 通盘房源 <img src="images/关闭.png" /></div>
+                    <button>房源详情</button>
+                </div>
+                <i class="iconfont icon-xiala"></i>
+            </div>
+            <div class="content">
+                <h2>操作日志</h2>
+                <div class="con-top">
+                    <form>
+                        <div class="f-top">
+                            <span>功能模块：</span>
+                            <div>
+                                <select>
+                                    <option value="0">全部模块</option>
+                                    <option value="0">数据字典参数</option>
+                                    <option value="0">导入/出数据</option>
+                                    <option value="0">回收站</option>
+                                    <option value="0">楼盘管理</option>
+                                </select>
+                                <i class="iconfont icon-xiala"></i>
+                            </div>
+                            <div>
+                                <select>
+                                    <option value="0">全部操作项</option>
+                                    <option value="0">恢复房源</option>
+                                    <option value="0">模块</option>
+                                    <option value="0">地理片区</option>
+                                    <option value="0">楼盘</option>
+                                    <option value="0">导出清理数据</option>
+                                </select>
+                                <i class="iconfont icon-xiala"></i>
+                            </div>
+                            <div>
+                                <select>
+                                    <option value="0">全部操作类型</option>
+                                    <option value="0">关系户型图</option>
+                                    <option value="0">取消关联</option>
+                                    <option value="0">锁定</option>
+                                    <option value="0">导出</option>
+                                    <option value="0">导入</option>
+                                    <option value="0">删除</option>
+                                </select>
+                                <i class="iconfont icon-xiala"></i>
+                            </div>
+                        </div>
+                        <div class="f-bot">
+                            <span>时&emsp;&emsp;间：</span>
+                            <div>
+                                <input type="date">
+                            </div>
+                            <span>--</span>
+                            <div>
+                               <input type="date">
+                            </div>
+                            <div class="gj">
+                                <input type="text" placeholder="可输入操作人\关键字">
+                            </div>
+                            <div>
+                                <button>搜索</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>功能模块</th>
+                            <th>操作项</th>
+                            <th>操作类型</th>
+                            <th>操作日志</th>
+                            <th>操作人</th>
+                            <th>操作时间</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>导出/导入数据</td>
+                            <td>导出清洗数据</td>
+                            <td>导出</td>
+                            <td>导出E12000004U5-天大四季村清洗数据。</td>
+                            <td>马桂娜</td>
+                            <td>2022/3/10 09:33:28</td>
+                        </tr>
+                        <tr>
+                            <td>导出/导入数据</td>
+                            <td>导出清洗数据</td>
+                            <td>导出</td>
+                            <td>导出E12000007O2-复康路11号清洗数据。</td>
+                            <td>马桂娜</td>
+                            <td>2022/3/10 09:33:00</td>
+                        </tr>
+                        <tr>
+                            <td>楼盘管理</td>
+                            <td>房间</td>
+                            <td>新增</td>
+                            <td>A+ 新增E1200000BAM测试盘1幢房间zhy410。</td>
+                            <td>赵嘉敏</td>
+                            <td>2022/3/9 16:46:11</td>
+                        </tr>
+                        <tr>
+                            <td>数据字典参数</td>
+                            <td>门店</td>
+                            <td>新增</td>
+                            <td>添加门店123</td>
+                            <td>马桂娜</td>
+                            <td>2022/3/9 16:31:42</td>
+                        </tr>
+                        <tr>
+                            <td>数据字典参数</td>
+                            <td>门店</td>
+                            <td>新增</td>
+                            <td>添加门店111</td>
+                            <td>马桂娜</td>
+                            <td>2022/3/9 16:25:24</td>
+                        </tr>
+                        <tr>
+                            <td>数据字典参数</td>
+                            <td>门店</td>
+                            <td>新增</td>
+                            <td>添加门店1</td>
+                            <td>马桂娜</td>
+                            <td>2022/3/9 16:25:44</td>
+                        </tr>
+                        <tr>
+                            <td>楼盘管理</td>
+                            <td>栋座单元</td>
+                            <td>锁定</td>
+                            <td>E12000005ZI271医院宿舍区15栋3设置为禁止新增。</td>
+                            <td>孙振国</td>
+                            <td>2022/3/9 15:28:40</td>
+                        </tr>
+                        <tr>
+                            <td>楼盘管理</td>
+                            <td>栋座单元</td>
+                            <td>变更</td>
+                            <td>E12000005ZI271医院宿舍区栋座由15栋3变更为15栋3。</td>
+                            <td>孙振国</td>
+                            <td>2022/3/9 15:28:28</td>
+                        </tr>
+                        <tr>
+                            <td>楼盘管理</td>
+                            <td>房间</td>
+                            <td>删除</td>
+                            <td>删除E12000005ZI271医院宿舍区15栋3房间0988。</td>
+                            <td>孙振国</td>
+                            <td>2022/3/9 15:28:12</td>
+                        </tr>
+                       
+
+
+                    </tbody>
+                </table>
+                <ul class="list">
+                    <li>上一页</li>
+                    <li class="active">1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                    <li class="dot">...</li>
+                    <li>50</li>
+                    <li>下一页</li>
+                    <li>
+                        <select>
+                            <option value="1">10条/页 </option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

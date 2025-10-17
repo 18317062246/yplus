@@ -1,0 +1,17 @@
+dubbo.registries.securitycenter.address=
+dubbo.registries.securitycenter.group=
+dubbo.registries.property.address =
+dubbo.registries.property.group =
+dubbo.registries.hdc.group = hdc-sh-test
+
+hdc.login.url = http://szamax-test2.centaline.com.cn/login
+
+#调用58接口用到的key，secret
+hdc.anjk.serverurl = https://hugopenapi.58.com
+hdc.anjk.clientID = 12b247088e311d4efa3bc8cb91e77e20
+#图片上传配置
+hdc.upload.uploadImagePath = http://szamax-static.centaline.com.cn/image/upload2
+hdc.upload.uploadFilePath = http://szamax-static.centaline.com.cn/file/upload-file
+hdc.upload.imageUrl = http://szamax-static.centaline.com.cn
+
+hdc.max.property.details = http://szamax-test2.centaline.com.cn/property/jumper-details?houseKeyId=

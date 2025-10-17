@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.BuildingMapper">
+    <sql id="buildingColumnS">
+        B.[BuildingID]
+      ,B.[EstateID]
+      ,B.[BuildingName]
+      ,B.[CertName]
+      ,B.[BuildingType]
+      ,B.[BuildingTypeName]
+      ,B.[StairTypeName]
+      ,B.[FloorHeightType]
+      ,B.[ArchitectureType]
+      ,B.[ArchitectureTypeName]
+      ,B.[UnitNumber]
+      ,B.[RoomNumber]
+      ,B.[ElevatorNumber]
+      ,B.[ElevatorRoomNumber]
+      ,B.[TotalFloors]
+      ,B.[PropertyManagementFee]
+      ,B.[Longitudes]
+      ,B.[Latitudes]
+      ,B.[CompleteYear]
+      ,B.[OwnHouseType]
+      ,B.[StairType]
+      ,B.[StartFloor]
+      ,B.[ArchitecturalStructure]
+      ,B.[HeatingType]
+      ,B.[DataSource]
+      ,B.[BasementFloor]
+      ,B.[DenyAdd]
+      ,B.[DenyUpdate]
+      ,B.[DenyDelete]
+      ,B.[IsInheritUpdate]
+      ,B.[IsRecycleBin]
+      ,B.[IsDelete]
+      ,B.[Sequence]
+      ,B.[RoomNoRule]
+      ,B.[ElectricityType]
+      ,B.[WaterType]
+      ,B.[PropertyRightYears]
+      ,B.[IsPublicHouse]
+      ,B.[CreateUserNo]
+      ,B.[CreateUserName]
+      ,B.[CreateTime]
+      ,B.[UpdateUserNo]
+      ,B.[UpdateUserName]
+      ,B.[UpdateTime]
+      ,B.[BuildingNameFullPY]
+      ,B.[BuildingArea]
+      ,B.[DenyUpdateFloor]
+      ,B.BuildingNameFirstPY
+      ,B.CertNameFirstPY
+      ,B.PropertyManagementFeeDesc
+      ,B.PropertyUsagesStr
+      ,B.AirConditioningOpenTimeStr
+      ,B.AirFeeDescStr
+      ,B.SchoolNameStr
+      ,B.NoPublicSale
+      ,B.NoPublicRent
+    </sql>
+    <sql id="selectFromBuilding">
+        SELECT
+        <include refid="buildingColumnS"></include>
+        FROM [dbo].[V_HDC_EST_Building] AS B
+    </sql>
+    <sql id="searchByCriteriaWhere">
+        WHERE  [IsDelete] = 0 AND [IsRecycleBin] = 0
+        <if test="buildingName!=null and buildingName!=''">
+            AND BuildingName LIKE '%' + #{buildingName} + '%'
+        </if>
+        <if test="estateID!=null and estateID>0">
+            AND  EstateID = #{estateID}
+        </if>
+        <if test="includedEstateId!=null and includedEstateId.size() >0">
+            AND EstateID IN
+            <foreach collection="includedEstateId" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="includedBuildingId!=null and includedBuildingId.size() >0">
+            AND BuildingID IN
+            <foreach collection="includedBuildingId" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="propertyUsages!=null  and propertyUsages.size()>0">
+            AND BuildingID IN (
+            SELECT DISTINCT (BuildingID) from [dbo].[EST_BuildingPropertyUsage] WHERE PropertyUsage IN
+            <foreach collection="propertyUsages" item="item" index="index" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+            )
+        </if>
+    </sql>
+    <sql id="spParams">
+        @EstateID = #{estateID},
+        <if test="buildingName!=null">
+        @BuildingName = #{buildingName},
+        </if>
+        <if test="certName!=null">
+        @CertName = #{certName},
+        </if>
+        <if test="buildingType!=null">
+        @BuildingType = #{buildingType},
+        </if>
+        <if test="floorHeightType!=null">
+        @FloorHeightType = #{floorHeightType},
+        </if>
+        <if test="architectureType!=null">
+        @ArchitectureType = #{architectureType},
+        </if>
+        <if test="unitNumber!=null">
+        @UnitNumber = #{unitNumber},
+        </if>
+        <if test="roomNumber!=null">
+        @RoomNumber = #{roomNumber},
+        </if>
+        <if test="elevatorNumber!=null">
+        @ElevatorNumber = #{elevatorNumber},
+        </if>
+        <if test="elevatorRoomNumber!=null">
+        @ElevatorRoomNumber =#{elevatorRoomNumber},
+        </if>
+        <if test="totalFloors!=null">
+        @TotalFloors = #{totalFloors},
+        </if>
+        <if test="propertyManagementFee!=null">
+        @PropertyManagementFee = #{propertyManagementFee},
+        </if>
+        <if test="longitudes!=null and longitudes>0">
+        @Longitudes = #{longitudes},
+        </if>
+        <if test="latitudes!=null and latitudes>0">
+        @Latitudes = #{latitudes},
+        </if>
+        <if test="completeYear!=null">
+        @CompleteYear = #{completeYear},
+        </if>
+        <if test="stairType!=null">
+        @StairType = #{stairType},
+        </if>
+        <if test="startFloor!=null">
+        @StartFloor = #{startFloor},
+        </if>
+        <if test="architecturalStructure!=null">
+        @ArchitecturalStructure = #{architecturalStructure},
+        </if>
+        <if test="heatingType!=null">
+        @HeatingType = #{heatingType},
+        </if>
+        <if test="dataSource!=null">
+        @DataSource = #{dataSource},
+        </if>
+        <if test="basementFloor!=null">
+        @BasementFloor = #{basementFloor},
+        </if>
+        <if test="denyAdd!=null">
+        @DenyAdd = #{denyAdd},
+        </if>
+        <if test="denyUpdate!=null">
+        @DenyUpdate = #{denyUpdate},
+        </if>
+        <if test="denyDelete!=null">
+        @DenyDelete = #{denyDelete},
+        </if>
+        <if test="isInheritUpdate!=null">
+        @IsInheritUpdate = #{isInheritUpdate},
+        </if>
+        <if test="sequence!=null">
+        @Sequence = #{sequence},
+        </if>
+        <if test="roomNoRule!=null">
+        @RoomNoRule = #{roomNoRule},
+        </if>
+        <if test="electricityType!=null">
+        @ElectricityType = #{electricityType},
+        </if>
+        <if test="waterType!=null">
+        @WaterType = #{waterType},
+        </if>
+        <if test="propertyRightYears!=null">
+        @PropertyRightYears = #{propertyRightYears},
+        </if>
+        <if test="isPublicHouse!=null">
+        @IsPublicHouse = #{isPublicHouse},
+        </if>
+        <if test="buildingNameFullPY!=null">
+        @BuildingNameFullPY = #{buildingNameFullPY},
+        </if>
+        <if test="buildingArea!=null">
+        @BuildingArea = #{buildingArea},
+        </if>
+        <if test="denyUpdateFloor!=null">
+        @DenyUpdateFloor = #{denyUpdateFloor},
+        </if>
+        <if test="buildingNameFirstPY!=null">
+        @BuildingNameFirstPY= #{buildingNameFirstPY},
+        </if>
+        <if test="certNameFirstPY!=null">
+        @CertNameFirstPY= #{certNameFirstPY},
+        </if>
+        <if test="propertyManagementFeeDesc!=null">
+        @PropertyManagementFeeDesc= #{propertyManagementFeeDesc},
+        </if>
+        <if test="updateUserName!=null">
+            @UserName = #{updateUserName},
+        </if>
+        <if test="noPublicSale!=null">
+            @NoPublicSale = #{noPublicSale},
+        </if>
+        <if test="noPublicRent!=null">
+            @NoPublicRent = #{noPublicRent},
+        </if>
+        <if test="updateUserNo!=null">
+            @UserNo = #{updateUserNo}
+        </if>
+    </sql>
+    <delete id="deleteBatchUpdateBuildingSchool" >
+        DELETE FROM [dbo].[ORM_Building_School] WHERE  BuildingID IN
+        <foreach collection="buildingIds" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </delete>
+    <delete id="deleteBuilding">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        <if test="buildingIds!=null and buildingIds.size() >0">
+            <foreach collection="buildingIds" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @IDs VALUES(#{item})
+            </foreach>
+        </if>
+        EXEC [dbo].[SP_HDC_EDIT_EST_Building]
+        @OperationType = 'DELETE',
+        @BuildingIDs = @IDs,
+        @UserName = #{userName},
+        @UserNo = #{userNo}
+    </delete>
+    <insert id="insertBatchUpdateBuildingSchool" >
+        INSERT INTO [dbo].[ORM_Building_School](SchoolID,BuildingID,CreateTime,UpdateTime) VALUES
+        <if test="schoolIds!=null and schoolIds.size() >0">
+            <foreach collection="schoolIds" item="item" index="index" open="" close="" separator=",">
+                (#{item.schoolID},#{item.buildingID},GETDATE(),GETDATE())
+            </foreach>
+        </if>
+    </insert>
+    <select id="batchGenerateBuilding" parameterType="com.centaline.hdc.entity.po.building.GenerateBuildingPo" resultType="java.lang.Long" >
+        DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+        <if test="schoolIds!=null and schoolIds.size() >0">
+            <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @SchoolIds VALUES(#{item});
+            </foreach>
+        </if>
+        EXEC [dbo].[SP_HDC_EDIT_EST_Building]
+        @OperationType ='BATCHADD',
+        @EstateID = #{estateID},
+        <if test="buildingType!=null">
+        @BuildingType = #{buildingType},
+        </if>
+        <if test="totalFloors!=null">
+        @TotalFloors = #{totalFloors},
+        </if>
+        <if test="startFloor!=null">
+        @StartFloor = #{startFloor},
+        </if>
+        <if test="stairType!=null">
+        @StairType = #{stairType},
+        </if>
+        <if test="elevatorNumber!=null">
+        @ElevatorNumber = #{elevatorNumber},
+        </if>
+        <if test="elevatorRoomNumber!=null">
+        @ElevatorRoomNumber= #{elevatorRoomNumber},
+        </if>
+        <if test="propertyUsage!=null">
+        @PropertyUsage = #{propertyUsage},
+        </if>
+        <if test="propertyManagementFee!=null">
+        @PropertyManagementFee = #{propertyManagementFee},
+        </if>
+        <if test="architectureType!=null">
+        @ArchitectureType = #{architectureType},
+        </if>
+        <if test="basementFloor!=null">
+        @BasementFloor = #{basementFloor},
+        </if>
+        <if test="buildingNamePrefix!=null">
+        @BatchInsert_BuildingNamePrefix = #{buildingNamePrefix},
+        </if>
+        <if test="buildingNamePostfix!=null">
+        @BatchInsert_BuildingNamePostfix= #{buildingNamePostfix},
+        </if>
+        <if test="buildingNoFrom!=null">
+        @BatchInsert_BuildingNoFrom = #{buildingNoFrom},
+        </if>
+        <if test="buildingNoTO!=null">
+        @BatchInsert_BuildingNoTO = #{buildingNoTO},
+        </if>
+        <if test="isInheritUpdate!=null">
+        @IsInheritUpdate = #{isInheritUpdate},
+        </if>
+        <if test="userNo!=null">
+        @UserNo = #{userNo},
+        </if>
+        <if test="userName!=null">
+        @UserName =#{userName},
+        </if>
+        <if test="architecturalStructure!=null">
+        @ArchitecturalStructure= #{architecturalStructure},
+        </if>
+        <if test="heatingType!=null">
+        @HeatingType= #{heatingType},
+        </if>
+        <if test="completeYear!=null">
+        @CompleteYear = #{completeYear},
+        </if>
+        <if test="roomNoRule!=null">
+        @RoomNoRule = #{roomNoRule},
+        </if>
+        <if test="electricityType!=null">
+        @ElectricityType = #{electricityType},
+        </if>
+        <if test="waterType!=null">
+        @WaterType = #{waterType},
+        </if>
+        <if test="propertyRightYears!=null">
+        @PropertyRightYears = #{propertyRightYears},
+        </if>
+        <if test="isPublicHouse!=null">
+        @IsPublicHouse = #{isPublicHouse},
+        </if>
+        <if test="buildingNameFullPY!=null">
+        @BuildingNameFullPY = #{buildingNameFullPY},
+        </if>
+        <if test="buildingArea!=null">
+        @BuildingArea = #{buildingArea},
+        </if>
+        <if test="noPublicSale!=null">
+            @NoPublicSale = #{noPublicSale},
+        </if>
+        <if test="noPublicRent!=null">
+            @NoPublicRent = #{noPublicRent},
+        </if>
+        <if test="denyUpdateFloor!=null">
+        @DenyUpdateFloor = #{denyUpdateFloor},
+        </if>
+        <if test="address!=null">
+            @Address = #{address},
+        </if>
+        @SchoolIds = @SchoolIds
+    </select>
+    <select id="existsBuilding" resultType="java.lang.Integer"  >
+        SELECT COUNT(0) FROM [dbo].[V_HDC_EST_Building] AS B
+        WHERE  B.IsDelete = 0 AND  B.[IsRecycleBin] = 0 AND B.[EstateID] = #{estateId}  AND B.[BuildingName] = #{buildingName}
+    </select>
+    <select id="getBuildingId"  resultType="java.lang.Long">
+        EXEC [dbo].[SP_GetID] @IDType=#{idType}
+    </select>
+
+    <select id="getById" resultType="com.centaline.hdc.entity.po.building.BuildingPo" parameterType="java.lang.Long"  >
+        <include refid="selectFromBuilding"></include>
+        WHERE B.BuildingID = #{value}
+    </select>
+
+
+    <select id="getOrmBuildingId"  parameterType="java.lang.String" resultType="com.centaline.hdc.entity.po.building.ORMBuildingID">
+        SELECT [BuildingID]
+                ,[BuildingCode]
+                ,[APlusID]
+                ,[CreateTime]
+                ,[UpdateTime]
+        FROM [ORM_BuildingID] WHERE [APlusID] = #{value}
+    </select>
+
+    <select id="getORMBuildingIDById" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.building.ORMBuildingID">
+        SELECT [BuildingID]
+                ,[BuildingCode]
+                ,[APlusID]
+                ,[CreateTime]
+                ,[UpdateTime]
+        FROM [ORM_BuildingID] WHERE [BuildingID] = #{value}
+    </select>
+
+    <select id="getPeerCompanyByBuildingId" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.building.BuildingPeerCompanyEstatePo">
+        SELECT [BuildingID]
+                ,[EnumItemID]
+                ,[PeerEstate]
+        FROM [V_HDC_ORM_BuildingID_PeerCompanyEstate] WHERE [BuildingID] = #{value}
+    </select>
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.building.BuildingPo" resultType="java.lang.Long">
+        DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
+        <if test="buildingPeerCompanyEstates!=null and buildingPeerCompanyEstates.size() >0">
+            <foreach collection="buildingPeerCompanyEstates" item="item" index="index" open="" close="" separator="">
+                <if test="item.peerEstate!=null and item.peerEstate!='' ">
+                    INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate) VALUES(
+                    #{item.enumItemID},#{item.peerEstate}
+                    );
+                </if>
+            </foreach>
+        </if>
+        DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+        <if test="schoolIds!=null and schoolIds.size() >0">
+            <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @SchoolIds VALUES(#{item});
+            </foreach>
+        </if>
+        DECLARE @BuildingPropertyUsages [dbo].[TYPE_TABLE_intID]
+        <if test="propertyUsages!=null and propertyUsages.size() >0">
+            <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @BuildingPropertyUsages VALUES(#{item.itemID});
+            </foreach>
+        </if>
+        EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
+        @OperationType = 'ADD',
+        @PeerCompanyEstates =  @PeerCompanyEstates,
+        @SchoolIDs = @SchoolIDs,
+        @BuildingPropertyUsages = @BuildingPropertyUsages,
+        <include refid="spParams" ></include>
+    </select>
+    <select id="searchByCriteria" parameterType="com.centaline.hdc.entity.po.criteria.BuildingCriteria" resultType="com.centaline.hdc.entity.po.building.BuildingPo" >
+        SELECT
+        <include refid="buildingColumnS" />
+        FROM [dbo].[V_HDC_EST_Building] B
+        <include refid="searchByCriteriaWhere" />
+        ORDER BY ${orderBySQL}
+    </select>
+    <select id="searchBuildingByEstatePeerCompany" parameterType="com.centaline.hdc.entity.po.criteria.BuildingByEstatePeerCompanyCriteria" resultType="com.centaline.hdc.entity.po.building.BuildingPo" >
+        SELECT
+        <include refid="buildingColumnS" />
+        FROM [dbo].[V_HDC_EST_Building] B
+        LEFT JOIN [dbo].[ORM_BuildingID_PeerCompanyEstate] BP
+        ON BP.BuildingID = B.BuildingID AND BP.EnumItemID = #{enumItemId}
+        INNER JOIN [dbo].[EST_Estate] E
+        ON B.EstateID = E.EstateID
+        LEFT JOIN [dbo].[ORM_EstateID_PeerCompanyEstate] EP
+        ON  E.EstateID = EP.EstateID AND EP.EnumItemID = #{enumItemId}
+        WHERE B.IsDelete = 0 AND BP.PeerEstate = EP.PeerEstate AND B.EstateID = #{estateId}
+        ORDER BY ${orderBySQL}
+    </select>
+    <select id="searchBuildingByEstateId" parameterType="com.centaline.hdc.entity.po.criteria.BuildingCriteria" resultType="com.centaline.hdc.entity.po.building.BuildingPo" >
+        <include refid="selectFromBuilding"></include>
+        <include refid="searchByCriteriaWhere" ></include>
+    </select>
+    <update id="batchIsInheritUpdate"  parameterType="com.centaline.hdc.entity.po.building.IsInheritUpdateBuildingPo">
+        UPDATE [EST_Building]  SET [UpdateTime] = GETDATE()
+        <if test="totalFloors!=null and totalFloors !=0">
+            ,[TotalFloors] = #{totalFloors}
+        </if>
+        <if test="startFloor!=null and startFloor !=0">
+            ,[StartFloor] = #{startFloor}
+        </if>
+        <if test="elevatorNumber!=null and elevatorNumber !=0">
+            ,[ElevatorNumber] = #{elevatorNumber}
+        </if>
+        <if test="elevatorRoomNumber!=null and elevatorRoomNumber !=0">
+            ,[ElevatorRoomNumber] = #{elevatorRoomNumber}
+        </if>
+        <if test="stairType!=null and stairType !=0">
+            ,[StairType] = #{stairType}
+        </if>
+        WHERE [EstateID] = #{estateID} AND [IsInheritUpdate] =1 AND [IsRecycleBin] = 0 AND [IsDelete] = 0
+    </update>
+    <update id="batchMergeBuilding"  parameterType="com.centaline.hdc.entity.po.building.MergeBuilding">
+        <if test="mergeBuildingList!=null and mergeBuildingList.size() >0">
+            <foreach collection="mergeBuildingList" item="item" index="index" open="" close="" separator="">
+                UPDATE [EST_House]  SET [UpdateTime] = GETDATE(), [EstateID] = #{item.targetEstateID},[BuildingID] = #{item.targetBuildingID} WHERE [BuildingID]  = #{item.originBuildingId};
+                UPDATE [EST_Building]  SET UpdateTime= GETDATE(),[RoomNumber] = 0 WHERE [BuildingID] =  #{item.originBuildingId};
+                UPDATE ESB  SET [RoomNumber] = H.num FROM [EST_Building] ESB
+                JOIN (SELECT eh.BuildingID,COUNT(eh.BuildingID) num FROM [Est_House] AS eh
+                JOIN Est_Building AS b ON b.BuildingID = eh.BuildingID  AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+                WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.BuildingID ) AS H
+                ON H.BuildingID = ESB.BuildingID  WHERE ESB.[BuildingID] = #{item.targetBuildingID};
+            </foreach>
+        </if>
+        UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
+        FROM EST_Estate est
+        join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
+        join Est_Building AS b ON b.BuildingID = eh.BuildingID
+        join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
+        AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+        WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
+        ON H.EstateID=est.EstateID and  est.EstateID =  #{targetEstateId};
+        UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
+        FROM EST_Estate est
+        join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
+        join Est_Building AS b ON b.BuildingID = eh.BuildingID
+        join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
+        AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+        WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
+        ON H.EstateID=est.EstateID and  est.EstateID =  #{originEstateId};
+
+        UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
+        FROM EST_Estate est
+        join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
+        where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
+        ON H.EstateID=est.EstateID AND est.EstateID  =  #{targetEstateId};
+
+        UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
+        FROM EST_Estate est
+        join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
+        where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
+        ON H.EstateID=est.EstateID AND est.EstateID  = #{originEstateId};
+    </update>
+    <update id="batchSetLockBuilding"  parameterType="com.centaline.hdc.entity.po.building.BatchLockBuildingPo">
+        UPDATE [EST_Building] SET [UpdateTime] = GETDATE()
+        <if test="denyAdd!=null">
+            ,[DenyAdd] = #{denyAdd}
+        </if>
+        <if test="denyDelete!=null">
+            ,[DenyDelete] = #{denyDelete}
+        </if>
+        WHERE  [BuildingID] IN
+        <foreach collection="buildingIds" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </update>
+    <update id="batchTransferBuilding"  >
+        UPDATE [EST_Building] SET [UpdateTime] = GETDATE(), [EstateID] = #{targetEstateId} WHERE [BuildingID] IN
+        <foreach collection="buildingIds" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        UPDATE [EST_House]  SET [UpdateTime] = GETDATE(), [EstateID] = #{targetEstateId}   WHERE [BuildingID]  IN
+        <foreach collection="buildingIds" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
+        FROM EST_Estate est
+        join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
+        join Est_Building AS b ON b.BuildingID = eh.BuildingID
+        join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
+        AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+        WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
+        ON H.EstateID=est.EstateID and  est.EstateID =  #{targetEstateId};
+
+        UPDATE est SET  UpdateTime= GETDATE(),PropertyNumber=h.num
+        FROM EST_Estate est
+        join(SELECT eh.EstateID,COUNT(eh.EstateID) num FROM [Est_House] AS eh
+        join Est_Building AS b ON b.BuildingID = eh.BuildingID
+        join CFG_EnumItem AS ei ON b.BuildingType = ei.ItemID AND ei.ItemName = '住宅'
+        AND B.[IsDelete] = 0 AND B.IsRecycleBin =0
+        WHERE eh.IsDelete=0 AND eh.IsRecycleBin =0 GROUP BY eh.EstateID ) AS H
+        ON H.EstateID=est.EstateID and  est.EstateID =  #{originEstateId};
+
+        UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
+        FROM EST_Estate est
+        join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
+        where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
+        ON H.EstateID=est.EstateID AND est.EstateID  = #{targetEstateId};
+
+        UPDATE est SET UpdateTime= GETDATE(),[BuildingNumber]=h.num
+        FROM EST_Estate est
+        join(SELECT  b.EstateID,COUNT( b.EstateID) num FROM   Est_Building AS b
+        where B.[IsDelete] = 0 AND B.IsRecycleBin =0 GROUP BY b.EstateID ) AS H
+        ON H.EstateID=est.EstateID AND est.EstateID  =   #{originEstateId};
+    </update>
+    <update id="updateById"  parameterType="com.centaline.hdc.entity.po.building.BuildingPo" >
+        DECLARE @PeerCompanyEstates [dbo].[TYPE_TABLE_PeerCompanyEstate]
+        <if test="buildingPeerCompanyEstates!=null and buildingPeerCompanyEstates.size() >0">
+            <foreach collection="buildingPeerCompanyEstates" item="item" index="index" open="" close="" separator="">
+                <if test="item.peerEstate!=null and item.peerEstate!='' ">
+                    INSERT INTO @PeerCompanyEstates (EnumItemID, PeerEstate)
+                    VALUES(#{item.enumItemID},#{item.peerEstate})
+                </if>
+            </foreach>
+        </if>
+        DECLARE @SchoolIds [dbo].[TYPE_TABLE_intID]
+        <if test="schoolIds!=null and schoolIds.size() >0">
+            <foreach collection="schoolIds" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @SchoolIds VALUES(#{item})
+            </foreach>
+        </if>
+        DECLARE @BuildingPropertyUsages [dbo].[TYPE_TABLE_intID]
+        <if test="propertyUsages!=null and propertyUsages.size() >0">
+            <foreach collection="propertyUsages" item="item" index="index" open="" close="" separator="">
+                INSERT INTO @BuildingPropertyUsages VALUES(#{item.itemID});
+            </foreach>
+        </if>
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{buildingID})
+        EXEC	[dbo].[SP_HDC_EDIT_EST_Building]
+        @OperationType = 'UPDATE',
+        @BuildingIDs = @IDs,
+        @PeerCompanyEstates =  @PeerCompanyEstates,
+        @SchoolIds = @SchoolIds,
+        @BuildingPropertyUsages = @BuildingPropertyUsages,
+        <include refid="spParams" />
+    </update>
+    <update id="updateCompleteYearByBuildingIds"  >
+        UPDATE [EST_Building]  SET [UpdateTime] = GETDATE(), [CompleteYear] = #{completeYear}, [DenyAdd] = #{denyAdd}, [DenyDelete] = #{denyDelete}
+        WHERE  [BuildingID] IN
+        <foreach collection="ids" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </update>
+    <select id="getBuildingPropertyUsageByBuildingId" parameterType="java.lang.Long" resultType="com.centaline.hdc.entity.po.enumItem.EnumItemPo">
+        SELECT [ItemID]
+                ,[EnumID]
+                ,[ItemName]
+                ,[ItemValue]
+                ,[ItemNo]
+                ,[Sequence]
+                ,[IsDelete] FROM
+            [dbo].[EST_BuildingPropertyUsage]  ep INNER JOIN [dbo].[CFG_EnumItem] cf ON cf.[ItemID]=ep.PropertyUsage AND cf.IsDelete=0 AND ep.[BuildingID]=#{value}
+        ORDER BY Sequence ASC
+    </select>
+    <insert id="batchInsert">
+        <if test="buildings!=null and buildings.size() >0">
+             <foreach collection="buildings" item="item" index="index" open="" close="" separator="">
+            INSERT INTO [dbo].[EST_Building]
+            (
+            BuildingID,
+            EstateID, BuildingName, CertName, BuildingType, FloorHeightType,
+            ArchitectureType, UnitNumber, RoomNumber, ElevatorNumber, ElevatorRoomNumber,TotalFloors, PropertyManagementFee,
+            Longitudes, Latitudes, CompleteYear,  OwnHouseType, StairType, StartFloor,
+            ArchitecturalStructure, HeatingType,DataSource, Sequence,BasementFloor,DenyAdd, DenyUpdate, DenyDelete, IsInheritUpdate, IsRecycleBin,
+            IsDelete, CreateUserNo, CreateUserName, CreateTime, UpdateUserNo, UpdateUserName, UpdateTime,RoomNoRule,PropertyRightYears,ElectricityType,WaterType,IsPublicHouse,BuildingNameFullPY,BuildingArea,DenyUpdateFloor,
+            BuildingNameFirstPY,CertNameFirstPY,PropertyManagementFeeDesc,EstateBusinessType
+            )
+            VALUES  (
+              #{item.buildingID},
+              #{item.estateID},
+              #{item.buildingName},
+              #{item.certName},
+              #{item.buildingType},
+              #{item.floorHeightType},
+              #{item.architectureType},
+              #{item.unitNumber},
+              #{item.roomNumber},
+              #{item.elevatorNumber},
+              #{item.elevatorRoomNumber},
+              #{item.totalFloors},
+              #{item.propertyManagementFee},
+              #{item.longitudes},
+              #{item.latitudes},
+              #{item.completeYear},
+              #{item.ownHouseType},
+              #{item.stairType},
+              #{item.startFloor},
+              #{item.architecturalStructure},
+              #{item.heatingType},
+              #{item.dataSource},
+              #{item.sequence},
+              #{item.basementFloor},
+              #{item.denyAdd},
+              #{item.denyUpdate},
+              #{item.denyDelete},
+              #{item.isInheritUpdate},
+              0,0,
+              #{item.createUserNo},
+              #{item.createUserName},
+              GETDATE(),
+              #{item.createUserNo},
+              #{item.createUserName},
+              GETDATE(),
+              #{item.roomNoRule},
+              #{item.propertyRightYears},
+              #{item.electricityType},
+              #{item.waterType},
+              #{item.isPublicHouse},
+             [dbo].[F_GetFullPY](#{item.buildingName}),
+              #{item.buildingArea},
+              #{item.denyUpdateFloor},
+            [dbo].[F_GetPYSX](#{item.buildingName}),
+            [dbo].[F_GetPYSX](#{item.certName}),
+              #{item.propertyManagementFeeDesc},
+              #{item.estateBusinessType}
+            );
+        </foreach>
+        </if>
+
+        <if test="ormBuildings!=null and ormBuildings.size() >0">
+            <foreach collection="ormBuildings " item="item" index="index" open="" close="" separator="">
+            INSERT INTO [dbo].[ORM_BuildingID]
+            (BuildingID, BuildingCode, APlusID, CreateTime, UpdateTime)
+            VALUES
+            (#{item.batchBuildingID},
+            #{item.buildingCode},
+            NEWID(), GETDATE(), GETDATE());
+        </foreach>
+        </if>
+    </insert>
+    <update id="updateBuildingStairTypeForHouseId" parameterType="com.centaline.hdc.entity.po.house.UpdateBuildingAndFloorByHouseAPlusIdPo">
+        update [dbo].[EST_Building] SET StairType=#{stairType} WHERE BuildingID=#{buildingID}
+    </update>
+
+    <select id="searchBuildingList" parameterType="com.centaline.hdc.entity.po.criteria.BuildingCriteria" resultType="com.centaline.hdc.entity.po.building.BuildingPo" >
+        SELECT
+        B.*
+        FROM [dbo].[EST_Building] B,EST_Estate E
+        WHERE
+            e.EstateID = b.EstateID
+            <if test="buildingName!=null and buildingName!=''">
+                AND B.BuildingName LIKE concat ( #{buildingName}, '%' )
+            </if>
+            <if test="estateName!=null and estateName!=''">
+                AND  E.EstateName LIKE  concat ( #{estateName}, '%' )
+            </if>
+
+        ORDER BY B.BuildingName ASC
+
+    </select>
+
+</mapper>

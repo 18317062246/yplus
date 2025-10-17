@@ -1,0 +1,10 @@
+实体类命名规范
+属性首字母 小写 如UserName 定义为 userName
+
+dto 对外请求与响应
+po db实体
+vo 页面响应实体分装，可以配合 dto 一起使用
+constants 常量
+
+获取登录用户信息
+AuthorizedUserPo pso=  authUserUtils.getCurrentUserInfo();

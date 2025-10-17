@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.GscopeMapper">
+    <sql id="gscopeColumnG">
+        G.[GscopeID]
+      ,G.[DistrictID]
+      ,G.[DistrictName]
+      ,G.[GscopeName]
+      ,G.[FullPY]
+      ,G.[FirstPY]
+      ,G.[Longitudes]
+      ,G.[Latitudes]
+      ,G.[Sequence]
+      ,G.[ShowInWeb]
+      ,G.[IsDelete]
+      ,G.[CreateTime]
+      ,G.[UpdateTime]
+      ,G.[MapPoints]
+    </sql>
+    <sql id="selectFromGscope">
+        SELECT
+        <include refid="gscopeColumnG"></include>
+        FROM [dbo].[V_HDC_GEO_Gscope] G
+    </sql>
+    <sql id="searchByCriteriaWhere">
+        WHERE G.IsDelete = 0
+        <if test="gscopeNameMatch != null and gscopeNameMatch != ''">
+           AND (G.GscopeName LIKE concat('%', #{gscopeNameMatch} ,'%') OR G.FullPY LIKE concat('%', #{gscopeNameMatch} ,'%') OR G.FirstPY LIKE concat('%', #{gscopeNameMatch} ,'%'))
+        </if>
+        <if test="districtNameMatch != null and districtNameMatch != ''">
+           AND DistrictName LIKE concat('%', #{districtNameMatch} ,'%')
+        </if>
+        <if test="districtID != null and districtID > 0">
+            AND districtID = #{districtID}
+        </if>
+    </sql>
+    <sql id="spParams">
+          @DistrictID = #{districtID},
+        <if test="gscopeName!=null">
+          @GscopeName = #{gscopeName},
+        </if>
+        <if test="fullPY!=null">
+          @FullPY = #{fullPY},
+        </if>
+        <if test="firstPY!=null">
+          @FirstPY = #{firstPY},
+        </if>
+        <if test="longitudes!=null and longitudes>0">
+          @Longitudes = #{longitudes},
+        </if>
+        <if test="longitudes!=null and latitudes>0">
+          @Latitudes = #{latitudes},
+        </if>
+        <if test="sequence!=null">
+          @Sequence = #{sequence},
+        </if>
+        <if test="showInWeb!=null">
+          @ShowInWeb = #{showInWeb},
+        </if>
+        <if test="userNo!=null">
+          @UserNo = #{userNo},
+        </if>
+          @UserName = #{userName}
+    </sql>
+    <!--查找单个板块-->
+    <select id="getById"  parameterType="java.lang.Integer" resultType="com.centaline.hdc.entity.po.baseInfo.GscopePo">
+        <include refid="selectFromGscope"/>
+      WHERE G.GscopeID = #{id} AND G.IsDelete = 0
+    </select>
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.baseInfo.GscopePo" resultType="java.lang.Integer">
+        EXEC	[dbo].[SP_HDC_EDIT_GEO_Gscope]
+        @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+    <select id="updateById" parameterType="com.centaline.hdc.entity.po.baseInfo.GscopePo" resultType="java.lang.Integer">
+        DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+        INSERT INTO @IDs VALUES(#{gscopeID})
+        EXEC [dbo].[SP_HDC_EDIT_GEO_Gscope]
+        @OperationType = 'UPDATE',
+        @GscopeIDs = @IDs,
+        <include refid="spParams" />
+    </select>
+    <select id="deleteGscope">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{id})
+      EXEC [dbo].[SP_HDC_EDIT_GEO_Gscope]
+		      @OperationType = 'DELETE',
+          @GscopeIDs = @IDs,
+          @UserNo = #{userNo},
+          @UserName = #{userName}
+    </select>
+    <select id="searchGscope" parameterType="com.centaline.hdc.entity.po.criteria.GscopeCriteria" resultType="com.centaline.hdc.entity.po.baseInfo.GscopePo">
+        <include refid="selectFromGscope"/>
+        <include refid="searchByCriteriaWhere"/>
+        ORDER BY ${orderBySQL}
+    </select>
+    <select id="checkDelete" resultType="java.lang.String">
+          SELECT '学校' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EDU_School] WHERE IsDelete = 0 AND GscopeID = #{id}) S WHERE S.resultcount>0
+          UNION
+          SELECT '地铁站' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_TFC_Station] WHERE IsDelete = 0 AND GscopeID = #{id}) S WHERE S.resultcount>0
+          UNION
+          SELECT '门店' FROM( SELECT COUNT(1) resultcount FROM [dbo].[BIZ_Store] WHERE IsDelete = 0 AND GscopeID = #{id}) S WHERE S.resultcount>0
+          UNION
+          SELECT '楼盘' FROM( SELECT COUNT(1) resultcount FROM [dbo].[V_HDC_EST_Estate] WHERE IsDelete = 0 AND GscopeID = #{id}) S WHERE S.resultcount>0
+    </select>
+    <select id="getByDistrictAndGscope" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM [dbo].[V_HDC_GEO_Gscope] G WHERE G.GscopeName = #{gscopeName} AND G.IsDelete = 0 AND DistrictID = #{districtId}
+        <if test="gscopeId != null and GscopeId > 0">
+            and G.GscopeId != #{gscopeId}
+        </if>
+    </select>
+
+    <select id="getGScopeByDistrictId" parameterType="com.centaline.hdc.entity.po.criteria.GscopeCriteria" resultType="com.centaline.hdc.entity.po.baseInfo.GscopePo">
+        <include refid="selectFromGscope"/>
+        <include refid="searchByCriteriaWhere"/>
+        ORDER BY ${orderBySQL}
+    </select>
+</mapper>

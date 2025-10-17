@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centaline.hdc.service.mapper.BuildingUplinkInfoMapper">
+    <sql id="buildingUplinkInfoColumnS">
+            S.BuildingID,
+            S.LowestMappingFloorID,
+            S.HighestMappingFloorID,
+            S.PropertyLevel,
+            S.FloorHight,
+            S.FloorArea,
+            S.AreaNetRate,
+            S.Layout,
+            S.WallOut,
+            S.ElevatorBrand,
+            S.AirConditioning,
+            S.AirFeeDesc,
+            S.Network,
+            S.IsRegisterCompany,
+            S.WellKnownCompany,
+            S.RegisterAddress,
+            S.ElevatorTotal,
+            S.Parking,
+            S.Developer,
+            S.PropertyCompany,
+            S.Address,
+            S.ParkingFee,
+            S.Infrastructure,
+            S.SupportingFacilities,
+            S.SecuritySystems,
+            S.PropertyCompanyTel,
+            S.SaleCompany,
+            S.SaleTEL,
+            S.AirConditioningType,
+            S.AirFeeType,
+            S.AirConditioningOpenTime
+	  </sql>
+    <!--查找楼盘表附加工商写字楼信息-->
+    <sql id="selectFromBuildingUplinkInfo">
+        SELECT
+        <include refid="buildingUplinkInfoColumnS"></include>
+        FROM [dbo].[EST_BuildingUplinkInfo] S
+    </sql>
+    <sql id="spParams">
+        @BuildingID=#{buildingID},
+        <if test="lowestMappingFloorID!=null">
+        @LowestMappingFloorID=#{lowestMappingFloorID},
+        </if>
+        <if test="highestMappingFloorID!=null">
+        @HighestMappingFloorID=#{highestMappingFloorID},
+        </if>
+<!--        <if test="propertyLevel!=null">-->
+<!--        @PropertyLevel=#{propertyLevel},-->
+<!--        </if>-->
+        <if test="floorHight!=null">
+        @FloorHight=#{floorHight},
+        </if>
+        <if test="floorArea!=null">
+        @FloorArea=#{floorArea},
+        </if>
+        <if test="areaNetRate!=null">
+        @AreaNetRate=#{areaNetRate},
+        </if>
+        <if test="layout!=null">
+        @Layout=#{layout},
+        </if>
+        <if test="wallOut!=null">
+        @WallOut=#{wallOut},
+        </if>
+        <if test="elevatorBrand!=null">
+        @ElevatorBrand=#{elevatorBrand},
+        </if>
+        <if test="airConditioning!=null">
+        @AirConditioning=#{airConditioning},
+        </if>
+        <if test="airFeeDesc!=null">
+        @AirFeeDesc=#{airFeeDesc},
+        </if>
+        <if test="network!=null">
+        @Network=#{network},
+        </if>
+        <if test="isRegisterCompany!=null">
+        @IsRegisterCompany=#{isRegisterCompany},
+        </if>
+        <if test="wellKnownCompany!=null">
+        @WellKnownCompany=#{wellKnownCompany},
+        </if>
+        <if test="registerAddress!=null">
+        @RegisterAddress=#{registerAddress},
+        </if>
+        <if test="elevatorTotal!=null">
+        @ElevatorTotal=#{elevatorTotal},
+        </if>
+        <if test="parking!=null">
+        @Parking=#{parking},
+        </if>
+        <if test="developer!=null">
+        @Developer=#{developer},
+        </if>
+        <if test="propertyCompany!=null">
+        @PropertyCompany=#{propertyCompany},
+        </if>
+        <if test="address!=null">
+        @Address=#{address},
+        </if>
+        <if test="parkingFee!=null">
+        @ParkingFee=#{parkingFee},
+        </if>
+        <if test="infrastructure!=null">
+        @Infrastructure=#{infrastructure},
+        </if>
+        <if test="supportingFacilities!=null">
+        @SupportingFacilities=#{supportingFacilities},
+        </if>
+        <if test="securitySystems!=null">
+        @SecuritySystems=#{securitySystems},
+        </if>
+        <if test="propertyCompanyTel!=null">
+        @PropertyCompanyTel=#{propertyCompanyTel},
+        </if>
+        <if test="saleCompany!=null">
+        @SaleCompany=#{saleCompany},
+        </if>
+        <if test="saleTEL!=null">
+        @SaleTEL=#{saleTEL},
+        </if>
+        <if test="airConditioningType!=null">
+        @AirConditioningType=#{airConditioningType},
+        </if>
+        <if test="airFeeType!=null">
+        @AirFeeType=#{airFeeType},
+        </if>
+        @AirConditioningOpenTime=#{airConditioningOpenTime}
+    </sql>
+    <!--查找楼盘表附加工商写字楼信息街道信息-->
+    <select id="getByBuildingId"  parameterType="java.lang.Long"  resultType="com.centaline.hdc.entity.po.building.BuildingUplinkInfoPo">
+        <include refid="selectFromBuildingUplinkInfo"></include>
+        WHERE S.BuildingID = #{value}
+    </select>
+    <select id="getCountByBuildingId" parameterType="java.lang.Long" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM  [dbo].[EST_BuildingUplinkInfo] S  WHERE S.BuildingID = #{value}
+    </select>
+    <!--添加楼盘表附加工商写字楼信息-->
+    <select id="insert" parameterType="com.centaline.hdc.entity.po.building.BuildingUplinkInfoPo" resultType="java.lang.Long">
+      EXEC	[dbo].[SP_HDC_EDIT_EST_buildingUplinkInfo]
+		      @OperationType = 'ADD',
+        <include refid="spParams" />
+    </select>
+
+    <!--更新楼盘表附加工商写字楼信息-->
+    <update id="updateById"  parameterType="com.centaline.hdc.entity.po.building.BuildingUplinkInfoPo">
+      DECLARE @IDs [dbo].[TYPE_TABLE_intID]
+      INSERT INTO @IDs VALUES(#{buildingID})
+      EXEC	[dbo].[SP_HDC_EDIT_EST_buildingUplinkInfo]
+            @OperationType = 'UPDATE',
+            @IDs = @IDs,
+        <include refid="spParams" />
+    </update>
+</mapper>

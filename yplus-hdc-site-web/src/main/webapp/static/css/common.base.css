@@ -1,0 +1,566 @@
+.c-left {
+    position:static !important;
+}
+
+.c-center {
+    position:static !important;
+    width: 100% !important;
+}
+
+.layui-tab-title {
+    margin-top: 0px !important;
+}
+
+.c-left .layui-nav .layui-nav-item a {
+    padding: 0px 0px !important;
+}
+
+.selects-div{
+    width: 193px;
+}
+
+.layui-body{
+    width: 100% !important;
+}
+
+.laypage{
+    width: auto !important;
+}
+
+.main-content{
+    width: auto !important;
+    margin-right: 10px;
+}
+
+body{
+    height: auto !important;
+}
+
+#page{
+    margin-left: 0px !important;
+}
+
+.layui-form-select dl {
+    max-height: 200px;
+    top: auto;
+}
+
+.saveBtn {
+    border: 0px;
+/*    display: block !important;*/
+    width: 56px !important;
+    height: 28px !important;
+    background: #EE6B6B !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20) !important;
+    border-radius: 3px !important;
+    color: white !important;
+    text-align: center !important;
+    line-height: 28px !important;
+/*    margin: 0 45% !important;*/
+    cursor: pointer !important;
+}
+
+.closeBtn {
+    border: 0px;
+/*    display: block !important;*/
+    width: 56px !important;
+    height: 28px !important;
+    background: white !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20) !important;
+    border-radius: 3px !important;
+    color: black !important;
+    text-align: center !important;
+    line-height: 28px !important;
+/*    margin: 0 45% !important;*/
+    cursor: pointer !important;
+}
+
+.closeBtnLarge {
+    border: 1px solid #EE6B6B;
+    display: block;
+    width: 92px;
+    height: 40px;
+    background: white !important;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20) !important;
+    border-radius: 5px;
+    color: #EE6B6B;
+    text-align: center;
+    line-height: 40px;
+    margin: 0 auto;
+    margin-top: 10px;
+    cursor: pointer;
+    margin-right: 20px;
+}
+
+
+
+.layui-form-select dl dd.layui-this{
+    background-color: #F5F7FA;
+    color: #409EFF;
+    font-weight: 700;
+}
+
+.layui-form-select dl dd{
+    height: 34px;
+    line-height:34px;
+    font-size: 14px;
+
+}
+
+.layui-form-select{
+    width: 193px;
+}
+.layui-unselect {
+    height: 28px;
+}
+
+.input-height{
+    height: 28px !important;
+}
+
+.layui-form-checkbox[lay-skin=primary]{
+    padding-left: 20px !important;
+}
+
+.layui-form-checkbox[lay-skin=primary] span{
+    line-height: 15px;
+}
+
+.layui-form-selected input{
+    border-color: #409EFF;
+}
+.layui-tab {
+    margin-left: 15px;
+}
+
+body{
+    width: 100% !important;
+}
+
+.main-content-two{
+    width: auto !important;
+    margin-right: 10px !important;
+}
+
+.main-bottom{
+    margin-right: 10px !important;
+}
+.main-top {
+    width: auto !important;
+    margin-right: 10px !important;
+    /*height: 60px !important;*/
+    line-height: 55px !important;
+    background-color: #fff !important;
+    border-radius: 6px !important;
+    margin-left: 10px !important;
+    padding-left: 10px !important;
+    margin-top: 10px !important;
+}
+
+.main-middle{
+    margin-right: 10px;
+}
+
+.main-top-single{
+    margin-right: 10px !important;
+}
+
+.font-one,#font-one {
+    color: #EE6B6B !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+   /* margin-left: 15px !important;*/
+    margin-top: 15px !important;
+}
+.block{
+    width: 50% !important;
+}
+
+#lableTop,.lableTop {
+    margin-top: 12px !important;
+}
+#lableTop-two,.lableTop-two {
+    margin-top: 12px !important;
+    margin-left: 26px !important;
+}
+.block-input{
+    height: 28px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+    margin-top: 6px !important;
+
+}
+
+.required-fields{
+    color:red !important;
+}
+
+.marginMiddle{
+    margin-left:  auto;
+    margin-right: auto;
+}
+
+.flexStyle{
+    display: flex;
+}
+
+.clearStyle{
+    clear: both
+}
+
+.width100{
+    width: 100%;
+}
+
+.openForm{
+    margin-top: 35px;
+}
+
+.inputSmall{
+    width:154px !important;
+}
+
+.marginLeft0{
+    margin-left: 0px;
+}
+
+.search-middle{
+    background-color: #EE6B6B !important;
+    width: 56px !important;
+    height: 28px !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    color: white !important;
+    line-height: 28px !important;
+    border: none !important;
+    text-align: center;
+    margin-left: 10px !important;
+    cursor: pointer;
+}
+
+.search-long {
+    background-color: #EE6B6B !important;
+    width: 112px !important;
+    height: 28px !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    color: white !important;
+    line-height: 28px !important;
+    text-align: center;
+    margin-left: 10px !important;
+    cursor: pointer;
+}
+
+.divButton-middle{
+    width: 56px;
+    height: 26px;
+    margin-right: 16px ;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+    cursor: pointer;
+}
+
+.divButton-large{
+    width: 100px;
+    height: 26px;
+    margin-right: 16px ;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-family: MicrosoftYaHei;
+    font-size: 12px;
+    color: #333333;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 26px;
+    cursor: pointer;
+}
+
+
+.main-bottom .main-bottom-btns {
+    display: flex !important;
+    flex-direction: row !important;
+    margin-top: 7px !important;
+    margin-left: 0px !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+}
+
+th{
+    font-weight: bold !important;
+}
+
+.reset{
+    background-color: #66b1ff !important;
+    width: 56px !important;
+    height: 28px !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    color: white !important;
+    line-height: 28px !important;
+    border: none;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+
+
+.edit{
+    color: #409EFF !important;
+    margin-right: 5px !important;
+    cursor:pointer;
+}
+
+.jump{
+    color: #409EFF !important;
+    cursor:pointer;
+}
+
+body ,tr ,div ,span, td ,th, a {
+    font-size: 12px !important;
+}
+
+
+
+.layui-icon-ok{
+    width: 12px !important;
+    height: 12px !important;
+}
+.layui-form-checked[lay-skin=primary] i{
+    background-color: #409EFF !important;
+}
+
+.layui-form-radio:hover *, .layui-form-radioed, .layui-form-radioed>i{
+    color: #409EFF !important;
+}
+
+.layui-laypage .layui-laypage-curr .layui-laypage-em{
+    background-color: #409EFF !important;
+}
+
+.checkFirst {
+    width:  30px !important;
+}
+.cancelAdd {
+    width: 92px;
+    height: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #EE6B6B;
+    line-height: 40px;
+    text-align: center;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.submitAdd {
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    border: 1px solid #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    text-align: center;
+    line-height: 40px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.transferDown{
+    display: flex;margin: 30px auto; width: 208px;
+}
+
+.transferTop{
+    width: 441px;margin: 20px auto
+}
+
+.transferFlex{
+    width: 524px;
+    margin: 20px auto;
+    display: flex;
+}
+
+.transferHtmlForm{
+    width: 100%;margin: 35px auto;
+}
+
+.saveBtnLarge {
+    border: 1px solid #EE6B6B;
+    display: block;
+    width: 92px;
+    height: 40px;
+    background: #EE6B6B;
+    box-shadow: 0 2px 4px 0 rgba(238,107,107,0.20);
+    border-radius: 5px;
+    color: #fff;
+    text-align: center;
+    line-height: 40px;
+    margin: 0 auto;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.CaptionCont{
+    border: 1px solid #E0E0E0 !important;
+    border-radius: 6px !important;
+}
+
+.SumoSelect>.CaptionCont>span.placeholder{
+    font-style: inherit !important;
+}
+
+.SumoSelect{
+    margin-top: 5px;
+}
+
+.SelectBox span{
+    margin-top: 0px !important;
+    margin-left: 0px !important;
+}
+
+.multiple span{
+    margin-top: 0px !important;
+}
+
+.selects-div-superlarge{
+    width: 440px !important;
+}
+.selects-div-superlarge .SumoSelect{
+    width: 440px !important;
+
+}
+
+
+.layui-layer-content {overflow: visible !important;}
+
+.layui-form-select .layui-anim{
+    width: 100%;
+}
+
+input[type="text"] {
+    padding-left: 10px;
+}
+
+.select2 textarea {
+    padding-left: 5px !important;
+}
+.select2-container .select2-selection--single .select2-selection__rendered{
+    padding-left: 10px !important;
+}
+
+
+
+.select2-selection{
+    border: 1px solid #E0E0E0 !important;
+}
+
+
+.plus {
+    font-size: 20px !important;
+    border-radius: 0 6px 6px 0;
+    width: 40px;
+    height: 26px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 26px;
+    position: absolute;
+    top: 34px;
+    right: 0px;
+    cursor: pointer
+}
+
+.selectMultiPlus{
+    font-size: 12px !important;
+    border-radius: 0 6px 6px 0;
+    width: 71px;
+    height: 32px;
+    text-align: center;
+    line-height: 32px;
+    position: absolute;
+    top: 34px;
+    right: 0px;
+    cursor: pointer;
+    background-color: #EE6B6B !important;
+    color: white;
+}
+
+.inputAddDetailAddress{
+    width: 500px;
+    margin: 30px auto !important;
+}
+
+.roomplus {
+    font-size: 20px !important;
+    border-radius: 0 6px 6px 0;
+    width: 40px;
+    height: 24px;
+    background: #F3F3F3;
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    line-height: 24px;
+    position: relative;
+    top: -26px;
+    left: 181px;
+    cursor: pointer;
+}
+
+.plusLeft{
+    margin-right: 40px;
+}
+
+.selectMultiMargin{
+    margin-top: 6px;
+    margin-right:70px
+}
+
+.smallTop{
+    margin-top: 5px;
+}
+
+.transferDivFlex{
+    margin-top: 5px;
+    line-height: 30px;
+}
+
+.smallRight{
+    margin-right: 5px;
+}
+
+.pSize{
+    height: 28px;
+    line-height: 28px;
+}
+
+table td,th{
+    /*white-space: nowrap;*/
+    /*width: 70px;*/
+    text-align: center !important;
+}
+
+table{
+    min-width: 100%;
+}
+
+.divBody {
+    width: 100%;
+}
+
+.divBlock{
+    width: 100%;margin-left: auto;
+    margin-right: auto;
+}
+
+.tag{
+    color: gray !important;
+}

@@ -1,0 +1,28 @@
+HDC 调用A+
+
+A+顶部导航
+http://10.12.253.51/api/external/navigations
+A+字典刷新
+http://10.12.253.51/api/external/systemparameter-refresh
+批量恢复房源接口
+http://10.12.253.51/api/external/batch-recoverhouse
+删除房间
+http://10.12.253.51/api/external/batch-house-remove
+合并房间
+http://10.12.253.51/api/external/house-merge
+获取房间对应房源归属人信息
+http://10.12.253.51/api/external/property-chiefs
+A+用户权限验证
+http://10.12.253.51/api/external/newsite-power-check
+
+
+
+A+调用HDC
+A+新增房源的时候新增楼盘字典房间 /json/reply/A_AddHouseRequest
+A+根据房源keyid删除房间  /json/reply/A_DeleteHouseRequest
+A+编辑房间面积信息回写 /json/reply/A_UpdateHouseRequest
+A+/CCAI回写建筑面积，锁定房间 /json/reply/A_LockHouseRequest
+A+/CCAI回写建筑面积，锁定房间 /json/reply/LockHouseRequest（需要权限）
+根据housekeyid 获取house信息 /json/reply/GetHouseByHouseKeyIdRequest（需要权限）
+根据筛选条件获取house信息 /json/reply/GetHousesByCriteriaRequest（需要权限）
+从pms新增楼盘 /json/reply/AddSimpleEstateRequest（需要权限）

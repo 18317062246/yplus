@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="css/DLine.css">
+</head>
+
+<body>
+    <!-- 头部 -->
+    <header class="w">
+        <!-- 头部左边 -->
+        <div class="logo">
+            <img src="images/logo.png" alt="">
+        </div>
+        <!-- 头部右边 -->
+        <div class="right">
+            <img src="images/消息.png" alt="" class="news">
+            <div class="message">99+</div>
+            <img src="images/工具.png" alt="" class="tool">
+            <img src="images/工具.png" alt="" class="pic">
+            <span class="user">centa</span> | <span class="logout">退出</span>
+        </div>
+    </header>
+    <!-- 主体 -->
+    <main>
+        <aside>
+            <ul>
+                <li>
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>楼层管理</p>
+                </li>
+                <li class="active">
+                    <i class="iconfont icon-shouye1"></i>
+                    <p>字典参数</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>学校管理</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>清洗工具</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-zhuzhaiguanli"></i>
+                    <p>操作日志</p>
+                </li>
+                <li>
+                    <i class="iconfont icon-hezi201"></i>
+                    <p>回收站</p>
+                </li>
+
+            </ul>
+        </aside>
+        <div class="container">
+            <div class="top">
+                <div class="top_left">
+                    <button>首页</button>
+                    <div class="btn"><img src="images/刷新.png" /> 通盘房源 <img src="images/关闭.png" /></div>
+                    <button>房源详情</button>
+                </div>
+                <i class="iconfont icon-xiala"></i>
+            </div>
+            <div class="content">
+                <h2>字典参数-线路</h2>
+                <div class="con-top">
+                    <a href="DictionaryParameters.html">行政区</a>
+                    <a href="DGeography.html">地理片区</a>
+                    <a href="DPlate.html">板块</a>
+                    <a href="#" class="active">地铁线路</a>
+                    <a href="DSite.html">地铁站点</a>
+                    <a href="DStore.html">门店</a>
+                    <a href="DInformation.html">楼盘基本信息</a>
+                    <i class="iconfont icon-shuaxin"></i>
+                    <span>刷新参数数据</span>
+                </div>
+                <div class="c-center">
+                    <button class="add" id="add">新增</button>
+                    <button class="edit" id="edit">编辑</button>
+                    <button class="del">删除</button>
+
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox"></th>
+                            <th>地铁线路</th>
+                            <th>更新时间</th>
+                            <th>显示顺序</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>上海地铁8号线</td>
+                            <td>2022/2/11 15:44:49</td>
+                            <td>1</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>8888号线Sun</td>
+                            <td>2022/1/21 14:46:20</td>
+                            <td>1</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td> yoyo测试1号线</td>
+                            <td>2022/1/21 10:21:52</td>
+                            <td>1</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>上海地铁13号线</td>
+                            <td>2022/1/17 17:28:11</td>
+                            <td>1</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>测试1号线</td>
+                            <td>2022/1/14 16:06:58</td>
+                            <td>1</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>1号线</td>
+                            <td>2016/9/8 16:40:41</td>
+                            <td>1</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>2号线</td>
+                            <td>2016/9/8 16:40:41</td>
+                            <td>2</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>3号线</td>
+                            <td>2016/9/8 16:40:41</td>
+                            <td>3</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>4号线（在建）</td>
+                            <td>2019/4/12 10:59:33</td>
+                            <td>4</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>5号线</td>
+                            <td>2018/10/29 14:30:30</td>
+                            <td>5</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>6号线</td>
+                            <td>2018/6/7 14:59:17</td>
+                            <td>6</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>7号线</td>
+                            <td>2022/1/26 15:01:59</td>
+                            <td>7</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>7号线（在建）</td>
+                            <td>2017/8/14 11:29:55</td>
+                            <td>7</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>8号线（规划）</td>
+                            <td>2017/8/14 11:27:17</td>
+                            <td>8</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>9号线</td>
+                            <td>2016/9/8 16:40:41</td>
+                            <td>9</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>10号线（在建）</td>
+                            <td>2017/8/14 11:42:19</td>
+                            <td>10</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>11号线（规划）</td>
+                            <td>2017/8/14 11:27:23</td>
+                            <td>11</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>12号线（规划）</td>
+                            <td>2018/1/24 09:43:02</td>
+                            <td>12</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>13号线（规划）</td>
+                            <td>2017/8/14 11:27:37</td>
+                            <td>13</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>B1线（规划）</td>
+                            <td>2018/1/24 09:43:23</td>
+                            <td>14</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>Z1线（规划）</td>
+                            <td>2017/8/14 11:27:47</td>
+                            <td>15</td>
+
+                        </tr>
+                        <tr>
+                            <td> <input type="checkbox" name="test"></td>
+                            <td>1号线东延线（在建）</td>
+                            <td>2017/8/14 11:43:49</td>
+                            <td>16</td>
+
+                        </tr>
+                    </tbody>
+                </table>
+                <ul class="list">
+                    <li>上一页</li>
+                    <li class="active">1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                    <li class="dot">...</li>
+                    <li>50</li>
+                    <li>下一页</li>
+                    <li>
+                        <select>
+                            <option value="1">10条/页 </option>
+                        </select>
+                        <i class="iconfont icon-xiala"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <!-- 遮挡层 -->
+    <div class="bg">
+        <!-- 新增 -->
+        <div class="mask">
+            <div class="m-top">
+                <span>新增地铁线路</span>
+                <i class="iconfont icon-cuo " id="wrong"></i>
+            </div>
+            <form>
+                <div class="item">
+                    <label>
+                        <span>*</span>
+                        地铁线路
+                    </label>
+                    <input type="text" placeholder="请输入线路名称">
+                </div>
+                <div class="item">
+                    <label>
+                        显示排序
+                    </label>
+                    <select>
+                        <option value="0">1</option>
+                        <option value="1">2</option>
+                        <option value="2">3</option>
+                        <option value="3">4</option>
+                        <option value="4">5</option>
+                        <option value="5">6</option>
+                        <option value="6">7</option>
+                    </select>
+                    <i class="iconfont icon-xiala"></i>
+                </div>
+
+            </form>
+            <div class="m-bot">
+                <button id="cancel">取消</button>
+                <button>提交</button>
+            </div>
+        </div>
+        <!-- 编辑 -->
+        <div class="m-edit">
+            <div class="m-top">
+                <span>编辑地铁线路</span>
+                <i class="iconfont icon-cuo" id="error"></i>
+            </div>
+            <form>
+                <div class="item">
+                    <label>
+                        <span>*</span>
+                        地铁线路
+                    </label>
+                    <input type="text" placeholder="请输入线路名称">
+                </div>
+                <div class="item">
+                    <label>
+                        显示排序
+                    </label>
+                    <select>
+                        <option value="0">1</option>
+                        <option value="1">2</option>
+                        <option value="2">3</option>
+                        <option value="3">4</option>
+                        <option value="4">5</option>
+                        <option value="5">6</option>
+                        <option value="6">7</option>
+                    </select>
+                    <i class="iconfont icon-xiala"></i>
+                </div>
+
+            </form>
+            <div class="m-bot">
+                <button id="qx">取消</button>
+                <button>提交</button>
+            </div>
+        </div>
+        <!-- 删除 -->
+        <div class="remove">
+            <div class="r-top">
+                <span>信息</span>
+                <i class="iconfont icon-cuo error"></i>
+            </div>
+            <div class="r-content">
+                确认要删除此条数据吗？
+            </div>
+            <div class="r-bot">
+                <button class="sure">确认</button>
+                <button class="qx">取消</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/DLine.js"></script>
+</body>
+
+</html>
