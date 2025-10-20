@@ -1,7 +1,7 @@
 FROM shharbor.centaline.com.cn/library/java:8
 ENV TZ=Asia/Shanghai
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-ADD hdc-service-1.0.0-SNAPSHOT.jar hdc-service.jar
+ADD yplus-hdc-service-1.0.0-SNAPSHOT.jar hdc-service.jar
 
 ENV APP_ID ""
 ENV APOLLO_META ""
