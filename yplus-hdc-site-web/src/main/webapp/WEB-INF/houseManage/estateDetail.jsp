@@ -974,9 +974,10 @@
                                 </el-tab-pane>
                                 <el-tab-pane label="端口房源对应名称" name="dkfy">
                                     <el-row style="margin-bottom: 10px">
-                                        <el-col :span="12" >
-                                            <el-link type="primary" target="_blank" href="/hdc/estateframe/village/search">查询磐石小区</el-link>
-                                        </el-col>
+
+<%--                                        <el-col :span="12" >--%>
+<%--                                            <el-link type="primary" target="_blank" href="/hdc/estateframe/village/search">查询磐石小区</el-link>--%>
+<%--                                        </el-col>--%>
                                         <el-col :span="12" :push="8">
                                             <el-button type="danger"
                                                        v-if="!isEstateFromDKFYDisabled"
